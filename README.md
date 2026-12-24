@@ -2,7 +2,7 @@
 
 **Integrated Design, Modeling, Optimization and Visualization for Mixture Experiments**
 
-Development version **0.13.0.9005** (GitHub pre-release; locally validated on Windows on 2026-12-24 — see *Validation status* below and `NEWS.md`).
+Development version **0.13.0.9006** (GitHub pre-release; locally validated on Windows on 2026-12-24 — see *Validation status* below and `NEWS.md`).
 
 `mixRSMflow` is an R package for coherent workflows in mixture experiments. It links feasible-region specification, classical and constrained designs, Scheffé and alternative blending models, mixture-process structures, design diagnostics, optimal-design search, response prediction, constrained optimization, uncertainty in optimum location, multiple-response optimization, vector publication graphics and optional interactive/Bayesian interfaces.
 
@@ -162,7 +162,7 @@ Thirty vignettes cover geometry, designs, models, diagnostics, optimal design, m
 
 ## Validation status of this development snapshot
 
-Version 0.13.0.9005 was validated locally on Windows 11 with R 4.6.2 (full `VALIDATE_WINDOWS.ps1` profile): 103 R files parsed; `R CMD build` rendered all 33 vignettes; 147 testthat blocks (1115 expectations) passed with no failures, errors, warnings or skips; 22 standalone examples and the frozen battery passed; `R CMD check --as-cran` finished with **0 ERROR / 0 WARNING / 1 NOTE** (the NOTE is the CRAN incoming-feasibility notice for a new development version). The identical tarball was submitted to the win-builder (R-release and R-oldrelease) on 2026-12-24; remote logs are delivered by e-mail to the maintainer. This is a local technical validation, not CRAN acceptance or scientific certification: manual gates on textbook-fixture redistribution rights and some scientific scope decisions remain open (see `inst/metadata/open_gates_12B.csv`).
+Versions 0.13.0.9005/0.13.0.9006 were validated locally on Windows 11 with R 4.6.2 (full `VALIDATE_WINDOWS.ps1` profile): 103 R files parsed; `R CMD build` rendered all 33 vignettes; 147 testthat blocks (1115 expectations) passed with no failures, errors, warnings or skips; 22 standalone examples and the frozen battery passed; `R CMD check --as-cran` finished with **0 ERROR / 0 WARNING / 1 NOTE** (the NOTE is the CRAN incoming-feasibility notice for a new development version). The tarballs were submitted to the win-builder (R-release and R-oldrelease): the R-oldrelease log for 0.13.0.9005 returned `Status: 1 NOTE` (the same incoming NOTE, plus spelling false positives in DESCRIPTION and a ScienceDirect URL that returned HTTP 403 — the URL is replaced by its DOI in 0.13.0.9006); the R-release log is still delivered by e-mail to the maintainer. This is a local technical validation, not CRAN acceptance or scientific certification: manual gates on textbook-fixture redistribution rights and some scientific scope decisions remain open (see `inst/metadata/open_gates_12B.csv`).
 
 ## Release metadata
 

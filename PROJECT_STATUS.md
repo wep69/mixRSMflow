@@ -1,4 +1,4 @@
-# mixRSMflow 0.13.0.9005 development snapshot
+# mixRSMflow 0.13.0.9006 development snapshot
 
 Current audit: 2026-12-11. Baseline: uploaded archive, version 0.1.0.9000 (commit de8a9a5e1253137effbf674b30b36d973dc34b5c as listed in ZIP).
 
@@ -71,3 +71,5 @@ Subphase 12B: see NUMERICAL_REVIEW_12B.md. Historical benchmarks replayed; geome
 12C: local Windows validation runner supplied; runtime NOT_RUN in the development environment. Release requires exact candidate revalidation and explicit manual gates. See LOCAL_VALIDATION_12C.md.
 
 Local validation (2026-12-23, external evidence): the frozen 0.13.0.9003 snapshot failed `R CMD build` (argument-matching bugs in joint bootstrap and binary-process plots); successors 0.13.0.9004/0.13.0.9005 fix those bugs plus multiopt amount naming, non-ASCII code strings and Rd usage defects. Manual gates M01-M10 and scientific open gates (open_gates_12B.csv G06/G09/G10/G11) remain open; no CRAN/GitHub release was authorized by the runner.
+
+Win-builder cycle (2026-12-24): 0.13.0.9005 returned `Status: 1 NOTE` on R-oldrelease; its URL subitem (ScienceDirect HTTP 403 in vignette v18) is fixed in 0.13.0.9006 by using the DOI. The 0.13.0.9006 candidate is revalidated as an exact-version local run before any republication.

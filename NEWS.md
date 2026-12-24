@@ -1,3 +1,7 @@
+# mixRSMflow 0.13.0.9006
+
+- Replace the ScienceDirect publisher URL for Lai, Liu and Hwang (1994) with its DOI (`https://doi.org/10.1016/0377-2217(94)90282-8`) in vignette v18, the Pareto method note and the reference-verification metadata. The win-builder URL check returned HTTP 403 for the publisher URL; the DOI resolves. No methods or numerical results changed.
+
 # mixRSMflow 0.13.0.9005
 
 - Second local-validation correction round on the 0.13.0.9004 candidate: unnamed scalar `amount` in `mix_multiopt()` results; test expectations aligned with the `mix_optimal_design()` error message and the opt-in Stan smoke test; ASCII `\uXXXX` escapes in place of literal non-ASCII characters in R code strings; corrected `mix_basis` Rd usage (missing `logcontrast_quadratic` default) and wrapped overlong Rd usage lines. No statistical method or numerical result changed.

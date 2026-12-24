@@ -11,4 +11,4 @@ Versão 0.8.0.9003; base 0.8.0.9002.
 - Testes testthat escritos, não executados. Sem R/Rscript; sem R CMD check ou renderização de vinheta. Auditoria textual não equivale a análise sintática de R. Skill SCIENTIFIC_PACKAGE_BUILDER não executada diretamente.
 - Exemplos simulados em substratos, farinhas e revestimentos; sem dados reais ou recomendações práticas.
 
-Base metodológica: Cornell (2002), seção 8.13 (otimização simultânea e overlay); os métodos Pareto/compromisso são extensões, não atribuídos ao livro. TOPSIS: Lai, Y.-J.; Liu, T.-Y.; Hwang, C.-L. (1994), TOPSIS for MODM, registro editorial https://www.sciencedirect.com/science/article/pii/0377221794902828. A variante min-max e o uso de pesos explicitados aqui são decisões da implementação.
+Base metodológica: Cornell (2002), seção 8.13 (otimização simultânea e overlay); os métodos Pareto/compromisso são extensões, não atribuídos ao livro. TOPSIS: Lai, Y.-J.; Liu, T.-Y.; Hwang, C.-L. (1994), TOPSIS for MODM, registro editorial https://doi.org/10.1016/0377-2217(94)90282-8. A variante min-max e o uso de pesos explicitados aqui são decisões da implementação.
