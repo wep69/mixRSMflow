@@ -56,5 +56,5 @@ f <- mix_fit("y", d, sp)
 C <- matrix(as.numeric(names(coef(f)) == "A:B"), nrow = 1)
 mix_linear_hypothesis(f, C)$test
 #>              F df1 df2 p_value
-#> 1 3.568718e-29   1  14       1
+#> 1 7.099575e-29   1  14       1
 ```

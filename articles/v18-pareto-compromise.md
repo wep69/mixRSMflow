@@ -65,7 +65,7 @@ continuous infeasibility. Response bounds concern predicted means, not
 predictive probabilities. These methods extend the desirability and
 overlay discussion in Cornell (2002), section 8.13; TOPSIS is a separate
 decision method (Lai, Liu and Hwang, 1994,
-<https://www.sciencedirect.com/science/article/pii/0377221794902828>).
+<https://doi.org/10.1016/0377-2217(94)90282-8>).
 
 See `inst/examples/pareto-mixtures.R` in the source for simulated
 agronomy, food science and industrial chemistry applications.

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mixRSMflow</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0.9005</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0.9006</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,6 +33,10 @@
       <small>Source: <a href="https://github.com/wep69/mixRSMflow/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.13.0.9006" id="mixrsmflow-01309006">mixRSMflow 0.13.0.9006<a class="anchor" aria-label="anchor" href="#mixrsmflow-01309006"></a></h2>
+<ul><li>Replace the ScienceDirect publisher URL for Lai, Liu and Hwang (1994) with its DOI (<code>https://doi.org/10.1016/0377-2217(94)90282-8</code>) in vignette v18, the Pareto method note and the reference-verification metadata. The win-builder URL check returned HTTP 403 for the publisher URL; the DOI resolves. No methods or numerical results changed.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.13.0.9005" id="mixrsmflow-01309005">mixRSMflow 0.13.0.9005<a class="anchor" aria-label="anchor" href="#mixrsmflow-01309005"></a></h2>
 <ul><li>Second local-validation correction round on the 0.13.0.9004 candidate: unnamed scalar <code>amount</code> in <code><a href="../reference/mix_multiopt.html">mix_multiopt()</a></code> results; test expectations aligned with the <code><a href="../reference/mix_optimal_design.html">mix_optimal_design()</a></code> error message and the opt-in Stan smoke test; ASCII <code>\uXXXX</code> escapes in place of literal non-ASCII characters in R code strings; corrected <code>mix_basis</code> Rd usage (missing <code>logcontrast_quadratic</code> default) and wrapped overlong Rd usage lines. No statistical method or numerical result changed.</li>

@@ -55,11 +55,11 @@ coef(fa)
 ```
 
     ##                         resin                   plasticizer 
-    ##                  1.369030e-15                  2.422743e-15 
+    ##                  4.671707e-16                  1.545461e-15 
     ##             resin:plasticizer                   proc:amount 
     ##                  1.000000e+00                  2.000000e+00 
     ##             resin*proc:amount resin:plasticizer*proc:amount 
-    ##                  1.000000e+00                 -1.661525e-15
+    ##                  1.000000e+00                 -1.834037e-15
 
 ## Exportação e reprodutibilidade
 

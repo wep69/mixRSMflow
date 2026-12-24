@@ -91,8 +91,8 @@ mix_table(f,"coefficients",level=.95,language="pt")
     ##      B     3,0000      0,0795     37,7171 14 < 0,0001      2,8294      3,1706
     ##      C     5,0000      0,0795     62,8619 14 < 0,0001      4,8294      5,1706
     ##    A:B     4,0000      0,3521     11,3602 14 < 0,0001      3,2448      4,7552
-    ##    A:C 2,0896e-15      0,3521  5,9344e-15 14   1,0000     -0,7552      0,7552
-    ##    B:C 1,5426e-15      0,3521  4,3809e-15 14   1,0000     -0,7552      0,7552
+    ##    A:C 1,9258e-15      0,3521  5,4693e-15 14   1,0000     -0,7552      0,7552
+    ##    B:C 1,1350e-15      0,3521  3,2234e-15 14   1,0000     -0,7552      0,7552
     ## 
     ## Intervalos t pontuais; coeficientes na base ajustada e na escala original da composição.
     ## Valores p muito pequenos, inclusive zeros numéricos por subfluxo, são exibidos abaixo do limiar de apresentação; os valores originais são preservados.

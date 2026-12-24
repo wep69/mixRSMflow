@@ -89,7 +89,7 @@ d$y <- with(d, 2*A + 2*B + 5*C + 4*A*C + 4*B*C) +
 f <- mix_fit("y", d, sp)
 mix_blending_effects(f)$table
 #>     anchors order           contrast     estimate         se      lower
-#> 1     A + B     2    total_departure 5.258613e-16 0.08802684 -0.1887988
+#> 1     A + B     2    total_departure 7.417051e-16 0.08802684 -0.1887988
 #> 2     A + C     2    total_departure 1.000000e+00 0.08802684  0.8112012
 #> 3     B + C     2    total_departure 1.000000e+00 0.08802684  0.8112012
 #> 4 A + B + C     3    total_departure 8.888889e-01 0.07824608  0.7210677

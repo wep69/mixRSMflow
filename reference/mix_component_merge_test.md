@@ -43,5 +43,5 @@ d$y <- with(d, 2*A + 2*B + 5*C + 4*A*C + 4*B*C) +
 f <- mix_fit("y", d, sp)
 mix_component_merge_test(f, c("A", "B"))$test
 #>              F df1 df2 p_value
-#> 1 3.439287e-29   3  14       1
+#> 1 1.100179e-28   3  14       1
 ```

@@ -55,7 +55,7 @@ slack$reparameterization
 #> [1] "C"
 #> 
 #> $max_abs_fitted_difference
-#> [1] 4.440892e-15
+#> [1] 1.776357e-15
 #> 
 slack2 <- mix_reparameterize(fit, slack_component = "A")
 slack2$reparameterization
@@ -66,7 +66,7 @@ slack2$reparameterization
 #> [1] "A"
 #> 
 #> $max_abs_fitted_difference
-#> [1] 2.664535e-15
+#> [1] 1.776357e-15
 #> 
 fit_lin <- mix_fit("response", d, sp, model = "scheffe_linear")
 mix_reparameterize(fit_lin)
