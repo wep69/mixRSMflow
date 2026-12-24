@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mixRSMflow</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0.9006</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0.9007</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -235,12 +235,12 @@ conditions<a class="anchor" aria-label="anchor" href="#agronomic-example-biostim
 <code class="sourceCode R"><span><span class="va">mp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mix_design.html">mix_design</a></span><span class="op">(</span></span>
 <span>  spec <span class="op">=</span> <span class="va">sp</span>,</span>
 <span>  type <span class="op">=</span> <span class="st">"mixture_process"</span>,</span>
-<span>  base_type <span class="op">=</span> <span class="st">"simplex_centroid"</span>,</span>
+<span>  base_type <span class="op">=</span> <span class="st">"simplex_lattice"</span>,</span>
 <span>  process <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    spray_volume <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">40</span><span class="op">)</span>,</span>
 <span>    temperature <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">30</span>, <span class="fl">40</span><span class="op">)</span></span>
 <span>  <span class="op">)</span>,</span>
-<span>  degree <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  degree <span class="op">=</span> <span class="fl">3</span>,</span>
 <span>  seed <span class="op">=</span> <span class="fl">27001</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -320,7 +320,7 @@ independent factors in a common factorial cube.</p>
 <span>  data <span class="op">=</span> <span class="va">mp</span>,</span>
 <span>  model <span class="op">=</span> <span class="st">"scheffe_quadratic"</span>,</span>
 <span>  process <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"spray_volume"</span>, <span class="st">"temperature"</span><span class="op">)</span>,</span>
-<span>  process_order <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  process_order <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  mixture_process <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -386,8 +386,8 @@ become expensive.</p>
 <span>  design <span class="op">=</span> <span class="va">mp_large</span>,</span>
 <span>  process <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"temperature"</span>, <span class="st">"spray_volume"</span>, <span class="st">"dry_time"</span><span class="op">)</span>,</span>
 <span>  fraction <span class="op">=</span> <span class="fl">0.50</span>,</span>
-<span>  model <span class="op">=</span> <span class="st">"scheffe_quadratic"</span>,</span>
-<span>  process_order <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  model <span class="op">=</span> <span class="st">"scheffe_linear"</span>,</span>
+<span>  process_order <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  mixture_process <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  seed <span class="op">=</span> <span class="fl">27101</span>,</span>
 <span>  exchange_iter <span class="op">=</span> <span class="fl">500</span></span>
@@ -569,7 +569,8 @@ hard to change.</p>
 <code class="sourceCode R"><span><span class="va">sp_split</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mix_design.html">mix_design</a></span><span class="op">(</span></span>
 <span>  <span class="va">sp</span>,</span>
 <span>  type <span class="op">=</span> <span class="st">"split_plot"</span>,</span>
-<span>  base_type <span class="op">=</span> <span class="st">"simplex_centroid"</span>,</span>
+<span>  base_type <span class="op">=</span> <span class="st">"simplex_lattice"</span>,</span>
+<span>  degree <span class="op">=</span> <span class="fl">3</span>,</span>
 <span>  process <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    temperature <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">40</span><span class="op">)</span>,</span>
 <span>    spray_volume <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">40</span><span class="op">)</span></span>
@@ -624,6 +625,7 @@ effects.</p>
 <span>    random <span class="op">=</span> <span class="st">"(1 | .whole_plot)"</span>,</span>
 <span>    model <span class="op">=</span> <span class="st">"scheffe_quadratic"</span>,</span>
 <span>    process <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"temperature"</span>, <span class="st">"spray_volume"</span><span class="op">)</span>,</span>
+<span>    process_order <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>    mixture_process <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span>  <span class="op">)</span></span>
 <span></span>
@@ -690,7 +692,8 @@ AA+SW+HA=1.
 <code class="sourceCode R"><span><span class="va">design</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mix_design.html">mix_design</a></span><span class="op">(</span></span>
 <span>  <span class="va">sp</span>,</span>
 <span>  type <span class="op">=</span> <span class="st">"split_plot"</span>,</span>
-<span>  base_type <span class="op">=</span> <span class="st">"simplex_centroid"</span>,</span>
+<span>  base_type <span class="op">=</span> <span class="st">"simplex_lattice"</span>,</span>
+<span>  degree <span class="op">=</span> <span class="fl">3</span>,</span>
 <span>  process <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    temperature <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">30</span>, <span class="fl">40</span><span class="op">)</span>,</span>
 <span>    spray_volume <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">30</span>, <span class="fl">40</span><span class="op">)</span></span>
@@ -734,6 +737,7 @@ field randomization should be documented independently.</p>
 <span>    random <span class="op">=</span> <span class="st">"(1 | .whole_plot)"</span>,</span>
 <span>    model <span class="op">=</span> <span class="st">"scheffe_quadratic"</span>,</span>
 <span>    process <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"temperature"</span>, <span class="st">"spray_volume"</span><span class="op">)</span>,</span>
+<span>    process_order <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>    mixture_process <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
@@ -742,8 +746,8 @@ field randomization should be documented independently.</p>
 <h4 id="step-6-diagnostics">Step 6: diagnostics<a class="anchor" aria-label="anchor" href="#step-6-diagnostics"></a>
 </h4>
 <div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/exists.html" class="external-link">exists</a></span><span class="op">(</span><span class="st">"fit"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="../reference/mix_diagnose.html">mix_diagnose</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/exists.html" class="external-link">exists</a></span><span class="op">(</span><span class="st">"fit"</span><span class="op">)</span> <span class="op">&amp;&amp;</span> <span class="fu"><a href="https://rdrr.io/r/base/class.html" class="external-link">inherits</a></span><span class="op">(</span><span class="va">fit</span>, <span class="st">"mix_fit_mixed"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="../reference/mix_variance_components.html">mix_variance_components</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
 </div>
 <div class="section level4">
@@ -982,6 +986,7 @@ operationally executable.</label></li>
 <span>  <span class="va">mp</span>,</span>
 <span>  model <span class="op">=</span> <span class="st">"scheffe_quadratic"</span>,</span>
 <span>  process <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"temperature"</span>, <span class="st">"time"</span><span class="op">)</span>,</span>
+<span>  process_order <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  mixture_process <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span></span>

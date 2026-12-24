@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mixRSMflow</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0.9006</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0.9007</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -900,7 +900,8 @@ categories.</p>
 <span>  categories <span class="op">=</span> <span class="va">categories</span>,</span>
 <span>  between_degree <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  within_degree <span class="op">=</span> <span class="fl">2</span>,</span>
-<span>  category_totals <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>organic <span class="op">=</span> <span class="fl">0.60</span>, mineral <span class="op">=</span> <span class="fl">0.40</span><span class="op">)</span>,</span>
+<span>  category_totals <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.60</span>, <span class="fl">0.40</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>                               dimnames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="cn">NULL</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"organic"</span>, <span class="st">"mineral"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  seed <span class="op">=</span> <span class="fl">26001</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -1433,7 +1434,8 @@ numerical constraints.</p>
 <span><span class="va">Dcat</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mix_categorized_design.html">mix_categorized_design</a></span><span class="op">(</span></span>
 <span>  <span class="va">sp_cat</span>,</span>
 <span>  categories <span class="op">=</span> <span class="va">cats</span>,</span>
-<span>  category_totals <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>organic <span class="op">=</span> <span class="fl">0.60</span>, mineral <span class="op">=</span> <span class="fl">0.40</span><span class="op">)</span>,</span>
+<span>  category_totals <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.60</span>, <span class="fl">0.40</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>                               dimnames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="cn">NULL</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"organic"</span>, <span class="st">"mineral"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  between_degree <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  within_degree <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  seed <span class="op">=</span> <span class="fl">240401</span></span>

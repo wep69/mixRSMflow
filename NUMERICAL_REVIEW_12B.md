@@ -67,8 +67,8 @@ registros desta execução estão em `validation/12B/`, os índices em
 em `inst/metadata/open_gates_12B.csv`.
 
 Em R, a partir do diretório raiz da fonte, após instalar dependências:
-`devtools::load_all(); testthat::test_local(filter="numerical-12B")`. Em
-seguida execute a suíte integral e os perfis de validação anteriores.
+[`devtools::load_all(); testthat::test_local(filter="numerical-12B")`](https://devtools.r-lib.org/reference/load_all.html).
+Em seguida execute a suíte integral e os perfis de validação anteriores.
 Não trate skips como aprovação. A execução e os diagnósticos de R, a
 validação em Windows 11, a cobertura mais ampla, os direitos de
 redistribuição dos dados de Cornell, a compatibilidade rsmFlow e as

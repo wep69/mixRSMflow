@@ -665,8 +665,9 @@ Therefore do not call the source snapshot a CRAN-ready tarball.
 
 ### 30. Install the built tarball into a temporary library
 
-A package that works only under `devtools::load_all()` is not
-sufficiently validated.
+A package that works only under
+[`devtools::load_all()`](https://devtools.r-lib.org/reference/load_all.html)
+is not sufficiently validated.
 
 The clean-install gate confirms:
 
@@ -796,7 +797,7 @@ mix_audit_trail(d)
 ``` r
 
 mix_report(
-  d,
+  fit,
   file = "design_report.md",
   include_session = TRUE
 )
@@ -851,7 +852,8 @@ Run the supplied static audits.
 
 ### 43. Stage 3: R parse and load
 
-Run every R file through the R parser and `devtools::load_all()`.
+Run every R file through the R parser and
+[`devtools::load_all()`](https://devtools.r-lib.org/reference/load_all.html).
 
 ### 44. Stage 4: documentation
 
@@ -1327,9 +1329,10 @@ science even when the model numbers are correct.
 ### H5. Built-artifact resource failure
 
 A report template exists in the source tree but is omitted from the
-built tarball because of an ignore rule. `devtools::load_all()` works,
-but the installed package fails. Clean-install validation from the real
-R-built tarball catches this class of packaging defect.
+built tarball because of an ignore rule.
+[`devtools::load_all()`](https://devtools.r-lib.org/reference/load_all.html)
+works, but the installed package fails. Clean-install validation from
+the real R-built tarball catches this class of packaging defect.
 
 ------------------------------------------------------------------------
 

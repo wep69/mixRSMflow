@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mixRSMflow</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0.9006</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0.9007</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -1650,8 +1650,10 @@ parameter precision.</p>
 <p>When a fitted model is available, augmentation can focus on the
 currently estimated optimum:</p>
 <div class="sourceCode" id="cb67"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/mix_augment.html">mix_augment</a></span><span class="op">(</span></span>
-<span>  <span class="va">d0</span>,</span>
+<code class="sourceCode R"><span><span class="va">d_plain</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mix_design.html">mix_design</a></span><span class="op">(</span><span class="va">sp</span>, type <span class="op">=</span> <span class="st">"simplex_centroid"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/mix_augment.html">mix_augment</a></span><span class="op">(</span></span>
+<span>  <span class="va">d_plain</span>,</span>
 <span>  n_new <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  model <span class="op">=</span> <span class="st">"scheffe_quadratic"</span>,</span>
 <span>  objective <span class="op">=</span> <span class="st">"optimum_uncertainty"</span>,</span>
@@ -1732,7 +1734,7 @@ conditions.</p>
 <span>  <span class="va">mp</span>,</span>
 <span>  model <span class="op">=</span> <span class="st">"scheffe_quadratic"</span>,</span>
 <span>  process <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"temperature"</span>, <span class="st">"time"</span><span class="op">)</span>,</span>
-<span>  process_order <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  process_order <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  mixture_process <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -1772,7 +1774,7 @@ components.</p>
 <span>  process <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"temperature"</span>, <span class="st">"time"</span>, <span class="st">"speed"</span><span class="op">)</span>,</span>
 <span>  fraction <span class="op">=</span> <span class="fl">0.50</span>,</span>
 <span>  model <span class="op">=</span> <span class="st">"scheffe_quadratic"</span>,</span>
-<span>  process_order <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  process_order <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  mixture_process <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  seed <span class="op">=</span> <span class="fl">2601</span></span>
 <span><span class="op">)</span></span>
@@ -2173,10 +2175,11 @@ methodological comparisons.</p>
 <p>A single global polynomial may not be appropriate when blending
 behavior changes across a meaningful component threshold.</p>
 <div class="sourceCode" id="cb89"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">d_seg</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mix_demo_data.html">mix_demo_data</a></span><span class="op">(</span></span>
-<span>  <span class="st">"mixture"</span>,</span>
-<span>  n_rep <span class="op">=</span> <span class="fl">3</span>,</span>
-<span>  seed <span class="op">=</span> <span class="fl">4201</span></span>
+<code class="sourceCode R"><span><span class="va">d_seg</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mix_design.html">mix_design</a></span><span class="op">(</span><span class="va">sp</span>, <span class="st">"simplex_lattice"</span>, degree <span class="op">=</span> <span class="fl">8</span><span class="op">)</span><span class="op">$</span><span class="va">data</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">4201</span><span class="op">)</span></span>
+<span><span class="va">d_seg</span><span class="op">$</span><span class="va">response</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/with.html" class="external-link">with</a></span><span class="op">(</span></span>
+<span>  <span class="va">d_seg</span>,</span>
+<span>  <span class="fl">2</span> <span class="op">*</span> <span class="va">A</span> <span class="op">+</span> <span class="fl">5</span> <span class="op">*</span> <span class="va">B</span> <span class="op">+</span> <span class="fl">3</span> <span class="op">*</span> <span class="va">C</span> <span class="op">+</span> <span class="fl">2</span> <span class="op">*</span> <span class="va">A</span> <span class="op">*</span> <span class="va">B</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">d_seg</span><span class="op">)</span>, <span class="fl">0</span>, <span class="fl">0.1</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">seg_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mix_segmented_fit.html">mix_segmented_fit</a></span><span class="op">(</span></span>
@@ -3146,7 +3149,7 @@ rendering environment.</p>
 <span><span class="va">fit_c</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mix_fit.html">mix_fit</a></span><span class="op">(</span></span>
 <span>  <span class="st">"response"</span>,</span>
 <span>  <span class="va">obs</span>,</span>
-<span>  <span class="va">d_I</span>,</span>
+<span>  <span class="va">d_I</span><span class="op">$</span><span class="va">spec</span>,</span>
 <span>  model <span class="op">=</span> <span class="st">"scheffe_quadratic"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -3424,7 +3427,7 @@ expensive.</p>
 <span><span class="va">f0</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mix_fit.html">mix_fit</a></span><span class="op">(</span></span>
 <span>  <span class="st">"response"</span>,</span>
 <span>  <span class="va">stage1</span>,</span>
-<span>  <span class="va">d0</span>,</span>
+<span>  <span class="va">d0</span><span class="op">$</span><span class="va">spec</span>,</span>
 <span>  <span class="st">"scheffe_quadratic"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -3652,10 +3655,9 @@ domain.</p>
 <p>The fixed-sum constraint makes ordinary factorial interpretation
 invalid.</p>
 <p>Use:</p>
-<div class="sourceCode" id="cb163"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/mix_spec.html">mix_spec</a></span><span class="op">(</span><span class="op">)</span></span>
+<pre class="text"><code><span><span class="fu"><a href="../reference/mix_spec.html">mix_spec</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/mix_basis.html">mix_basis</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/mix_effects.html">mix_effects</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/mix_effects.html">mix_effects</a></span><span class="op">(</span><span class="op">)</span></span></code></pre>
 <hr>
 </div>
 <div class="section level3">
@@ -3664,10 +3666,9 @@ invalid.</p>
 <p>The response surface is scientifically meaningful only over the
 formulations that can actually be prepared.</p>
 <p>Use:</p>
-<div class="sourceCode" id="cb164"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/mix_spec.html">mix_spec</a></span><span class="op">(</span><span class="op">)</span></span>
+<pre class="text"><code><span><span class="fu"><a href="../reference/mix_spec.html">mix_spec</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/mix_vertices.html">mix_vertices</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/mix_region.html">mix_region</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/mix_region.html">mix_region</a></span><span class="op">(</span><span class="op">)</span></span></code></pre>
 <hr>
 </div>
 <div class="section level3">
@@ -3677,10 +3678,9 @@ region by habit<a class="anchor" aria-label="anchor" href="#using-a-classical-si
 <p>A classical design may collapse to a poor subset after constraints
 are applied.</p>
 <p>Use:</p>
-<div class="sourceCode" id="cb165"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/mix_design.html">mix_design</a></span><span class="op">(</span><span class="va">...</span>, type <span class="op">=</span> <span class="st">"extreme_vertices"</span><span class="op">)</span></span>
+<pre class="text"><code><span><span class="fu"><a href="../reference/mix_design.html">mix_design</a></span><span class="op">(</span><span class="va">...</span>, type <span class="op">=</span> <span class="st">"extreme_vertices"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/mix_optimal_design.html">mix_optimal_design</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/mix_design_eval.html">mix_design_eval</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/mix_design_eval.html">mix_design_eval</a></span><span class="op">(</span><span class="op">)</span></span></code></pre>
 <hr>
 </div>
 <div class="section level3">
@@ -3689,12 +3689,11 @@ are applied.</p>
 <p>D-optimality is centered on parameter precision. Prediction-oriented
 work may be better served by I or G criteria.</p>
 <p>Use:</p>
-<div class="sourceCode" id="cb166"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/mix_optimal_design.html">mix_optimal_design</a></span><span class="op">(</span></span>
+<pre class="text"><code><span><span class="fu"><a href="../reference/mix_optimal_design.html">mix_optimal_design</a></span><span class="op">(</span></span>
 <span>  criterion <span class="op">=</span> <span class="st">"I"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="../reference/mix_design_eval.html">mix_design_eval</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/mix_design_eval.html">mix_design_eval</a></span><span class="op">(</span><span class="op">)</span></span></code></pre>
 <hr>
 </div>
 <div class="section level3">
@@ -3704,9 +3703,8 @@ without pure error and lack of fit<a class="anchor" aria-label="anchor" href="#r
 </h3>
 <p>Replicated blends allow a more direct model-adequacy check.</p>
 <p>Use:</p>
-<div class="sourceCode" id="cb167"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/mix_anova.html">mix_anova</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/mix_diagnose.html">mix_diagnose</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<pre class="text"><code><span><span class="fu"><a href="../reference/mix_anova.html">mix_anova</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/mix_diagnose.html">mix_diagnose</a></span><span class="op">(</span><span class="op">)</span></span></code></pre>
 <hr>
 </div>
 <div class="section level3">
@@ -3714,14 +3712,13 @@ without pure error and lack of fit<a class="anchor" aria-label="anchor" href="#r
 </h3>
 <p>A coefficient belongs to a constrained blending basis.</p>
 <p>Use:</p>
-<div class="sourceCode" id="cb168"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/mix_effects.html">mix_effects</a></span><span class="op">(</span></span>
+<pre class="text"><code><span><span class="fu"><a href="../reference/mix_effects.html">mix_effects</a></span><span class="op">(</span></span>
 <span>  type <span class="op">=</span> <span class="st">"cox"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/mix_effects.html">mix_effects</a></span><span class="op">(</span></span>
 <span>  type <span class="op">=</span> <span class="st">"substitution"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<span><span class="op">)</span></span></code></pre>
 <hr>
 </div>
 <div class="section level3">
@@ -3730,20 +3727,18 @@ without pure error and lack of fit<a class="anchor" aria-label="anchor" href="#r
 <p>Parameter estimates can become unstable even when the fitted surface
 appears smooth.</p>
 <p>Use:</p>
-<div class="sourceCode" id="cb169"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/mix_collinearity.html">mix_collinearity</a></span><span class="op">(</span><span class="op">)</span></span>
+<pre class="text"><code><span><span class="fu"><a href="../reference/mix_collinearity.html">mix_collinearity</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/mix_design_eval.html">mix_design_eval</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/mix_augment.html">mix_augment</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/mix_augment.html">mix_augment</a></span><span class="op">(</span><span class="op">)</span></span></code></pre>
 <hr>
 </div>
 <div class="section level3">
 <h3 id="reducing-a-model-only-by-p-values">75. Reducing a model only by p-values<a class="anchor" aria-label="anchor" href="#reducing-a-model-only-by-p-values"></a>
 </h3>
 <p>Use several sources of evidence.</p>
-<div class="sourceCode" id="cb170"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/mix_reduce.html">mix_reduce</a></span><span class="op">(</span><span class="op">)</span></span>
+<pre class="text"><code><span><span class="fu"><a href="../reference/mix_reduce.html">mix_reduce</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/mix_compare.html">mix_compare</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/mix_diagnose.html">mix_diagnose</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/mix_diagnose.html">mix_diagnose</a></span><span class="op">(</span><span class="op">)</span></span></code></pre>
 <p>Preserve hierarchy and scientific meaning.</p>
 <hr>
 </div>
@@ -3754,10 +3749,9 @@ appears smooth.</p>
 can have a precisely computed but scientifically meaningless
 optimum.</p>
 <p>Use:</p>
-<div class="sourceCode" id="cb171"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/mix_diagnose.html">mix_diagnose</a></span><span class="op">(</span><span class="op">)</span></span>
+<pre class="text"><code><span><span class="fu"><a href="../reference/mix_diagnose.html">mix_diagnose</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/mix_anova.html">mix_anova</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/mix_optimize.html">mix_optimize</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/mix_optimize.html">mix_optimize</a></span><span class="op">(</span><span class="op">)</span></span></code></pre>
 <p>in that order.</p>
 <hr>
 </div>
@@ -3765,9 +3759,8 @@ optimum.</p>
 <h3 id="reporting-only-one-exact-optimum">77. Reporting only one exact optimum<a class="anchor" aria-label="anchor" href="#reporting-only-one-exact-optimum"></a>
 </h3>
 <p>Use:</p>
-<div class="sourceCode" id="cb172"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/mix_optimize.html">mix_optimize</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/mix_optimum_ci.html">mix_optimum_ci</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<pre class="text"><code><span><span class="fu"><a href="../reference/mix_optimize.html">mix_optimize</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/mix_optimum_ci.html">mix_optimum_ci</a></span><span class="op">(</span><span class="op">)</span></span></code></pre>
 <p>and inspect the near-optimal region.</p>
 <hr>
 </div>
@@ -3775,12 +3768,11 @@ optimum.</p>
 <h3 id="ignoring-the-experimental-hierarchy-in-a-split-plot">78. Ignoring the experimental hierarchy in a split plot<a class="anchor" aria-label="anchor" href="#ignoring-the-experimental-hierarchy-in-a-split-plot"></a>
 </h3>
 <p>Use:</p>
-<div class="sourceCode" id="cb173"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/mix_design.html">mix_design</a></span><span class="op">(</span></span>
+<pre class="text"><code><span><span class="fu"><a href="../reference/mix_design.html">mix_design</a></span><span class="op">(</span></span>
 <span>  type <span class="op">=</span> <span class="st">"split_plot"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="../reference/mix_fit_mixed.html">mix_fit_mixed</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/mix_fit_mixed.html">mix_fit_mixed</a></span><span class="op">(</span><span class="op">)</span></span></code></pre>
 <p>when a whole-plot structure is present.</p>
 <hr>
 </div>
@@ -3790,9 +3782,8 @@ best<a class="anchor" aria-label="anchor" href="#calling-a-multiresponse-desirab
 </h3>
 <p>Desirability depends on declared goals, limits, and weights.</p>
 <p>Use:</p>
-<div class="sourceCode" id="cb174"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/mix_multiopt.html">mix_multiopt</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/mix_plot.html">mix_plot</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"pareto"</span><span class="op">)</span></span></code></pre></div>
+<pre class="text"><code><span><span class="fu"><a href="../reference/mix_multiopt.html">mix_multiopt</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/mix_plot.html">mix_plot</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"pareto"</span><span class="op">)</span></span></code></pre>
 <p>to communicate the assumptions and alternatives.</p>
 <hr>
 </div>
@@ -3801,12 +3792,10 @@ best<a class="anchor" aria-label="anchor" href="#calling-a-multiresponse-desirab
 in advance<a class="anchor" aria-label="anchor" href="#using-bayesian-optimization-when-all-runs-can-be-planned-cheaply-in-advance"></a>
 </h3>
 <p>Use classical or optimal design first:</p>
-<div class="sourceCode" id="cb175"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/mix_optimal_design.html">mix_optimal_design</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/mix_augment.html">mix_augment</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<pre class="text"><code><span><span class="fu"><a href="../reference/mix_optimal_design.html">mix_optimal_design</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/mix_augment.html">mix_augment</a></span><span class="op">(</span><span class="op">)</span></span></code></pre>
 <p>Reserve:</p>
-<div class="sourceCode" id="cb176"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/mix_bo.html">mix_bo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<pre class="text"><code><span><span class="fu"><a href="../reference/mix_bo.html">mix_bo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre>
 <p>for a genuinely sequential expensive-experiment setting.</p>
 <hr>
 </div>
@@ -3815,10 +3804,9 @@ in advance<a class="anchor" aria-label="anchor" href="#using-bayesian-optimizati
 </h3>
 <p>Use numeric objects and static publication outputs as the
 authoritative record.</p>
-<div class="sourceCode" id="cb177"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/mix_predict.html">mix_predict</a></span><span class="op">(</span><span class="op">)</span></span>
+<pre class="text"><code><span><span class="fu"><a href="../reference/mix_predict.html">mix_predict</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/mix_plot.html">mix_plot</a></span><span class="op">(</span>file <span class="op">=</span> <span class="st">"figure.pdf"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/mix_report.html">mix_report</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/mix_report.html">mix_report</a></span><span class="op">(</span><span class="op">)</span></span></code></pre>
 <hr>
 </div>
 </div>
@@ -5017,6 +5005,8 @@ first file a new user creates after installing
 <span>  n_rep <span class="op">=</span> <span class="fl">3</span>,</span>
 <span>  seed <span class="op">=</span> <span class="fl">20260813</span></span>
 <span><span class="op">)</span></span>
+<span><span class="co"># Shrink the simulated proportions into the constrained region of step 2.</span></span>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">nm</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span><span class="op">)</span><span class="op">)</span> <span class="va">dat</span><span class="op">[[</span><span class="va">nm</span><span class="op">]</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">0.8</span> <span class="op">*</span> <span class="va">dat</span><span class="op">[[</span><span class="va">nm</span><span class="op">]</span><span class="op">]</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">/</span> <span class="fl">3</span></span>
 <span></span>
 <span><span class="co"># 7. Fit a Scheffé quadratic surface.</span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mix_fit.html">mix_fit</a></span><span class="op">(</span></span>

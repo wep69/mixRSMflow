@@ -706,7 +706,7 @@ After adding the long tutorials and any wrappers, rerun:
 
 1.  static API audit;
 2.  Markdown/Rmd fence validation;
-3.  `devtools::build_vignettes()`;
+3.  [`devtools::build_vignettes()`](https://devtools.r-lib.org/reference/build_vignettes.html);
 4.  [`pkgdown::build_site()`](https://pkgdown.r-lib.org/reference/build_site.html);
 5.  link inspection;
 6.  `R CMD build`;

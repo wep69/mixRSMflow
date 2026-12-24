@@ -291,7 +291,7 @@ Fit:
 fit1 <- mix_fit(
   "response",
   stage1,
-  d0,
+  d0$spec,
   model = "scheffe_quadratic"
 )
 
@@ -520,7 +520,7 @@ dat1$index <- with(
 f1 <- mix_fit(
   "index",
   dat1,
-  d0,
+  d0$spec,
   "scheffe_quadratic"
 )
 
@@ -859,6 +859,7 @@ check:
 
 ``` r
 
+proposals <- d1$data
 abs(rowSums(proposals[, sp$components]) - sp$total)
 ```
 

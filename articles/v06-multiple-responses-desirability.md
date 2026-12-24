@@ -608,7 +608,7 @@ mf_sub <- mix_multi_fit(
   c("biomass", "cost", "EC", "stability"),
   dat,
   sp_sub,
-  model = "scheffe_quadratic"
+  model = "scheffe_linear"
 )
 ```
 

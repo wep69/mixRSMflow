@@ -73,9 +73,12 @@ verificação nesta rodada.
 ## Validação local (R instalado)
 
 Na raiz do código-fonte, instalar dependências, executar
-`devtools::load_all()` e
-`testthat::test_file("tests/testthat/test-binary-09D.R")`, depois
-`devtools::test()`, `devtools::build_vignettes()` e `devtools::check()`.
+[`devtools::load_all()`](https://devtools.r-lib.org/reference/load_all.html)
+e `testthat::test_file("tests/testthat/test-binary-09D.R")`, depois
+[`devtools::test()`](https://devtools.r-lib.org/reference/test.html),
+[`devtools::build_vignettes()`](https://devtools.r-lib.org/reference/build_vignettes.html)
+e
+[`devtools::check()`](https://devtools.r-lib.org/reference/check.html).
 Inspecionar PDF/SVG e TIFF (300/600 dpi), verificar a complementaridade
 dos eixos e a legenda em português/inglês. Com plotly e htmlwidgets
 instalados, verificar conversão e HTML; com shiny instalado, testar

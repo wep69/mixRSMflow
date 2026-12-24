@@ -107,6 +107,8 @@ d <- mix_demo_data(
   n_rep = 3,
   seed = 29001
 )
+# Shrink the simulated proportions into the constrained region of sp.
+for (nm in c("A", "B", "C")) d[[nm]] <- 0.8 * d[[nm]] + 0.2 / 3
 
 fit <- mix_fit(
   "response",
@@ -618,7 +620,7 @@ fit_sub <- mix_fit(
   "biomass",
   dat,
   sp_sub,
-  "scheffe_quadratic"
+  "scheffe_linear"
 )
 
 mix_diagnose(fit_sub)

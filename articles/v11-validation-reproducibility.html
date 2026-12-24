@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mixRSMflow</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0.9006</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0.9007</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -787,7 +787,7 @@ development tree:</p>
 <div class="section level3">
 <h3 id="install-the-built-tarball-into-a-temporary-library">30. Install the built tarball into a temporary library<a class="anchor" aria-label="anchor" href="#install-the-built-tarball-into-a-temporary-library"></a>
 </h3>
-<p>A package that works only under <code>devtools::load_all()</code> is
+<p>A package that works only under <code><a href="https://devtools.r-lib.org/reference/load_all.html" class="external-link">devtools::load_all()</a></code> is
 not sufficiently validated.</p>
 <p>The clean-install gate confirms:</p>
 <ul>
@@ -922,7 +922,7 @@ requires them.</li>
 </h3>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/mix_report.html">mix_report</a></span><span class="op">(</span></span>
-<span>  <span class="va">d</span>,</span>
+<span>  <span class="va">fit</span>,</span>
 <span>  file <span class="op">=</span> <span class="st">"design_report.md"</span>,</span>
 <span>  include_session <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -981,7 +981,7 @@ dossier.</p>
 <h3 id="stage-3-r-parse-and-load">43. Stage 3: R parse and load<a class="anchor" aria-label="anchor" href="#stage-3-r-parse-and-load"></a>
 </h3>
 <p>Run every R file through the R parser and
-<code>devtools::load_all()</code>.</p>
+<code><a href="https://devtools.r-lib.org/reference/load_all.html" class="external-link">devtools::load_all()</a></code>.</p>
 </div>
 <div class="section level3">
 <h3 id="stage-4-documentation">44. Stage 4: documentation<a class="anchor" aria-label="anchor" href="#stage-4-documentation"></a>
@@ -1595,7 +1595,7 @@ science even when the model numbers are correct.</p>
 </h3>
 <p>A report template exists in the source tree but is omitted from the
 built tarball because of an ignore rule.
-<code>devtools::load_all()</code> works, but the installed package
+<code><a href="https://devtools.r-lib.org/reference/load_all.html" class="external-link">devtools::load_all()</a></code> works, but the installed package
 fails. Clean-install validation from the real R-built tarball catches
 this class of packaging defect.</p>
 <hr>

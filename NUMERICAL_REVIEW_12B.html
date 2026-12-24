@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">mixRSMflow</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0.9006</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0.9007</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,7 +51,7 @@
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="ex">python</span> tools/replay_benchmarks_12B.py evidence_replay_new</span>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="ex">python</span> tools/numerical_review_12B.py</span></code></pre></div>
 <p>O primeiro comando retorna código não zero enquanto o benchmark histórico do biplot divergir. O resultado científico de cada registro deve ser inspecionado também quando o código de saída é zero. Os registros desta execução estão em <code>validation/12B/</code>, os índices em <code>inst/metadata/benchmark_replay_12B.*</code>, o resultado novo em <code>inst/metadata/numerical_review_12B.json</code>, e as pendências atualizadas em <code>inst/metadata/open_gates_12B.csv</code>.</p>
-<p>Em R, a partir do diretório raiz da fonte, após instalar dependências: <code>devtools::load_all(); testthat::test_local(filter="numerical-12B")</code>. Em seguida execute a suíte integral e os perfis de validação anteriores. Não trate skips como aprovação. A execução e os diagnósticos de R, a validação em Windows 11, a cobertura mais ampla, os direitos de redistribuição dos dados de Cornell, a compatibilidade rsmFlow e as demais pendências continuam abertas.</p>
+<p>Em R, a partir do diretório raiz da fonte, após instalar dependências: <code><a href="https://devtools.r-lib.org/reference/load_all.html" class="external-link">devtools::load_all(); testthat::test_local(filter="numerical-12B")</a></code>. Em seguida execute a suíte integral e os perfis de validação anteriores. Não trate skips como aprovação. A execução e os diagnósticos de R, a validação em Windows 11, a cobertura mais ampla, os direitos de redistribuição dos dados de Cornell, a compatibilidade rsmFlow e as demais pendências continuam abertas.</p>
 <p>Não houve execução direta de skills científicas específicas. Nenhuma nova dependência obrigatória R.</p>
 </div>
 </div>

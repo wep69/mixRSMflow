@@ -3,7 +3,7 @@
 **Integrated Design, Modeling, Optimization and Visualization for
 Mixture Experiments**
 
-Development version **0.13.0.9006** (GitHub pre-release; locally
+Development version **0.13.0.9007** (GitHub pre-release; locally
 validated on Windows on 2026-12-24 — see *Validation status* below and
 `NEWS.md`).
 
@@ -41,7 +41,7 @@ With base R only, after installing dependencies:
 
 ``` sh
 R CMD build mixRSMflow
-R CMD INSTALL mixRSMflow_0.13.0.9005.tar.gz
+R CMD INSTALL mixRSMflow_0.13.0.9007.tar.gz
 ```
 
 ## Core workflow
@@ -212,22 +212,29 @@ reproducibility and the integrated end-to-end tutorial.
 
 ## Validation status of this development snapshot
 
-Versions 0.13.0.9005/0.13.0.9006 were validated locally on Windows 11
-with R 4.6.2 (full `VALIDATE_WINDOWS.ps1` profile): 103 R files parsed;
-`R CMD build` rendered all 33 vignettes; 147 testthat blocks (1115
-expectations) passed with no failures, errors, warnings or skips; 22
-standalone examples and the frozen battery passed;
+Versions 0.13.0.9005, 0.13.0.9006 and 0.13.0.9007 were validated locally
+on Windows 11 with R 4.6.2 (full `VALIDATE_WINDOWS.ps1` profile): 103 R
+files parsed; `R CMD build` rendered all 33 vignettes; 147 testthat
+blocks (1115 expectations) passed with no failures, errors, warnings or
+skips; 22 standalone examples and the frozen battery passed;
 `R CMD check --as-cran` finished with **0 ERROR / 0 WARNING / 1 NOTE**
 (the NOTE is the CRAN incoming-feasibility notice for a new development
 version). The tarballs were submitted to the win-builder (R-release and
 R-oldrelease): the R-oldrelease log for 0.13.0.9005 returned
-`Status: 1 NOTE` (the same incoming NOTE, plus spelling false positives
-in DESCRIPTION and a ScienceDirect URL that returned HTTP 403 — the URL
-is replaced by its DOI in 0.13.0.9006); the R-release log is still
-delivered by e-mail to the maintainer. This is a local technical
-validation, not CRAN acceptance or scientific certification: manual
-gates on textbook-fixture redistribution rights and some scientific
-scope decisions remain open (see `inst/metadata/open_gates_12B.csv`).
+`Status: 1 NOTE` (incoming NOTE, spelling false positives in DESCRIPTION
+and a ScienceDirect URL that returned HTTP 403); 0.13.0.9006 replaced
+that URL by its DOI and returned the same `Status: 1 NOTE` without the
+URL subitem; the R-release log is still delivered by e-mail. 0.13.0.9007
+tests every non-executed code block (no `\dontrun` exists; the eight
+`eval=FALSE` chunks and the v01-v11 display blocks ran sequentially per
+vignette: 457 blocks, 0 errors) and fixes the vignette documentation
+drift and illustrations that failed (estimable
+mixture-process/split-plot designs, segmented example with residual
+degrees of freedom, obsolete argument names and signature pseudocode
+blocks). This is a local technical validation, not CRAN acceptance or
+scientific certification: manual gates on textbook-fixture
+redistribution rights and some scientific scope decisions remain open
+(see `inst/metadata/open_gates_12B.csv`).
 
 ## Release metadata
 

@@ -13,11 +13,11 @@ Source:
 
 Pereira W, Martinez M (????). *mixRSMflow: Integrated Design, Modeling,
 Optimization and Visualization for Mixture Experiments*. R package
-version 0.13.0.9006, <https://github.com/wep69/mixRSMflow>.
+version 0.13.0.9007, <https://github.com/wep69/mixRSMflow>.
 
     @Manual{,
       title = {mixRSMflow: Integrated Design, Modeling, Optimization and Visualization for Mixture Experiments},
       author = {Walter Esfrain Pereira and Magali Haidee Pereira Martinez},
-      note = {R package version 0.13.0.9006},
+      note = {R package version 0.13.0.9007},
       url = {https://github.com/wep69/mixRSMflow},
     }

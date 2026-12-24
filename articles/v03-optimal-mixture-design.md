@@ -635,7 +635,7 @@ Concern arises when:
 
 mix_plot(
   ev_I,
-  type = "prediction_variance"
+  type = "vdg"
 )
 ```
 
@@ -1041,9 +1041,9 @@ mix_plot(EG, "fds")
 
 ``` r
 
-mix_plot(ED, "prediction_variance")
-mix_plot(EI, "prediction_variance")
-mix_plot(EG, "prediction_variance")
+mix_plot(ED, "vdg")
+mix_plot(EI, "vdg")
+mix_plot(EG, "vdg")
 ```
 
 #### Step 7: check conditioning
@@ -1266,7 +1266,6 @@ E <- mix_design_eval(
 print(E)
 mix_plot(E, "fds")
 mix_plot(E, "vdg")
-mix_plot(E, "prediction_variance")
 
 mix_audit_trail(od)
 ```

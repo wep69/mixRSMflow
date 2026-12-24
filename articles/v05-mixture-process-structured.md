@@ -133,12 +133,12 @@ sp <- mix_spec(
 mp <- mix_design(
   spec = sp,
   type = "mixture_process",
-  base_type = "simplex_centroid",
+  base_type = "simplex_lattice",
   process = list(
     spray_volume = c(20, 40),
     temperature = c(20, 30, 40)
   ),
-  degree = 2,
+  degree = 3,
   seed = 27001
 )
 
@@ -225,7 +225,7 @@ fit_mp <- mix_fit(
   data = mp,
   model = "scheffe_quadratic",
   process = c("spray_volume", "temperature"),
-  process_order = 2,
+  process_order = 1,
   mixture_process = TRUE
 )
 
@@ -297,8 +297,8 @@ mp_half <- mix_fractionate_process(
   design = mp_large,
   process = c("temperature", "spray_volume", "dry_time"),
   fraction = 0.50,
-  model = "scheffe_quadratic",
-  process_order = 2,
+  model = "scheffe_linear",
+  process_order = 1,
   mixture_process = TRUE,
   seed = 27101,
   exchange_iter = 500
@@ -491,7 +491,8 @@ A fully randomized run order may be operationally impossible.
 sp_split <- mix_design(
   sp,
   type = "split_plot",
-  base_type = "simplex_centroid",
+  base_type = "simplex_lattice",
+  degree = 3,
   process = list(
     temperature = c(20, 40),
     spray_volume = c(20, 40)
@@ -555,6 +556,7 @@ if (requireNamespace("lme4", quietly = TRUE)) {
     random = "(1 | .whole_plot)",
     model = "scheffe_quadratic",
     process = c("temperature", "spray_volume"),
+    process_order = 1,
     mixture_process = TRUE
   )
 
@@ -625,7 +627,8 @@ sp <- mix_spec(
 design <- mix_design(
   sp,
   type = "split_plot",
-  base_type = "simplex_centroid",
+  base_type = "simplex_lattice",
+  degree = 3,
   process = list(
     temperature = c(20, 30, 40),
     spray_volume = c(20, 30, 40)
@@ -670,6 +673,7 @@ if (requireNamespace("lme4", quietly = TRUE)) {
     random = "(1 | .whole_plot)",
     model = "scheffe_quadratic",
     process = c("temperature", "spray_volume"),
+    process_order = 1,
     mixture_process = TRUE
   )
 }
@@ -679,8 +683,8 @@ if (requireNamespace("lme4", quietly = TRUE)) {
 
 ``` r
 
-if (exists("fit")) {
-  mix_diagnose(fit)
+if (exists("fit") && inherits(fit, "mix_fit_mixed")) {
+  mix_variance_components(fit)
 }
 ```
 
@@ -875,6 +879,7 @@ fit <- mix_fit(
   mp,
   model = "scheffe_quadratic",
   process = c("temperature", "time"),
+  process_order = 1,
   mixture_process = TRUE
 )
 

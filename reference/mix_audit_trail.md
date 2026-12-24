@@ -37,16 +37,16 @@ sp <- mix_spec(c("A", "B", "C"))
 d <- mix_design(sp, "simplex_centroid")
 mix_audit_trail(d)
 #>         step                    time
-#> 1 mix_design 2026-12-24 03:59:27 UTC
+#> 1 mix_design 2026-12-24 06:10:00 UTC
 #>                                                                                                                                                                                                                                                                                                                details
 #> 1 List of 10  $ type            : chr "simplex_centroid"  $ n               : int 7  $ seed            : int 1  $ randomized      : logi FALSE  $ degree          : int 3  $ blocks          : NULL  $ hard_to_change  : NULL  $ geometry        : chr "L_simplex"  $ affine_dimension: NULL  $ edge_count      : NULL
 fit <- mix_fit("response", mix_demo_data("mixture", n_rep = 2, seed = 30), sp)
 mix_audit_trail(fit)
 #>      step                    time
-#> 1 mix_fit 2026-12-24 03:59:27 UTC
+#> 1 mix_fit 2026-12-24 06:10:00 UTC
 #>                                                                                                                                   details
 #> 1 List of 5  $ response: chr "response"  $ model   : chr "scheffe_quadratic"  $ engine  : chr "lm"  $ n       : int 20  $ p       : int 6
 mix_audit_trail(sp)
 #>       step                    time                                   details
-#> 1 mix_spec 2026-12-24 03:59:27 UTC List of 2  $ q    : int 3  $ total: num 1
+#> 1 mix_spec 2026-12-24 06:10:00 UTC List of 2  $ q    : int 3  $ total: num 1
 ```

@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mixRSMflow</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0.9006</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0.9007</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -782,7 +782,7 @@ tables.</p>
 <div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/mix_compare.html">mix_compare</a></span><span class="op">(</span></span>
 <span>  <span class="va">m_big</span>,</span>
-<span>  <span class="va">red</span><span class="op">$</span><span class="va">fit</span>,</span>
+<span>  <span class="va">red</span><span class="op">$</span><span class="va">selected</span>,</span>
 <span>  criterion <span class="op">=</span> <span class="st">"PRESS"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="section level4">
@@ -819,10 +819,11 @@ threshold;</li>
 <h3 id="fit-two-regimes">21. Fit two regimes<a class="anchor" aria-label="anchor" href="#fit-two-regimes"></a>
 </h3>
 <div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">d_seg</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mix_demo_data.html">mix_demo_data</a></span><span class="op">(</span></span>
-<span>  <span class="st">"mixture"</span>,</span>
-<span>  n_rep <span class="op">=</span> <span class="fl">3</span>,</span>
-<span>  seed <span class="op">=</span> <span class="fl">26201</span></span>
+<code class="sourceCode R"><span><span class="va">d_seg</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mix_design.html">mix_design</a></span><span class="op">(</span><span class="va">sp</span>, <span class="st">"simplex_lattice"</span>, degree <span class="op">=</span> <span class="fl">8</span><span class="op">)</span><span class="op">$</span><span class="va">data</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">26201</span><span class="op">)</span></span>
+<span><span class="va">d_seg</span><span class="op">$</span><span class="va">response</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/with.html" class="external-link">with</a></span><span class="op">(</span></span>
+<span>  <span class="va">d_seg</span>,</span>
+<span>  <span class="fl">2</span> <span class="op">*</span> <span class="va">A</span> <span class="op">+</span> <span class="fl">5</span> <span class="op">*</span> <span class="va">B</span> <span class="op">+</span> <span class="fl">3</span> <span class="op">*</span> <span class="va">C</span> <span class="op">+</span> <span class="fl">2</span> <span class="op">*</span> <span class="va">A</span> <span class="op">*</span> <span class="va">B</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">d_seg</span><span class="op">)</span>, <span class="fl">0</span>, <span class="fl">0.1</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">seg</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mix_segmented_fit.html">mix_segmented_fit</a></span><span class="op">(</span></span>
@@ -1129,6 +1130,8 @@ parameterization and genuinely different model space.</label></li>
 <span></span>
 <span><span class="va">sp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mix_spec.html">mix_spec</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span><span class="op">)</span>, lower <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.05</span>, <span class="fl">0.05</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mix_demo_data.html">mix_demo_data</a></span><span class="op">(</span><span class="st">"mixture"</span>, n_rep <span class="op">=</span> <span class="fl">3</span>, seed <span class="op">=</span> <span class="fl">20260813</span><span class="op">)</span></span>
+<span><span class="co"># Shrink the simulated proportions into the constrained, strictly positive region.</span></span>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">nm</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span><span class="op">)</span><span class="op">)</span> <span class="va">d</span><span class="op">[[</span><span class="va">nm</span><span class="op">]</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">0.69</span> <span class="op">*</span> <span class="va">d</span><span class="op">[[</span><span class="va">nm</span><span class="op">]</span><span class="op">]</span> <span class="op">+</span> <span class="fl">0.31</span> <span class="op">/</span> <span class="fl">3</span></span>
 <span></span>
 <span><span class="va">m_s</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mix_fit.html">mix_fit</a></span><span class="op">(</span><span class="st">"response"</span>, <span class="va">d</span>, <span class="va">sp</span>, <span class="st">"scheffe_quadratic"</span><span class="op">)</span></span>
 <span></span>
@@ -1237,14 +1240,18 @@ stability must be evaluated together.</p>
 <p>Use a nutrient system where all components are strictly positive.</p>
 <p>Fit:</p>
 <div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">m_ratio</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mix_fit.html">mix_fit</a></span><span class="op">(</span></span>
-<span>  <span class="st">"response"</span>, <span class="va">d_lab</span>, <span class="va">sp_lab</span>,</span>
+<code class="sourceCode R"><span><span class="co"># Ratio and log-contrast models need strictly positive components.</span></span>
+<span><span class="va">d_pos</span> <span class="op">&lt;-</span> <span class="va">d_lab</span></span>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">nm</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span><span class="op">)</span><span class="op">)</span> <span class="va">d_pos</span><span class="op">[[</span><span class="va">nm</span><span class="op">]</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">0.69</span> <span class="op">*</span> <span class="va">d_pos</span><span class="op">[[</span><span class="va">nm</span><span class="op">]</span><span class="op">]</span> <span class="op">+</span> <span class="fl">0.31</span> <span class="op">/</span> <span class="fl">3</span></span>
+<span></span>
+<span><span class="va">m_ratio</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mix_fit.html">mix_fit</a></span><span class="op">(</span></span>
+<span>  <span class="st">"response"</span>, <span class="va">d_pos</span>, <span class="va">sp_lab</span>,</span>
 <span>  model <span class="op">=</span> <span class="st">"ratio"</span>,</span>
 <span>  denominator <span class="op">=</span> <span class="st">"A"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">m_log</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mix_fit.html">mix_fit</a></span><span class="op">(</span></span>
-<span>  <span class="st">"response"</span>, <span class="va">d_lab</span>, <span class="va">sp_lab</span>,</span>
+<span>  <span class="st">"response"</span>, <span class="va">d_pos</span>, <span class="va">sp_lab</span>,</span>
 <span>  model <span class="op">=</span> <span class="st">"logcontrast"</span>,</span>
 <span>  reference <span class="op">=</span> <span class="st">"A"</span></span>
 <span><span class="op">)</span></span></code></pre></div>

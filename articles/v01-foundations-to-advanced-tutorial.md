@@ -1563,8 +1563,10 @@ currently estimated optimum:
 
 ``` r
 
+d_plain <- mix_design(sp, type = "simplex_centroid")
+
 mix_augment(
-  d0,
+  d_plain,
   n_new = 2,
   model = "scheffe_quadratic",
   objective = "optimum_uncertainty",
@@ -1647,7 +1649,7 @@ fit_mp <- mix_fit(
   mp,
   model = "scheffe_quadratic",
   process = c("temperature", "time"),
-  process_order = 2,
+  process_order = 1,
   mixture_process = TRUE
 )
 
@@ -1692,7 +1694,7 @@ mp_frac <- mix_fractionate_process(
   process = c("temperature", "time", "speed"),
   fraction = 0.50,
   model = "scheffe_quadratic",
-  process_order = 2,
+  process_order = 1,
   mixture_process = TRUE,
   seed = 2601
 )
@@ -2148,10 +2150,11 @@ changes across a meaningful component threshold.
 
 ``` r
 
-d_seg <- mix_demo_data(
-  "mixture",
-  n_rep = 3,
-  seed = 4201
+d_seg <- mix_design(sp, "simplex_lattice", degree = 8)$data
+set.seed(4201)
+d_seg$response <- with(
+  d_seg,
+  2 * A + 5 * B + 3 * C + 2 * A * B + rnorm(nrow(d_seg), 0, 0.1)
 )
 
 seg_fit <- mix_segmented_fit(
@@ -3230,7 +3233,7 @@ obs$response <- with(
 fit_c <- mix_fit(
   "response",
   obs,
-  d_I,
+  d_I$spec,
   model = "scheffe_quadratic"
 )
 ```
@@ -3515,7 +3518,7 @@ stage1$response <- with(
 f0 <- mix_fit(
   "response",
   stage1,
-  d0,
+  d0$spec,
   "scheffe_quadratic"
 )
 
@@ -3660,8 +3663,7 @@ invalid.
 
 Use:
 
-``` r
-
+``` text
 mix_spec()
 mix_basis()
 mix_effects()
@@ -3676,8 +3678,7 @@ formulations that can actually be prepared.
 
 Use:
 
-``` r
-
+``` text
 mix_spec()
 mix_vertices()
 mix_region()
@@ -3692,8 +3693,7 @@ applied.
 
 Use:
 
-``` r
-
+``` text
 mix_design(..., type = "extreme_vertices")
 mix_optimal_design()
 mix_design_eval()
@@ -3708,8 +3708,7 @@ work may be better served by I or G criteria.
 
 Use:
 
-``` r
-
+``` text
 mix_optimal_design(
   criterion = "I"
 )
@@ -3725,8 +3724,7 @@ Replicated blends allow a more direct model-adequacy check.
 
 Use:
 
-``` r
-
+``` text
 mix_anova()
 mix_diagnose()
 ```
@@ -3739,8 +3737,7 @@ A coefficient belongs to a constrained blending basis.
 
 Use:
 
-``` r
-
+``` text
 mix_effects(
   type = "cox"
 )
@@ -3759,8 +3756,7 @@ appears smooth.
 
 Use:
 
-``` r
-
+``` text
 mix_collinearity()
 mix_design_eval()
 mix_augment()
@@ -3772,8 +3768,7 @@ mix_augment()
 
 Use several sources of evidence.
 
-``` r
-
+``` text
 mix_reduce()
 mix_compare()
 mix_diagnose()
@@ -3790,8 +3785,7 @@ can have a precisely computed but scientifically meaningless optimum.
 
 Use:
 
-``` r
-
+``` text
 mix_diagnose()
 mix_anova()
 mix_optimize()
@@ -3805,8 +3799,7 @@ in that order.
 
 Use:
 
-``` r
-
+``` text
 mix_optimize()
 mix_optimum_ci()
 ```
@@ -3819,8 +3812,7 @@ and inspect the near-optimal region.
 
 Use:
 
-``` r
-
+``` text
 mix_design(
   type = "split_plot"
 )
@@ -3838,8 +3830,7 @@ Desirability depends on declared goals, limits, and weights.
 
 Use:
 
-``` r
-
+``` text
 mix_multiopt()
 mix_plot(type = "pareto")
 ```
@@ -3852,16 +3843,14 @@ to communicate the assumptions and alternatives.
 
 Use classical or optimal design first:
 
-``` r
-
+``` text
 mix_optimal_design()
 mix_augment()
 ```
 
 Reserve:
 
-``` r
-
+``` text
 mix_bo()
 ```
 
@@ -3874,8 +3863,7 @@ for a genuinely sequential expensive-experiment setting.
 Use numeric objects and static publication outputs as the authoritative
 record.
 
-``` r
-
+``` text
 mix_predict()
 mix_plot(file = "figure.pdf")
 mix_report()
@@ -4243,6 +4231,8 @@ dat <- mix_demo_data(
   n_rep = 3,
   seed = 20260813
 )
+# Shrink the simulated proportions into the constrained region of step 2.
+for (nm in c("A", "B", "C")) dat[[nm]] <- 0.8 * dat[[nm]] + 0.2 / 3
 
 # 7. Fit a Scheffé quadratic surface.
 fit <- mix_fit(

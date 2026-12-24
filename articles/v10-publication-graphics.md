@@ -297,7 +297,7 @@ not equivalent to a high-response region with low uncertainty.
 
 mix_plot(
   E,
-  type = "prediction_variance"
+  type = "vdg"
 )
 ```
 

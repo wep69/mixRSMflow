@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mixRSMflow</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0.9006</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0.9007</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,6 +33,10 @@
       <small>Source: <a href="https://github.com/wep69/mixRSMflow/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.13.0.9007" id="mixrsmflow-01309007">mixRSMflow 0.13.0.9007<a class="anchor" aria-label="anchor" href="#mixrsmflow-01309007"></a></h2>
+<ul><li>Tested every non-executed code block: there are no <code>\dontrun</code> examples in the package; the eight knitr <code>eval=FALSE</code> chunks (v13, v14, v24, v25, v30-v33) and all display blocks of the v01-v11 tutorials (never run at build time) were executed sequentially per vignette in isolated R sessions. Fixed the documentation drift and illustrations that failed: <code>category_totals</code> as a matrix in the categorized-component examples (v02); design-evaluation plots use <code>type = "vdg"</code> (v03, v10); <code>red$selected</code> instead of <code>red$fit</code> (v04); <code>d0$spec</code>/<code>d_I$spec</code> instead of the design object as <code>spec</code> (v01, v08); estimable designs/models for mixture-process and split-plot examples (simplex-lattice degree 3 base, <code>process_order = 1</code>, linear models for truncated constrained subspaces, shrinkage of simulated demo proportions into constrained/positive regions; v01, v04, v05, v06, v07, v09); segmented example re-based on a degree-8 lattice so both segments have residual degrees of freedom and finite intervals (v01, v04); <code><a href="../reference/mix_variance_components.html">mix_variance_components()</a></code> for a mixed-fit diagnostic (v05); <code>proposals &lt;- d1$data</code> in the feasibility exercise (v08); <code>mix_report(fit, ...)</code> with a fitted model (v11); signature-only summary blocks converted from <code>r to</code>text (v01). No statistical method or package code changed; the vignettes that deliberately hide code (<code>eval = FALSE</code> setup) remain as tutorials.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.13.0.9006" id="mixrsmflow-01309006">mixRSMflow 0.13.0.9006<a class="anchor" aria-label="anchor" href="#mixrsmflow-01309006"></a></h2>
 <ul><li>Replace the ScienceDirect publisher URL for Lai, Liu and Hwang (1994) with its DOI (<code>https://doi.org/10.1016/0377-2217(94)90282-8</code>) in vignette v18, the Pareto method note and the reference-verification metadata. The win-builder URL check returned HTTP 403 for the publisher URL; the DOI resolves. No methods or numerical results changed.</li>

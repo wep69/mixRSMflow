@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mixRSMflow</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0.9006</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0.9007</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -676,7 +676,7 @@ indispensable.</li>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/mix_plot.html">mix_plot</a></span><span class="op">(</span></span>
 <span>  <span class="va">ev_I</span>,</span>
-<span>  type <span class="op">=</span> <span class="st">"prediction_variance"</span></span>
+<span>  type <span class="op">=</span> <span class="st">"vdg"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>A prediction-variance map shows where the design is weak or
 strong.</p>
@@ -1086,9 +1086,9 @@ central.</p>
 <h4 id="step-6-inspect-prediction-variance-maps">Step 6: inspect prediction-variance maps<a class="anchor" aria-label="anchor" href="#step-6-inspect-prediction-variance-maps"></a>
 </h4>
 <div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/mix_plot.html">mix_plot</a></span><span class="op">(</span><span class="va">ED</span>, <span class="st">"prediction_variance"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/mix_plot.html">mix_plot</a></span><span class="op">(</span><span class="va">EI</span>, <span class="st">"prediction_variance"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/mix_plot.html">mix_plot</a></span><span class="op">(</span><span class="va">EG</span>, <span class="st">"prediction_variance"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/mix_plot.html">mix_plot</a></span><span class="op">(</span><span class="va">ED</span>, <span class="st">"vdg"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/mix_plot.html">mix_plot</a></span><span class="op">(</span><span class="va">EI</span>, <span class="st">"vdg"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/mix_plot.html">mix_plot</a></span><span class="op">(</span><span class="va">EG</span>, <span class="st">"vdg"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="step-7-check-conditioning">Step 7: check conditioning<a class="anchor" aria-label="anchor" href="#step-7-check-conditioning"></a>
@@ -1365,7 +1365,6 @@ constraints;</label></li>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">E</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/mix_plot.html">mix_plot</a></span><span class="op">(</span><span class="va">E</span>, <span class="st">"fds"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/mix_plot.html">mix_plot</a></span><span class="op">(</span><span class="va">E</span>, <span class="st">"vdg"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/mix_plot.html">mix_plot</a></span><span class="op">(</span><span class="va">E</span>, <span class="st">"prediction_variance"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/mix_audit_trail.html">mix_audit_trail</a></span><span class="op">(</span><span class="va">od</span><span class="op">)</span></span></code></pre></div>
 <hr>
