@@ -18,7 +18,7 @@ mix_spec(components, total = 1, lower = 0, upper = total,
   \item{tol}{Numerical feasibility tolerance.}
 }
 \description{
-Creates the central specification object used by all mixRSMflow workflows. Components are constrained to sum to `total`, while optional lower, upper, and linear restrictions define the feasible composition region.
+Creates the central specification object used by all mixRSMflow workflows. Components are constrained to sum to `total`, while optional lower, upper, and linear restrictions define the feasible composition region. Linear inequalities are normalized to unit coefficient norm; exact duplicate normalized rows retain the tightest bound.
 }
 \details{
 This help page is a prebuilt source-snapshot reference. The roxygen2 comments in the R source are authoritative and should be regenerated with roxygen2 during the local release gate.

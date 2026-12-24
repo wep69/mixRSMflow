@@ -23,3 +23,11 @@ skpr,Suggests,no,optimal-design interoperability
 Ternary,Suggests,no,ternary interoperability
 testthat,Suggests,no,tests
 vdiffr,Suggests,no,visual regression tests
+htmlwidgets,Suggests,no,HTML widget export
+viridisLite,Suggests,no,sequential publication palette
+parallel,Imports,yes,PSOCK and reproducible bootstrap
+DiagrammeR,Suggests,no,optional diagrams
+flextable,Suggests,no,editable table formatting
+gt,Suggests,no,table presentation
+officer,Suggests,no,Word document export
+openxlsx,Suggests,no,Excel export

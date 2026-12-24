@@ -1,0 +1,132 @@
+{
+  "status": "PASS",
+  "engine": "Python/NumPy independent reference",
+  "r_runtime": "NOT_RUN",
+  "cases": [
+    {
+      "id": "lattice_3_1",
+      "observed": 3,
+      "expected": 3
+    },
+    {
+      "id": "lattice_3_2",
+      "observed": 6,
+      "expected": 6
+    },
+    {
+      "id": "lattice_3_3",
+      "observed": 10,
+      "expected": 10
+    },
+    {
+      "id": "lattice_3_4",
+      "observed": 15,
+      "expected": 15
+    },
+    {
+      "id": "lattice_4_1",
+      "observed": 4,
+      "expected": 4
+    },
+    {
+      "id": "lattice_4_2",
+      "observed": 10,
+      "expected": 10
+    },
+    {
+      "id": "lattice_4_3",
+      "observed": 20,
+      "expected": 20
+    },
+    {
+      "id": "lattice_4_4",
+      "observed": 35,
+      "expected": 35
+    },
+    {
+      "id": "lattice_5_1",
+      "observed": 5,
+      "expected": 5
+    },
+    {
+      "id": "lattice_5_2",
+      "observed": 15,
+      "expected": 15
+    },
+    {
+      "id": "lattice_5_3",
+      "observed": 35,
+      "expected": 35
+    },
+    {
+      "id": "lattice_5_4",
+      "observed": 70,
+      "expected": 70
+    },
+    {
+      "id": "lattice_6_1",
+      "observed": 6,
+      "expected": 6
+    },
+    {
+      "id": "lattice_6_2",
+      "observed": 21,
+      "expected": 21
+    },
+    {
+      "id": "lattice_6_3",
+      "observed": 56,
+      "expected": 56
+    },
+    {
+      "id": "lattice_6_4",
+      "observed": 126,
+      "expected": 126
+    },
+    {
+      "id": "Cornell_4.10",
+      "observed": [
+        12,
+        18
+      ],
+      "expected": [
+        12,
+        18
+      ]
+    },
+    {
+      "id": "fixed_component",
+      "observed": [
+        2,
+        1
+      ],
+      "expected": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "Cornell_4.11_A",
+      "observed": [
+        8,
+        12
+      ],
+      "expected": [
+        8,
+        12
+      ]
+    },
+    {
+      "id": "Cornell_4.11_B",
+      "observed": [
+        8,
+        12
+      ],
+      "expected": [
+        8,
+        12
+      ]
+    }
+  ]
+}
+

@@ -70,6 +70,7 @@ VL  - 40
 IS  - 1
 SP  - 48
 EP  - 61
+DO  - 10.1080/00401706.1998.10485481
 ER  -
 
 TY  - BOOK
@@ -155,4 +156,44 @@ PY  - 2023
 VL  - 110
 SP  - 104928
 DO  - 10.1016/j.foodqual.2023.104928
+ER  -
+
+TY  - JOUR
+AU  - Derringer, George
+AU  - Suich, Ronald
+TI  - Simultaneous Optimization of Several Response Variables
+JO  - Journal of Quality Technology
+PY  - 1980
+VL  - 12
+IS  - 4
+SP  - 214
+EP  - 219
+DO  - 10.1080/00224065.1980.11980968
+ER  -
+
+TY  - JOUR
+AU  - Lai, Young-Jou
+AU  - Liu, Ting-Yun
+AU  - Hwang, Ching-Lai
+TI  - TOPSIS for MODM
+JO  - European Journal of Operational Research
+PY  - 1994
+VL  - 76
+IS  - 3
+SP  - 486
+EP  - 500
+DO  - 10.1016/0377-2217(94)90282-8
+ER  -
+
+TY  - JOUR
+AU  - Loy, Adam
+AU  - Korobova, Jenna
+TI  - Bootstrapping Clustered Data in R using lmeresampler
+JO  - The R Journal
+PY  - 2022
+VL  - 14
+IS  - 4
+SP  - 103
+EP  - 120
+DO  - 10.32614/RJ-2023-015
 ER  -

@@ -1,0 +1,52 @@
+{
+  "engine": "Python exact rational rank, integer incidence; NumPy segment example",
+  "r_runtime": "NOT_RUN",
+  "cases": [
+    {
+      "id": "Cornell_4.64",
+      "counts": [
+        23,
+        47,
+        34,
+        10,
+        1
+      ],
+      "book_counts": [
+        23,
+        47,
+        34,
+        10,
+        1
+      ],
+      "match": true,
+      "euler": 1
+    },
+    {
+      "id": "Cornell_4.65",
+      "counts": [
+        172,
+        550,
+        683,
+        412,
+        125,
+        18,
+        1
+      ],
+      "book_counts": [
+        172,
+        567,
+        685
+      ],
+      "match": false,
+      "euler": 1
+    }
+  ],
+  "segment": {
+    "n": 10000,
+    "rank": 3,
+    "p": 6,
+    "mean_B": 0.38172399801637547,
+    "expected_mean_B": 0.3815
+  }
+}
+

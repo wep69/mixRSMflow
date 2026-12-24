@@ -3,7 +3,8 @@
 \title{Screen component directional effects with uncertainty}
 \usage{
 mix_screen(object, direction = c("cox", "piepel"), reference = NULL,
-                       level = 0.95, delta = 1e-5)
+                       level = 0.95, delta = 1e-5, adjust = "holm",
+                       process_values = NULL, offset_value = NULL)
 }
 \arguments{
   \item{object}{A `mix_fit` object.}
@@ -11,6 +12,9 @@ mix_screen(object, direction = c("cox", "piepel"), reference = NULL,
   \item{reference}{Feasible reference composition; defaults to `spec$center`.}
   \item{level}{Confidence level.}
   \item{delta}{Finite-difference step in path coordinates.}
+  \item{adjust}{P-value adjustment method.}
+  \item{process_values}{Fixed named process settings.}
+  \item{offset_value}{Known constant offset for offset models.}
 }
 \description{
 Screen component directional effects with uncertainty

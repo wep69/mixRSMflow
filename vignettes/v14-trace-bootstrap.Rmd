@@ -1,0 +1,34 @@
+---
+title: "Bootstrap uncertainty for component traces"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Bootstrap uncertainty for component traces}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+Cox traces and Piepel's constrained-region directions follow Cornell (2002), sections 5.9.1 and 5.9.2. The bootstrap bands are an extension of the package, not a procedure attributed to the book. A fixed reference and fixed process settings are used across all refits.
+
+```{r}
+library(mixRSMflow)
+sp <- mix_spec(c("A","B","C"))
+d <- mix_demo_data("mixture",n_rep=3,seed=21)
+f <- mix_fit("response",d,sp)
+b <- mix_trace_bootstrap(f,type="cox",B=100,n=15,seed=31)
+head(b$table)
+b$band_status
+```
+
+The small B is used only for a quick vignette. For scientific analysis, use at least 2000 successful draws when feasible and check sensitivity to B and seed. Residual and parametric methods condition on the design; the pairs method assumes exchangeable independent observations. Do not resample individual subplots from a correlated split-plot design as though they were independent.
+
+Let $f(x)$ denote the fitted basis row and $s$ the reference. Mean prediction is $f(x)^T\hat\beta+o$; the reference-relative effect with constant known offset $o$ is $(f(x)-f(s))^T\hat\beta$. Every trace uses the same coefficient draw in each replicate. The pointwise intervals are percentile or pairs BCa. The simultaneous band uses the empirical level quantile of the maximum absolute standardized deviation across all requested components and all grid points, separately for each estimand family. Standardization uses bootstrap standard deviations, not replicate-specific studentization. This is approximate finite-grid coverage, not a guarantee on a continuous curve and not prediction coverage for future units.
+
+```{r,eval=FALSE}
+mix_plot(b,estimand="effect",band="simultaneous")
+mix_plot(b,estimand="mean",band="pointwise")
+source(system.file("examples","trace-bootstrap-mixtures.R",package="mixRSMflow"))
+```
+
+Reference effects at zero displacement are identically zero. When the bootstrap success rate is below `min_success`, confidence intervals and bands are withheld. BCa may be unavailable when a jackknife fit is singular or extreme quantiles cannot be resolved. A nonstructural zero standard deviation prevents calculation of the simultaneous band for that family. Inference is conditional on the selected model, fixed reference and process settings. No bootstrap correction for model selection or dependence is claimed.
+
+Reference: Cornell, J. A. (2002). *Experiments with Mixtures*, 3rd ed., Wiley, pp. 254–265.

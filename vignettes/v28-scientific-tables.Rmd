@@ -1,0 +1,30 @@
+---
+title: "Scientific tables: designs and classical mixture inference"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Scientific tables: designs and classical mixture inference}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+`mix_table()` separates numeric data from presentation. Use `data` for calculations, not the formatted `display`. Units are labels, not conversions. The function does not refit models or select a model automatically.
+
+```{r}
+library(mixRSMflow)
+sp <- mix_spec(c("A","B","C"))
+d <- mix_design(sp,"simplex_lattice",degree=3,randomize=FALSE)
+dat <- d$data[rep(seq_len(nrow(d$data)),each=2),,drop=FALSE]
+dat$y <- with(dat,2*A+3*B+5*C+4*A*B)+rep(c(-.1,.1),nrow(d$data))
+f <- mix_fit("y",dat,sp)
+g <- mix_fit("y",dat,sp,"scheffe_linear")
+mix_table(d,"design_summary",language="pt")
+mix_table(mix_design_eval(d,evaluation=d$data))
+a <- mix_table(f,"anova",language="pt",digits=3)
+a
+str(a$data)
+mix_table(f,"coefficients",level=.95,language="pt")
+mix_table(f,"diagnostic_summary")
+mix_table(list(linear=g,quadratic=f),criterion="PRESS")
+```
+
+The Gaussian ANOVA residual includes lack of fit and pure error, so rows are not all additive. Coefficient intervals are pointwise; GLM inference uses asymptotic normal Wald intervals on the link scale. A GLM ANOVA request displays residual deviance only. Design quality uses previously evaluated support, and its efficiencies are ratios. Diagnostic flags do not justify automatic exclusion. Comparisons use the upstream comparability checks; the researcher must still establish identical experimental units, data order and scientific suitability. Structured model tables and export are subsequent work.

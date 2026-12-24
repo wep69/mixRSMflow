@@ -5,9 +5,13 @@
 mix_effects(object,type=c("cox","piepel","component_trace","substitution","directional"),
                         component=NULL,reference=NULL,n=101L,from_component=NULL,
                         to_component=NULL,
-                        direction=NULL,delta=1e-4)
+                        direction=NULL,delta=1e-4,process_values=NULL,
+                        level=0.95,offset_value=NULL)
 }
 \arguments{
+  \item{process_values}{Named process settings; defaults to fitted medians.}
+  \item{level}{Pointwise confidence level.}
+  \item{offset_value}{Constant offset for offset models.}
   \item{object}{A `mix_fit` object.}
   \item{type}{Effect type: `cox`, `piepel`, `component_trace`, `substitution`, or `directional`.}
   \item{component}{Focal component name.}

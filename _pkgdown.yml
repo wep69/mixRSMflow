@@ -3,17 +3,17 @@ template:
   bootstrap: 5
 reference:
 - title: Specification and geometry
-  contents: [mix_spec, mix_region, mix_transform, mix_inverse_transform, mix_pseudocomponents, mix_vertices, mix_moments]
+  contents: [mix_spec, mix_region, mix_transform, mix_inverse_transform, mix_pseudocomponents, mix_vertices, mix_faces, mix_symmetric_transform, mix_moments]
 - title: Designs
-  contents: [mix_design, mix_multiple_lattice, mix_categorized_design, mix_block_design, mix_latin_process_design, mix_fractionate_process, mix_optimal_design, mix_design_eval, mix_augment, mix_rotatability]
+  contents: [mix_design, mix_candidates, mix_estimability, mix_design_runs, mix_split_plot_design, mix_multiple_lattice, mix_categorized_design, mix_block_design, mix_latin_process_design, mix_fractionate_process, mix_optimal_design, mix_design_eval, mix_augment, mix_rotatability]
 - title: Models and inference
-  contents: [mix_basis, mix_gbm_term, mix_imse, mix_fit, mix_fit_gls, mix_fit_mixed, mix_fit_bayes, mix_segmented_fit, mix_anova, mix_diagnose, mix_collinearity, mix_compare, mix_reduce, mix_screen]
+  contents: [mix_basis, mix_gbm_term, mix_imse, mix_fit, mix_fit_gls, mix_fit_mixed, mix_variance_components, mix_fit_amount, mix_fit_bayes, mix_segmented_fit, mix_anova, mix_diagnose, mix_collinearity, mix_compare, mix_reduce, mix_screen, mix_component_merge_test]
 - title: Prediction, effects, optimization
-  contents: [mix_predict, mix_effects, mix_optimize, mix_optimum_ci, mix_multi_fit, mix_multiopt, mix_biplot, mix_bo]
+  contents: [mix_predict, mix_effects, mix_trace_bootstrap, mix_blending_effects, mix_component_importance, mix_optimize, mix_optimum_ci, mix_bootstrap, mix_multi_bootstrap, mix_mixed_bootstrap, mix_conformity, mix_multi_fit, mix_multiopt, mix_compromise, mix_biplot, mix_bo]
 - title: Graphics and reporting
-  contents: [mix_plot, mix_report, run_mixrsm_app, mix_capabilities, mix_audit_trail, mix_demo_data]
+  contents: [mix_plot, mix_binary_data, mix_binary_decision_data, mix_binary_process_data, mix_effect_biplot, mix_graphics_theme, mix_graphics_palette, mix_export_plot, mix_interactive, mix_spatial_mesh, mix_isosurface, mix_table, mix_as_table, mix_export_table, mix_export_bundle, mix_report, run_mixrsm_app, mix_capabilities, mix_audit_trail, mix_demo_data]
 - title: Additional utilities
-  contents: [mix_predict_segmented, mix_reparameterize]
+  contents: [mix_predict_segmented, mix_reparameterize, mix_cox_coefficients, mix_linear_hypothesis]
 - title: S3 methods and package
   contents: [as.data.frame.mix_design, coef.mix_fit, fitted.mix_fit, residuals.mix_fit,
              vcov.mix_fit, summary.mix_fit, predict.mix_fit, predict.mix_segmented_fit,
@@ -39,3 +39,34 @@ articles:
   - v09-modern-response-models
   - v10-publication-graphics
   - v11-validation-reproducibility
+  - v12-bootstrap-audit-agronomy
+  - v13-food-industrial-mixtures
+  - v14-trace-bootstrap
+  - v15-blending-screening
+  - v16-constrained-optimization
+  - v17-multiresponse-constrained
+
+  - v18-pareto-compromise
+
+  - v19-joint-bootstrap
+
+  - v20-hierarchical-bootstrap
+
+  - v21-conformity-stability
+  - v22-ternary-graphics
+  - v23-spatial-graphics
+  - v24-publication-biplots
+  - v25-binary-graphics
+  - v26-binary-decisions
+  - v27-binary-process-graphics
+
+  - v28-scientific-tables
+
+  - v29-decision-tables
+
+  - v30-scientific-export
+- title: Applied end-to-end workflows
+  contents:
+  - v31-agronomy-workflow
+  - v32-food-workflow
+  - v33-industrial-workflow

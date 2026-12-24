@@ -12,7 +12,7 @@ mix_reparameterize(object, slack_component = NULL)
 For linear and quadratic Scheffe models this function refits the same response space using a slack-variable polynomial. The transformation is useful for teaching, numerical diagnostics, and comparison of coefficient interpretations.
 }
 \details{
-This help page is a prebuilt source-snapshot reference. The roxygen2 comments in the R source are authoritative and should be regenerated with roxygen2 during the local release gate.
+Requires the full canonical basis; a reduced model cannot be silently refitted as a larger model. This help page is a prebuilt source-snapshot reference. The roxygen2 comments in the R source are authoritative and should be regenerated with roxygen2 during the local release gate.
 }
 \value{
 A new `mix_fit` object with model `slack_linear` or `slack_quadratic`.

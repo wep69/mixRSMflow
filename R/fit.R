@@ -7,9 +7,23 @@
   deparse(substitute(response))
 }
 
+# QR covariance on the same estimable columns as the fit; avoid truncating
+# eigenvalues of X'WX using a threshold inconsistent with the fitted rank.
+.mix_cov_qr <- function(X,w) {
+  q <- qr(X*sqrt(w)); p <- ncol(X)
+  if(q$rank<p) .mix_stop("Weighted model matrix is rank deficient.")
+  v <- matrix(0,p,p); j <- q$pivot[seq_len(p)]
+  v[j,j] <- chol2inv(qr.R(q)[seq_len(p),seq_len(p),drop=FALSE]); v
+}
+
 .mix_fit_core <- function(y, X, family = stats::gaussian(), weights = NULL, offset = NULL) {
   n <- length(y); p <- ncol(X)
   if (is.null(weights)) weights <- rep(1, n)
+  if (!is.numeric(weights) || length(weights) != n || any(!is.finite(weights) | weights <= 0))
+    .mix_stop("weights must contain one finite positive value per observation.")
+  if (!is.null(offset) && (!is.numeric(offset) || length(offset) != n || any(!is.finite(offset))))
+    .mix_stop("offset must contain one finite numeric value per observation.")
+  if (any(!is.finite(X))) .mix_stop("The model matrix must be finite.")
   if (family$family == "gaussian" && family$link == "identity") {
     fit <- stats::lm.wfit(X, y, w = weights, offset = offset)
     if (fit$rank < p) .mix_stop("The requested model matrix is rank deficient. Reduce the model or augment the design.")
@@ -19,7 +33,7 @@
     dfres <- n - fit$rank
     rss <- sum(weights * resid^2)
     sigma2 <- if (dfres > 0) rss / dfres else NA_real_
-    bread <- .mix_safe_inverse(crossprod(X * sqrt(weights)))
+    bread <- .mix_cov_qr(X,weights)
     vc <- sigma2 * bread
     list(engine = "lm", fit = fit, coefficients = coef, fitted = fitted,
          residuals = resid, df_residual = dfres, dispersion = sigma2,
@@ -27,9 +41,10 @@
          logLik = if (dfres > 0 && rss > 0) -0.5*n*(log(2*pi)+1+log(rss/n)) else NA_real_)
   } else {
     fit <- stats::glm.fit(X, y, family = family, weights = weights, offset = offset)
+    if (!isTRUE(fit$converged)) .mix_stop("GLM did not converge.")
     if (fit$rank < p) .mix_stop("The requested GLM model matrix is rank deficient. Reduce the model or augment the design.")
     phi <- if (family$family %in% c("poisson","binomial")) 1 else sum(fit$weights * fit$residuals^2) / fit$df.residual
-    bread <- .mix_safe_inverse(crossprod(X * sqrt(fit$weights)))
+    bread <- .mix_cov_qr(X,fit$weights)
     vc <- phi * bread
     list(engine = "glm", fit = fit, coefficients = fit$coefficients,
          fitted = fit$fitted.values, residuals = fit$residuals,
@@ -72,14 +87,21 @@ mix_fit <- function(response, data, spec = NULL,
   if (is.null(spec) || !inherits(spec, "mix_spec")) .mix_stop("A mix_spec is required.")
   response <- if (is.character(response)) response[[1L]] else deparse(substitute(response))
   if (!response %in% names(dat)) .mix_stop("Response column not found: ", response)
+  if(!nrow(dat) || anyDuplicated(names(dat))) .mix_stop("data must contain rows and unique column names.")
   y <- dat[[response]]
   if (!is.numeric(y) || any(!is.finite(y))) .mix_stop("The response must be finite numeric data.")
+  if (is.character(weights) && (length(weights)!=1L || !weights %in% names(dat))) .mix_stop("Unknown weights column.")
+  if (is.character(offset) && (length(offset)!=1L || !offset %in% names(dat))) .mix_stop("Unknown offset column.")
   w <- if (is.character(weights)) dat[[weights]] else weights
   off <- if (is.character(offset)) dat[[offset]] else offset
   Xfull <- mix_basis(dat, spec, model = model, process = process,
                      process_order = process_order, mixture_process = mixture_process, ...)
+  if (any(!vapply(seq_len(nrow(dat)),function(i) .mix_feasible(unlist(dat[i,spec$components]),spec),logical(1))))
+    .mix_stop("Observed mixture rows violate the specification.")
   if (!is.null(terms)) {
+    if (!length(terms) || anyNA(terms)) .mix_stop("terms must select at least one nonmissing basis column.")
     if (is.numeric(terms)) {
+      if(any(!is.finite(terms) | terms!=floor(terms) | terms<1 | terms>ncol(Xfull))) .mix_stop("terms must contain valid integer column indices.")
       terms <- as.integer(terms)
       if (any(terms < 1L | terms > ncol(Xfull))) .mix_stop("terms contains invalid column indices.")
       active <- colnames(Xfull)[terms]
@@ -99,7 +121,7 @@ mix_fit <- function(response, data, spec = NULL,
     process = process, process_order = process_order,
     mixture_process = mixture_process, basis_args = list(...),
     active_terms = colnames(X), full_basis_names = colnames(Xfull),
-    offset = off,
+    offset = off, offset_name = if (is.character(offset)) offset else NULL,
     audit = list(.mix_audit("mix_fit", list(response=response, model=model,
                                              engine=core$engine, n=nrow(dat), p=ncol(X))))
   ))
@@ -142,22 +164,30 @@ mix_fit_mixed <- function(response, data, spec = NULL, random,
   if (is.null(spec)) .mix_stop("A mix_spec is required.")
   response <- if (is.character(response)) response[[1L]] else deparse(substitute(response))
   if (!response %in% names(dat)) .mix_stop("Response column not found.")
+  if (!response %in% names(dat) || !is.numeric(dat[[response]]) || any(!is.finite(dat[[response]]))) .mix_stop("Response must be finite numeric data.")
+  if (any(!vapply(seq_len(nrow(dat)),function(i) .mix_feasible(unlist(dat[i,spec$components]),spec),logical(1)))) .mix_stop("Observed mixture rows violate the specification.")
   Xfull <- mix_basis(dat, spec, model=model, process=process, mixture_process=mixture_process, ...)
   if (!is.null(terms)) {
+    if (is.numeric(terms) && any(!is.finite(terms) | terms!=floor(terms) | terms<1 | terms>ncol(Xfull))) .mix_stop("Invalid term indices.")
+    if (!length(terms)) .mix_stop("Select at least one term.")
     active <- if (is.numeric(terms)) colnames(Xfull)[as.integer(terms)] else as.character(terms)
     if (anyNA(active) || length(setdiff(active, colnames(Xfull)))) .mix_stop("Invalid terms for mix_fit_mixed().")
     X <- Xfull[, unique(active), drop = FALSE]
   } else X <- Xfull
+  if (qr(X)$rank < ncol(X)) .mix_stop("Fixed-effect basis is rank deficient.")
   safe <- paste0(".m", seq_len(ncol(X)))
   aug <- dat
+  if (any(c(safe,".mix_response") %in% names(dat))) .mix_stop("Internal model column names collide with data.")
+  aug$.mix_response <- dat[[response]]
   for (j in seq_len(ncol(X))) aug[[safe[j]]] <- X[,j]
   rhs <- paste(safe, collapse = " + ")
-  f <- stats::as.formula(paste(response, "~ 0 +", rhs, "+", random))
+  f <- stats::as.formula(paste(".mix_response", "~ 0 +", rhs, "+", random))
   fit <- if (is.null(family)) lme4::lmer(f, data=aug) else lme4::glmer(f, data=aug, family=family)
   out <- list(call=match.call(), fit=fit, data=dat, augmented_data=aug, response=response,
               spec=spec, model=model, process=process, mixture_process=mixture_process,
               basis_args=list(...), basis_names=colnames(X), full_basis_names=colnames(Xfull), safe_names=safe,
-              random=random, family=family,
+              random=random, family=family, X=X,
+              singular=lme4::isSingular(fit), convergence=fit@optinfo$conv,
               audit=list(.mix_audit("mix_fit_mixed",list(engine=class(fit)[1L],random=random))))
   class(out) <- "mix_fit_mixed"
   out

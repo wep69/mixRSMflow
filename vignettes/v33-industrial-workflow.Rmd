@@ -1,0 +1,41 @@
+---
+title: "Química Industrial: misturas binárias, processo e quantidade"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Química Industrial: misturas binárias, processo e quantidade}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Pergunta científica
+
+Como a composição e a temperatura afetam a adesão prevista, e qual composição minimiza custo em temperatura fixa? A escala de temperatura é codificada, as respostas são simuladas e os custos não representam preços de mercado.
+
+## Análise
+
+A composição soma um; temperatura não é um componente. A superfície varia dois eixos independentes. O ótimo econômico fixa a temperatura em 2 e impõe a resposta média prevista mínima de 4. O estudo de quantidade é separado: a quantidade total é positiva e varia em outro experimento. Não interprete estes valores como formulações industriais recomendadas.
+
+```{r}
+source(system.file("examples", "workflow-industrial-11B.R", package="mixRSMflow"), local=TRUE)
+```
+
+```{r}
+opt$composition
+opt$cost
+p
+profiles
+coef(fa)
+```
+
+## Exportação e reprodutibilidade
+
+As tabelas preservam os dados integrais em `data`, e a apresentação em `display`. A exportação não reajusta o modelo. Registre a versão do pacote, as sementes, os limites e os diagnósticos. Use arquivos temporários para testar o fluxo.
+
+```{r, eval=FALSE}
+mix_export_bundle(tabs, tempdir(), plots=list(p), table_format="html")
+utils::sessionInfo()
+```
+
+## English summary
+
+The simulated coating workflow distinguishes process from mixture amount, uses a constrained economic optimum at a fixed process setting, and illustrates contours and profiles. Real process conditions require engineering and safety validation.

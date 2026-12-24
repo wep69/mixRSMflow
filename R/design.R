@@ -46,8 +46,12 @@
 }
 
 .mix_candidate_grid <- function(spec, resolution = 12L, random_n = 0L, seed = 1L) {
-  resolution <- as.integer(resolution)
-  if (resolution < 1L) .mix_stop("resolution must be >= 1.")
+  resolution <- .mix_count(resolution, "resolution", 1L)
+  if (identical((spec$region %||% list(type="polytope"))$type, "polytope")) {
+    if (choose(2 * spec$q + nrow(spec$A), spec$q - 1L) <= 250000)
+      return(mix_candidates(spec, resolution, random_n, seed = seed))
+    .mix_warn("Vertex enumeration exceeds its safety limit; using filtered lattice and projected candidates, which may miss narrow regions.")
+  }
   X <- .mix_simplex_grid(spec$q, resolution, spec$total)
   X <- as.data.frame(X, check.names = FALSE); names(X) <- spec$components
   X <- .mix_filter_feasible(X, spec)
@@ -157,7 +161,7 @@ mix_fractionate_process <- function(design, process, fraction, model="scheffe_qu
 #' @param degree Lattice degree for `simplex_lattice` or base resolution.
 #' @param alpha Axial mixture coordinate; if `NULL`, a midpoint-type value is used.
 #' @param include_centroid Add the feasible center where relevant.
-#' @param edge_midpoints Include midpoints of extreme-vertex pairs when feasible.
+#' @param edge_midpoints Include midpoints of true polytope edges (not diagonals).
 #' @param base_type Base mixture design for mixture-process/amount designs.
 #' @param process Named list of process-variable levels.
 #' @param amount Numeric levels for total mixture amount.
@@ -172,10 +176,15 @@ mix_fractionate_process <- function(design, process, fraction, model="scheffe_qu
 #' @param categories Named component categories for `categorized_components`.
 #' @param category_totals Optional category totals for categorized designs.
 #' @param between_degree,within_degree Lattice degrees for categorized designs.
-#' @param blocks Optional number of blocks for balanced block labels.
+#' @param blocks Optional number of blocks for balanced block labels; for split plots use mix_split_plot_design().
 #' @param randomize Randomize run order.
 #' @param seed Random seed.
 #' @return A `mix_design` object.
+#' @details Classical designs use L or U pseudocomponents when the mapped simplex
+#'   is feasible; otherwise they return filtered L candidates, not a full classical
+#'   design. Check `metadata$geometry` and estimability. `symmetric_simplex`
+#'   uses a degree-two lattice on an inscribed regular simplex in the affine hull,
+#'   not the componentwise transformation in Cornell (2002), section 4.12.
 #' @examples
 #' sp <- mix_spec(c("A", "B", "C"))
 #' d <- mix_design(sp, "simplex_centroid")
@@ -201,73 +210,55 @@ mix_design <- function(spec,
   fraction_method <- match.arg(fraction_method)
   q <- spec$q; comps <- spec$components
   total <- spec$total
+  if (length(degree) != 1L || !is.numeric(degree) || !is.finite(degree) ||
+      degree < 1 || degree != floor(degree) || degree > .Machine$integer.max)
+    .mix_stop("degree must be a positive integer.")
   degree <- as.integer(degree)
-  if (degree < 1L) .mix_stop("degree must be >= 1.")
+  geometry <- NULL; dimension <- NULL; edge_count <- NULL
 
-  if (type == "simplex_lattice") {
-    X <- .mix_simplex_grid(q, degree, total)
-    X <- as.data.frame(X, check.names = FALSE); names(X) <- comps
-    X <- .mix_filter_feasible(X, spec)
-  } else if (type == "simplex_centroid") {
-    rows <- list(); k <- 0L
-    for (s in seq_len(q)) {
-      cc <- utils::combn(q, s)
-      for (j in seq_len(ncol(cc))) {
-        x <- numeric(q); x[cc[, j]] <- total / s
-        if (.mix_feasible(x, spec)) { k <- k + 1L; rows[[k]] <- x }
+  if (type %in% c("simplex_lattice", "simplex_centroid", "axial", "augmented_centroid")) {
+    if (type == "simplex_lattice") {
+      Z <- .mix_simplex_grid(q, degree)
+    } else {
+      Z <- matrix(numeric(), 0L, q)
+      if (type %in% c("simplex_centroid", "augmented_centroid")) {
+        if (2^q - 1 > 1000000) .mix_stop("Simplex centroid exceeds one million points.")
+        for (s in seq_len(q)) {
+          cc <- utils::combn(q, s)
+          part <- matrix(0, ncol(cc), q)
+          for (j in seq_len(ncol(cc))) part[j, cc[, j]] <- 1/s
+          Z <- rbind(Z, part)
+        }
+      }
+      if (type %in% c("axial", "augmented_centroid")) {
+        alpha <- alpha %||% (0.5 + 0.5 / q)
+        if (length(alpha) != 1L || !is.numeric(alpha) || !is.finite(alpha) || alpha <= 1/q || alpha > 1)
+          .mix_stop("alpha should exceed 1/q and not exceed 1.")
+        rows <- matrix((1-alpha)/(q-1), q, q); diag(rows) <- alpha
+        Z <- rbind(Z, rows)
+        if (include_centroid) Z <- rbind(Z, rep(1/q, q))
       }
     }
-    X <- if (k) as.data.frame(do.call(rbind, rows), check.names = FALSE) else data.frame()
-    if (k) names(X) <- comps
-  } else if (type == "axial") {
-    alpha <- alpha %||% (0.5 + 0.5 / q)
-    if (alpha <= 1/q || alpha > 1) .mix_stop("alpha should exceed 1/q and not exceed 1.")
-    rows <- matrix((1-alpha) * total/(q-1), q, q)
-    diag(rows) <- alpha * total
-    X <- as.data.frame(rows, check.names = FALSE); names(X) <- comps
-    X <- .mix_filter_feasible(X, spec)
-    if (include_centroid && .mix_feasible(spec$center, spec)) {
-      X <- rbind(X, stats::setNames(as.data.frame(t(spec$center)), comps))
-    }
-  } else if (type == "augmented_centroid") {
-    d1 <- mix_design(spec, "simplex_centroid")$data
-    d2 <- mix_design(spec, "axial", alpha = alpha, include_centroid = TRUE)$data
-    X <- .mix_unique_rows(rbind(d1, d2))
+    mapped <- .mix_classical_map(Z, spec)
+    X <- mapped$data; geometry <- mapped$geometry
+    if (!nrow(X)) .mix_stop("No feasible classical candidates; consider extreme_vertices or symmetric_simplex.")
   } else if (type == "symmetric_simplex") {
-    p <- q - 1L
-    # Radius is scaled so all plus/minus axial points remain feasible.
-    maxr <- Inf
-    for (j in seq_len(p)) {
-      d <- spec$basis[, j]
-      for (sgn in c(-1, 1)) {
-        dd <- sgn * d
-        pos <- dd > 0; neg <- dd < 0
-        vals <- c((spec$upper[pos] - spec$center[pos]) / dd[pos],
-                  (spec$lower[neg] - spec$center[neg]) / dd[neg])
-        vals <- vals[is.finite(vals) & vals >= 0]
-        if (length(vals)) maxr <- min(maxr, vals)
-      }
-    }
-    if (!is.finite(maxr) || maxr <= 0) .mix_stop("Could not construct a symmetric simplex inside the feasible bounds.")
-    radius <- 0.8 * maxr
-    Y <- rbind(diag(p) * radius, -diag(p) * radius)
-    X <- mix_inverse_transform(Y, spec)
-    X <- .mix_filter_feasible(X, spec)
-    if (include_centroid && .mix_feasible(spec$center, spec)) X <- rbind(X, stats::setNames(as.data.frame(t(spec$center)), comps))
+    ss <- .mix_inscribed_simplex(spec, include_centroid)
+    X <- ss$data; dimension <- ss$dimension; geometry <- "inscribed_regular_simplex_degree2"
   } else if (type == "extreme_vertices") {
     V <- mix_vertices(spec)
     X <- V
-    if (edge_midpoints && nrow(V) >= 2L) {
-      cmb <- utils::combn(nrow(V), 2L)
-      mids <- t(vapply(seq_len(ncol(cmb)), function(j) {
-        (as.numeric(V[cmb[1,j], comps]) + as.numeric(V[cmb[2,j], comps])) / 2
-      }, numeric(q)))
-      mids <- as.data.frame(mids, check.names = FALSE); names(mids) <- comps
-      mids <- .mix_filter_feasible(mids, spec)
-      X <- rbind(X, mids)
+    if (!nrow(V)) .mix_stop("No feasible vertices found.")
+    if (edge_midpoints) {
+      cmb <- .mix_edge_pairs(V, spec); edge_count <- ncol(cmb)
+      if (edge_count) {
+        mids <- (as.matrix(V[cmb[1L, ], , drop = FALSE]) + as.matrix(V[cmb[2L, ], , drop = FALSE])) / 2
+        X <- rbind(X, stats::setNames(as.data.frame(mids), comps))
+      }
     }
-    if (include_centroid && .mix_feasible(spec$center, spec)) X <- rbind(X, stats::setNames(as.data.frame(t(spec$center)), comps))
+    if (include_centroid) X <- rbind(X, stats::setNames(as.data.frame(t(colMeans(V))), comps))
     X <- .mix_unique_rows(X)
+    geometry <- "polytope_edges"
   } else if (type == "rotatable") {
     p <- q - 1L
     # Central composite geometry in the orthonormal q-1 coordinate system.
@@ -308,6 +299,8 @@ mix_design <- function(spec,
     .mix_check_names(names(process), "process names")
     if (any(names(process) %in% comps)) .mix_stop("Process-variable names must differ from mixture-component names.")
     base <- mix_design(spec, type = base_type, degree = degree, alpha = alpha)$data
+    if (!is.list(process) || any(!vapply(process,function(z) is.numeric(z) && length(z)>0L && all(is.finite(z)) && !anyDuplicated(z),logical(1)))) .mix_stop("Process levels must be finite, unique numeric values per variable.")
+    if (prod(lengths(process))*nrow(base)>1000000) .mix_stop("Crossed design exceeds one million runs; reduce candidate levels.")
     pg <- expand.grid(process, KEEP.OUT.ATTRS = FALSE, stringsAsFactors = FALSE)
     X <- merge(base, pg, by = NULL)
     if (!is.null(fraction)) {
@@ -330,8 +323,11 @@ mix_design <- function(spec,
       X$.subplot <- ave(seq_len(nrow(X)), X$.whole_plot, FUN = seq_along)
     }
   } else if (type == "mixture_amount") {
-    if (is.null(amount) || !length(amount) || any(!is.finite(amount)) || any(amount <= 0)) .mix_stop("Positive amount levels are required.")
+    if (!is.numeric(amount) || !length(amount) || any(!is.finite(amount)) || any(amount <= 0) || anyDuplicated(amount)) .mix_stop("Unique positive numeric amount levels are required.")
     base <- mix_design(spec, type = base_type, degree = degree, alpha = alpha)$data
+    if (nrow(base)*as.double(length(amount)) > 1000000) .mix_stop("Mixture-amount design exceeds one million runs.")
+    reserved <- c(".amount", paste0(comps, "_amount"))
+    if (any(reserved %in% names(base))) .mix_stop("Amount column names collide with existing columns.")
     X <- merge(base, data.frame(.amount = amount), by = NULL)
     for (nm in comps) X[[paste0(nm, "_amount")]] <- X[[nm]] / total * X$.amount
   }
@@ -339,18 +335,25 @@ mix_design <- function(spec,
   if (!exists("X", inherits = FALSE) || !nrow(X)) .mix_stop("The requested design contains no feasible runs.")
   rownames(X) <- NULL
   if (!is.null(blocks)) {
+    if (type == "split_plot") .mix_stop("Use mix_split_plot_design() for replicated whole plots in blocks.")
     blocks <- as.integer(blocks)
     if (blocks < 1L) .mix_stop("blocks must be >= 1.")
     X$.block <- rep(seq_len(blocks), length.out = nrow(X))
   }
   if (randomize) {
     set.seed(seed)
-    X <- X[sample.int(nrow(X)), , drop = FALSE]
+    if (type == "split_plot") {
+      groups <- split(seq_len(nrow(X)), X$.whole_plot)
+      order <- unlist(lapply(groups[sample.int(length(groups))], function(ix) ix[sample.int(length(ix))]), use.names=FALSE)
+      X <- X[order,,drop=FALSE]
+      X$.subplot <- stats::ave(seq_len(nrow(X)), X$.whole_plot, FUN=seq_along)
+    } else X <- X[sample.int(nrow(X)), , drop = FALSE]
   }
   X$.run <- seq_len(nrow(X))
   .mix_design_object(X, spec, type, list(seed = seed, randomized = randomize,
                                         degree = degree, blocks = blocks,
-                                        hard_to_change = hard_to_change))
+                                        hard_to_change = hard_to_change, geometry = geometry,
+                                        affine_dimension = dimension, edge_count = edge_count))
 }
 
 #' @export

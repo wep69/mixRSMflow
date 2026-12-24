@@ -1,0 +1,351 @@
+{
+  "scope": "independent NumPy calculations; R package not executed",
+  "checks": [
+    {
+      "name": "q2_discrete_DAIGE",
+      "actual": [
+        0.5,
+        4.0,
+        1.6666666666666667,
+        2.0,
+        0.5
+      ],
+      "expected": [
+        0.5,
+        4.0,
+        1.6666666666666667,
+        2.0,
+        0.5
+      ],
+      "max_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "q2_replication",
+      "actual": [
+        0.5,
+        4.0,
+        1.6666666666666667,
+        2.0,
+        0.5
+      ],
+      "expected": [
+        0.5,
+        4.0,
+        1.6666666666666667,
+        2.0,
+        0.5
+      ],
+      "max_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "q2_analytic_I",
+      "actual": 1.3333333333333333,
+      "expected": 1.3333333333333333,
+      "max_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "q2_MC_I",
+      "actual": 1.3332139360489508,
+      "expected": 1.3333333333333333,
+      "max_error": 0.00011939728438248309,
+      "tolerance": 0.004710857559938288,
+      "passed": true
+    },
+    {
+      "name": "q2_restricted_I_G",
+      "actual": [
+        1.333213936048951,
+        2.0000000000000004
+      ],
+      "expected": [
+        1.3332139360489508,
+        2.0
+      ],
+      "max_error": 4.440892098500626e-16,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "q2_G_efficiency",
+      "actual": 1.0,
+      "expected": 1,
+      "max_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "q2_raw_variance_replication",
+      "actual": 0.9999999999999998,
+      "expected": 1.0,
+      "max_error": 2.220446049250313e-16,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "q3_discrete_DAIGE",
+      "actual": [
+        0.33333333333333337,
+        9.0,
+        2.5,
+        3.0,
+        0.3333333333333333
+      ],
+      "expected": [
+        0.3333333333333333,
+        9.0,
+        2.5,
+        3.0,
+        0.3333333333333333
+      ],
+      "max_error": 5.551115123125783e-17,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "q3_replication",
+      "actual": [
+        0.33333333333333337,
+        9.0,
+        2.5,
+        3.0,
+        0.3333333333333333
+      ],
+      "expected": [
+        0.33333333333333337,
+        9.0,
+        2.5,
+        3.0,
+        0.3333333333333333
+      ],
+      "max_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "q3_analytic_I",
+      "actual": 1.5,
+      "expected": 1.5,
+      "max_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "q3_MC_I",
+      "actual": 1.5010946355948154,
+      "expected": 1.5,
+      "max_error": 0.001094635594815374,
+      "tolerance": 0.006142060911453404,
+      "passed": true
+    },
+    {
+      "name": "q3_restricted_I_G",
+      "actual": [
+        1.5010946355948154,
+        3.000000000000001
+      ],
+      "expected": [
+        1.5010946355948154,
+        3.0
+      ],
+      "max_error": 8.881784197001252e-16,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "q3_G_efficiency",
+      "actual": 1.0,
+      "expected": 1,
+      "max_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "q3_raw_variance_replication",
+      "actual": 1.4999999999999996,
+      "expected": 1.5,
+      "max_error": 4.440892098500626e-16,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "q4_discrete_DAIGE",
+      "actual": [
+        0.25,
+        16.0,
+        3.4,
+        4.0,
+        0.25
+      ],
+      "expected": [
+        0.25,
+        16.0,
+        3.4,
+        4.0,
+        0.25
+      ],
+      "max_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "q4_replication",
+      "actual": [
+        0.25,
+        16.0,
+        3.4,
+        4.0,
+        0.25
+      ],
+      "expected": [
+        0.25,
+        16.0,
+        3.4,
+        4.0,
+        0.25
+      ],
+      "max_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "q4_analytic_I",
+      "actual": 1.6,
+      "expected": 1.6,
+      "max_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "q4_MC_I",
+      "actual": 1.6005364914942586,
+      "expected": 1.6,
+      "max_error": 0.0005364914942584953,
+      "tolerance": 0.00677387035752516,
+      "passed": true
+    },
+    {
+      "name": "q4_restricted_I_G",
+      "actual": [
+        1.6005364914942586,
+        3.999999999999999
+      ],
+      "expected": [
+        1.6005364914942586,
+        4.0
+      ],
+      "max_error": 8.881784197001252e-16,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "q4_G_efficiency",
+      "actual": 1.0,
+      "expected": 1,
+      "max_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "q4_raw_variance_replication",
+      "actual": 1.9999999999999996,
+      "expected": 2.0,
+      "max_error": 4.440892098500626e-16,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "q5_discrete_DAIGE",
+      "actual": [
+        0.19999999999999998,
+        25.0,
+        4.333333333333333,
+        5.0,
+        0.2
+      ],
+      "expected": [
+        0.2,
+        25.0,
+        4.333333333333333,
+        5.0,
+        0.2
+      ],
+      "max_error": 2.7755575615628914e-17,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "q5_replication",
+      "actual": [
+        0.19999999999999998,
+        25.0,
+        4.333333333333333,
+        5.0,
+        0.2
+      ],
+      "expected": [
+        0.19999999999999998,
+        25.0,
+        4.333333333333333,
+        5.0,
+        0.2
+      ],
+      "max_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "q5_analytic_I",
+      "actual": 1.6666666666666665,
+      "expected": 1.6666666666666667,
+      "max_error": 2.220446049250313e-16,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "q5_MC_I",
+      "actual": 1.667219970660948,
+      "expected": 1.6666666666666667,
+      "max_error": 0.0005533039942813289,
+      "tolerance": 0.0070694805125314005,
+      "passed": true
+    },
+    {
+      "name": "q5_restricted_I_G",
+      "actual": [
+        1.6672199706609483,
+        5.000000000000003
+      ],
+      "expected": [
+        1.667219970660948,
+        5.0
+      ],
+      "max_error": 2.6645352591003757e-15,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "q5_G_efficiency",
+      "actual": 1.0,
+      "expected": 1,
+      "max_error": 0.0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "q5_raw_variance_replication",
+      "actual": 2.4999999999999996,
+      "expected": 2.5,
+      "max_error": 4.440892098500626e-16,
+      "tolerance": 1e-10,
+      "passed": true
+    }
+  ],
+  "passed": 28,
+  "total": 28
+}

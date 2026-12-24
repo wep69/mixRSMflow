@@ -1,0 +1,29 @@
+---
+title: "Specification conformity and optimum stability"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Specification conformity and optimum stability}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+Conformity of a fitted mean and conformity of a future unit are distinct estimands. The former uses joint bootstrap refits; the latter adds a Gaussian residual vector using a fixed fitted covariance. A shared residual vector across locations is a Monte Carlo device, not a model for joint future observations at different locations. The response limits must be defined scientifically; desirability knots do not automatically define specifications.
+
+```{r}
+library(mixRSMflow)
+sp <- mix_spec(c("A", "B", "C"))
+d <- mix_demo_data("multiresponse", n_rep=3, seed=23)
+f <- mix_multi_fit(c("quality","stability"),d,sp,model="scheffe_linear")
+op <- mix_multiopt(f,c(quality="maximize",stability="maximize"),
+ list(quality=list(low=0,high=20),stability=list(low=0,high=20)),
+ constraints=list(quality=c(min=0)),resolution=4,random_candidates=0,compute_pareto=FALSE)
+z <- mix_conformity(op,B=40,pareto=TRUE,seed=23)
+head(z$map)
+head(z$marginal)
+z$diagnostics
+z$risk_status
+```
+
+The map is a data table indexed by composition; no interpolation or continuous coverage is implied. `mix_plot(z, type="future_probability")` displays the finite ternary support; `mix_plot(z, type="mean_se", response="quality")` displays the bootstrap standard error in response units. Compare half-run and full-run frequencies and their Monte Carlo standard errors; increase B where needed. Zero Monte Carlo standard error at an empirical frequency of zero or one does not establish certainty. Refits without a feasible optimum remain in the conformity denominator. Near-optimal membership uses an absolute score tolerance; exact selection follows the original first-tie convention. The Pareto membership frequency is descriptive, conditional on the specified fitted models and finite support. Risk selection replaces response bounds by the estimated joint probability threshold while retaining deterministic budget and nominal minimum desirability. The objective remains nominal cost or desirability. Post-selection validation with new experimental batches is essential. For real applications choose a larger B and assess model adequacy, covariance sensitivity and model-selection uncertainty.
+
+For synthetic agricultural, food science and industrial chemistry examples, see `inst/examples/conformity-mixtures.R` in the source distribution. This module requires independent Gaussian unit-weight models; hierarchical predictive conformity is not yet implemented. These procedures extend the multiresponse optimization workflow discussed by Cornell (2002), section 8.13, rather than reproducing a textbook algorithm.

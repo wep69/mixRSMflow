@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "checks": {
+    "shape": true,
+    "diagonal": true,
+    "same_plot": true,
+    "different_plot_same_block": true,
+    "different_block": true,
+    "positive_definite": true,
+    "kronecker": true,
+    "simulated_mean": true,
+    "simulated_variance": true,
+    "simulated_same_plot": true,
+    "simulated_same_block": true,
+    "simulated_different_block": true,
+    "gls_unbiased": true,
+    "gls_covariance": true,
+    "gls_operator": true,
+    "outer_count": true,
+    "whole_cluster_rows": true,
+    "duplicate_cluster_copy": true,
+    "nested_relabel": true,
+    "variable_size": true,
+    "cost_optimum": true,
+    "maximum": true,
+    "target": true,
+    "no_feasible": true,
+    "unit_sum": true,
+    "status_denominators": true
+  },
+  "passed": 26,
+  "total": 26,
+  "simulated_vectors": 30000,
+  "reference": "Cornell 2002 Appendix 7A pp.435\u2013436, reported variance components; independent known-covariance benchmark",
+  "covariance_theoretical": {
+    "diagonal": 2.291,
+    "same_plot": 1.033,
+    "same_block": 0.368,
+    "different_block": 0.0
+  },
+  "covariance_simulated": {
+    "diagonal": 2.263782040521875,
+    "same_plot": 1.0231650334921223,
+    "same_block": 0.35173074426943046,
+    "different_block": 0.005451587112830527
+  },
+  "gls_mean": [
+    4.005292389742659,
+    6.004872673767059,
+    8.003792912652006
+  ],
+  "r_runtime": "NOT_RUN"
+}

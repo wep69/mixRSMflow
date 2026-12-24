@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "passed": 21,
+  "total": 21,
+  "checks": {
+    "gls_whitening": true,
+    "gls_covariance": true,
+    "gls_score": true,
+    "t_midpoint": true,
+    "t_width": true,
+    "wald_width": true,
+    "variance_components_total": true,
+    "within_cluster_covariance": true,
+    "between_cluster_covariance": true,
+    "selection_attempted_sum": true,
+    "selection_conditional_sum": true,
+    "feasible_given_refit": true,
+    "failed": true,
+    "mcse": true,
+    "zero_count": true,
+    "weighted_desirability": true,
+    "cost": true,
+    "pareto_ties": true,
+    "mean_conformity": true,
+    "future_conformity": true,
+    "marginal_quantiles": true
+  },
+  "r_runtime": "NOT_RUN",
+  "gls_known_covariance": {
+    "coefficients": [
+      3.0399999999999996,
+      4.999999999999999
+    ],
+    "std_error": [
+      0.43969686527576396,
+      0.43969686527576396
+    ],
+    "df": 13
+  },
+  "denominators": {
+    "attempted": 100,
+    "accepted": 85,
+    "feasible": 60
+  },
+  "weighted_desirability": 0.6839903786706788
+}

@@ -2,12 +2,12 @@
   "status": "PASS",
   "r_runtime_validation": "NOT_RUN",
   "counts": {
-    "exports": 47,
-    "s3_methods": 29,
-    "r_definitions": 146,
-    "vignettes": 22,
-    "test_files": 8,
-    "rd_aliases": 78
+    "exports": 80,
+    "s3_methods": 30,
+    "r_definitions": 291,
+    "vignettes": 33,
+    "test_files": 38,
+    "rd_aliases": 112
   },
   "checks": {
     "description_missing_fields": [],

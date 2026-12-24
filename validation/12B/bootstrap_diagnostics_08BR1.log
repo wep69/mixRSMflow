@@ -1,0 +1,30 @@
+{
+  "checks_passed": 8,
+  "checks_total": 8,
+  "accepted": [
+    85,
+    100,
+    0.85,
+    0.035707142142714254
+  ],
+  "feasible_given_accepted": [
+    60,
+    85,
+    0.7058823529411765,
+    0.049421650024517996
+  ],
+  "feasible_given_attempted": [
+    60,
+    100,
+    0.6,
+    0.04898979485566356
+  ],
+  "empty_denominator": [
+    0,
+    0,
+    null,
+    null
+  ],
+  "R_runtime": "NOT_RUN"
+}
+

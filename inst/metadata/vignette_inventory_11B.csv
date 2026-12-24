@@ -1,0 +1,34 @@
+vignette,title,r_chunks,explicit_eval_false,source_review,runtime,rendered
+v01-foundations-to-advanced-tutorial,Foundations to advanced tutorial,1,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v02-constrained-mixture-geometry,Constrained mixture geometry and pseudocomponents,3,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v03-optimal-mixture-design,Optimal mixture design and design quality,1,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v04-alternative-blending-models,Alternative blending models,2,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v05-mixture-process-structured,Mixture-process and structured experiments,1,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v06-multiple-responses-desirability,"Multiple responses, desirability and Pareto",1,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v07-optimum-location-uncertainty,Optimum-location uncertainty and near-optimal regions,1,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v08-sequential-mixtures,Sequential mixture experimentation,1,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v09-modern-response-models,"Generalized, hierarchical and Bayesian mixture models",1,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v10-publication-graphics,Publication graphics for mixture experiments,1,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v11-validation-reproducibility,"Validation, benchmarking and reproducibility",1,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v12-bootstrap-audit-agronomy,Bootstrap and auditable inference in mixture experiments,3,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v13-food-industrial-mixtures,Mixtures in food science and industrial chemistry,1,1,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v14-trace-bootstrap,Bootstrap uncertainty for component traces,2,1,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v15-blending-screening,Blending departures and component screening,1,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v16-constrained-optimization,Constrained and economic mixture optimization,1,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v17-multiresponse-constrained,Constrained multiresponse mixture optimization,1,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v18-pareto-compromise,Pareto fronts and multiobjective compromise,1,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v19-joint-bootstrap,Joint bootstrap and multiresponse optimum uncertainty,1,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v20-hierarchical-bootstrap,Hierarchical bootstrap for mixed mixture models,2,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v21-conformity-stability,Specification conformity and optimum stability,1,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v22-ternary-graphics,Feasible ternary contours and uncertainty,1,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v23-spatial-graphics,"Spatial mixture surfaces, isosurfaces and slices",1,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v24-publication-biplots,Component-effect biplots and publication graphics,2,1,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v25-binary-graphics,Binary mixtures and one-dimensional feasible regions,3,1,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v26-binary-decisions,Binary mixture decisions and uncertainty,3,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v27-binary-process-graphics,Binary mixture-process and mixture-amount graphics,3,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v28-scientific-tables,Scientific tables: designs and classical mixture inference,1,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v29-decision-tables,Scientific tables for mixture decisions and uncertainty,1,0,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v30-scientific-export,Scientific export and reproducible reporting,2,1,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v31-agronomy-workflow,"Agronomia: delineamento, ajuste e otimização binária",3,1,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v32-food-workflow,Ciência dos Alimentos: formulação ternária multirresposta,3,1,headers_and_chunks_checked,NOT_RUN,NOT_RUN
+v33-industrial-workflow,"Química Industrial: misturas binárias, processo e quantidade",3,1,headers_and_chunks_checked,NOT_RUN,NOT_RUN

@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "engine": "Python NumPy SciPy independent reference",
+  "n_checks": 34,
+  "checks": {
+    "Cornell fuel example midpoint departure": true,
+    "Cornell fuel quadratic coefficient": true,
+    "pure anchor binary contrasts": true,
+    "ternary total": true,
+    "ternary additional": true,
+    "linear cancellation": true,
+    "ternary additional removes quadratic": true,
+    "quadratic restricted extra zero": true,
+    "restricted binary scale": true,
+    "offset cancellation": true,
+    "Cornell contrast rank q=2": true,
+    "Cornell contrast sum q=2": true,
+    "Cornell slope q=2": true,
+    "Cornell contrast rank q=3": true,
+    "Cornell contrast sum q=3": true,
+    "Cornell slope q=3": true,
+    "Cornell contrast rank q=4": true,
+    "Cornell contrast sum q=4": true,
+    "Cornell slope q=4": true,
+    "Cornell contrast rank q=7": true,
+    "Cornell contrast sum q=7": true,
+    "Cornell slope q=7": true,
+    "linear slope": true,
+    "joint covariance rank": true,
+    "joint F invariant to independent row selection": true,
+    "joint F exact reference": true,
+    "aggregation rank": true,
+    "aggregation restrictions": true,
+    "aggregation invariance": true,
+    "linear path RMS": true,
+    "relative importance": true,
+    "shared contrast covariance": true,
+    "TOST precise zero": true,
+    "TOST imprecise zero": true
+  },
+  "examples": {
+    "binary_departures": [
+      2,
+      -1,
+      0.5
+    ],
+    "ternary_total": 1.6666666666666667,
+    "ternary_additional": 1,
+    "linear_joint_F": 299.9999999999999,
+    "linear_relative_importance": [
+      0.25,
+      0.25,
+      0.5
+    ]
+  },
+  "R_runtime": "NOT_RUN"
+}

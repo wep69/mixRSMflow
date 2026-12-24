@@ -1,0 +1,95 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "engine": "Python/NumPy independent calculation",
+  "r_runtime": "NOT_RUN",
+  "cases": [
+    {
+      "id": "Cornell_4.65",
+      "observed": [
+        172,
+        550,
+        683
+      ],
+      "expected": [
+        172,
+        567,
+        685
+      ],
+      "status": "DISCREPANCY"
+    },
+    {
+      "id": "Cornell_p188_example4",
+      "observed": [
+        156,
+        555,
+        833
+      ],
+      "expected": [
+        156,
+        555,
+        833
+      ],
+      "status": "MATCH"
+    },
+    {
+      "id": "tetrahedron",
+      "observed": [
+        4,
+        6,
+        4
+      ],
+      "expected": [
+        4,
+        6,
+        4
+      ],
+      "status": "MATCH"
+    },
+    {
+      "id": "fixed_component",
+      "observed": [
+        2,
+        1,
+        0
+      ],
+      "expected": [
+        2,
+        1,
+        0
+      ],
+      "status": "MATCH"
+    },
+    {
+      "id": "singleton",
+      "observed": [
+        1,
+        0,
+        0
+      ],
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "status": "MATCH"
+    },
+    {
+      "id": "Cornell_table_4.13",
+      "feasible": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "row6": [
+        0.1,
+        0.6,
+        0.30000000000000004
+      ],
+      "row4": "undefined residual ratio; book manually adjusts",
+      "printed_row6_sum": 0.46
+    }
+  ]
+}

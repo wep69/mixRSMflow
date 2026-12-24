@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "version": "0.12.0.9001",
+  "counts": {
+    "exports": 80,
+    "arguments": 592,
+    "documented_arguments": 80,
+    "examples_present": 56,
+    "vignette_mentions": 75,
+    "test_mentions": 69,
+    "vignettes": 30,
+    "references": 16,
+    "declared_dependencies": 32
+  },
+  "checks": {
+    "version_cff": true,
+    "version_readme": true,
+    "version_news": true,
+    "version_status": true,
+    "dependency_manifest_matches": true,
+    "bibliography_keys_match": true,
+    "doi_sets_match": true,
+    "bibliography_counts_match": true,
+    "installed_bibliography_matches": true,
+    "vignette_index_matches": true,
+    "current_runtime_status_explicit": true
+  },
+  "issues": [],
+  "dependencies_diff": {
+    "missing": [],
+    "extra": []
+  },
+  "functions_without_vignette_mentions": [
+    "mix_cox_coefficients",
+    "mix_faces",
+    "mix_linear_hypothesis",
+    "mix_symmetric_transform",
+    "mix_variance_components"
+  ],
+  "functions_without_test_mentions": [
+    "mix_audit_trail",
+    "mix_biplot",
+    "mix_block_design",
+    "mix_bo",
+    "mix_capabilities",
+    "mix_fit_bayes",
+    "mix_graphics_theme",
+    "mix_moments",
+    "mix_predict_segmented",
+    "mix_rotatability",
+    "mix_segmented_fit"
+  ],
+  "functions_without_examples": [
+    "mix_as_table",
+    "mix_binary_data",
+    "mix_binary_decision_data",
+    "mix_binary_process_data",
+    "mix_blending_effects",
+    "mix_component_importance",
+    "mix_component_merge_test",
+    "mix_compromise",
+    "mix_cox_coefficients",
+    "mix_effect_biplot",
+    "mix_export_bundle",
+    "mix_export_plot",
+    "mix_export_table",
+    "mix_fit_amount",
+    "mix_graphics_palette",
+    "mix_graphics_theme",
+    "mix_interactive",
+    "mix_isosurface",
+    "mix_linear_hypothesis",
+    "mix_mixed_bootstrap",
+    "mix_spatial_mesh",
+    "mix_split_plot_design",
+    "mix_table",
+    "mix_variance_components"
+  ],
+  "limitations": [
+    "Textual check only. A mention is not proof of executed test coverage. Argument names, not all defaults or semantic content, checked. Bibliography DOI equality is not independent verification of every bibliographic field. R runtime NOT_RUN."
+  ]
+}

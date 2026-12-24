@@ -1,0 +1,81 @@
+function,purpose_pt
+mix_anova,Análise de variância e falta de ajuste
+mix_as_table,Converter tabela para backend editorial
+mix_audit_trail,Recuperar trilha de auditoria
+mix_augment,Acrescentar ensaios ao delineamento
+mix_basis,Construir matriz da base de regressão
+mix_binary_data,Preparar dados gráficos binários
+mix_binary_decision_data,Preparar dados binários de decisão
+mix_binary_process_data,Preparar malhas binárias de processo
+mix_biplot,Biplot das respostas previstas
+mix_blending_effects,Contrastes de mistura aditiva
+mix_block_design,Organizar ensaios em blocos
+mix_bo,Otimização bayesiana sequencial
+mix_bootstrap,Reamostrar coeficientes e predições
+mix_candidates,Gerar composições candidatas viáveis
+mix_capabilities,Consultar capacidades do pacote
+mix_categorized_design,Delinear misturas categorizadas
+mix_collinearity,Diagnosticar colinearidade
+mix_compare,Comparar modelos ajustados
+mix_component_importance,Avaliar importância dos componentes
+mix_component_merge_test,Testar hipóteses de agregação de componentes
+mix_compromise,Selecionar compromissos multiobjetivo
+mix_conformity,Estimar conformidade e estabilidade
+mix_cox_coefficients,Obter coeficientes na parametrização de Cox
+mix_demo_data,Gerar dados didáticos simulados
+mix_design,Gerar delineamentos de misturas
+mix_design_eval,Avaliar informação e variância preditiva
+mix_design_runs,Organizar repetições e ordem de ensaios
+mix_diagnose,Diagnosticar o ajuste
+mix_effect_biplot,Biplot dos efeitos ajustados de Cornell
+mix_effects,Calcular trajetórias e efeitos dos componentes
+mix_estimability,Avaliar estimabilidade da base
+mix_export_bundle,Exportar conjunto de tabelas e figuras
+mix_export_plot,Exportar gráficos estáticos ou interativos
+mix_export_table,Exportar tabelas científicas
+mix_faces,Enumerar faces da região viável
+mix_fit,Ajustar modelos clássicos e GLM
+mix_fit_amount,Ajustar modelos mistura-quantidade
+mix_fit_bayes,Ajustar modelos com backend bayesiano
+mix_fit_gls,Ajustar modelos por GLS
+mix_fit_mixed,Ajustar modelos de efeitos mistos
+mix_fractionate_process,Selecionar fração de ensaios mistura-processo
+mix_gbm_term,Construir termo de modelo geral de mistura
+mix_graphics_palette,Selecionar paletas gráficas
+mix_graphics_theme,Definir tema gráfico científico
+mix_imse,Calcular erro quadrático médio integrado
+mix_interactive,Converter gráfico compatível para interativo
+mix_inverse_transform,Inverter transformação de coordenadas
+mix_isosurface,Extrair isosuperfície de malha
+mix_latin_process_design,Delinear níveis de processo por estrutura latina
+mix_linear_hypothesis,Testar hipóteses lineares
+mix_mixed_bootstrap,Reamostrar modelos mistos gaussianos
+mix_moments,Calcular momentos da distribuição no simplex
+mix_multi_bootstrap,Reamostrar respostas conjuntamente
+mix_multi_fit,Ajustar múltiplas respostas
+mix_multiopt,Otimizar desejabilidade e custo
+mix_multiple_lattice,Gerar delineamentos lattice múltiplos
+mix_optimal_design,Construir delineamentos ótimos exatos em número de ensaios
+mix_optimize,Otimizar resposta ou custo
+mix_optimum_ci,Quantificar incerteza da localização ótima
+mix_plot,Construir visualizações científicas
+mix_predict,Predizer respostas e intervalos
+mix_predict_segmented,Predizer em modelo segmentado
+mix_pseudocomponents,Transformar para pseudocomponentes
+mix_reduce,Reduzir base do modelo de modo auditável
+mix_region,Definir região experimental
+mix_reparameterize,Reparametrizar modelo de mistura
+mix_report,Gerar relatório científico
+mix_rotatability,Diagnosticar rotatabilidade
+mix_screen,Investigar importância para triagem
+mix_segmented_fit,Ajustar modelo segmentado
+mix_spatial_mesh,Construir malhas triangulares e tetraédricas
+mix_spec,Definir especificação de mistura
+mix_split_plot_design,Construir delineamento em parcelas subdivididas
+mix_symmetric_transform,Transformar coordenadas simétricas
+mix_table,Organizar resultados em tabelas científicas
+mix_trace_bootstrap,Reamostrar trajetórias de efeitos
+mix_transform,Transformar coordenadas de mistura
+mix_variance_components,Extrair componentes de variância
+mix_vertices,Enumerar vértices viáveis
+run_mixrsm_app,Construir ou iniciar aplicação Shiny

@@ -1,0 +1,41 @@
+---
+title: "Ciência dos Alimentos: formulação ternária multirresposta"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Ciência dos Alimentos: formulação ternária multirresposta}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Pergunta científica
+
+Como conciliar textura e atividade de água de uma mistura de farinhas? Os valores são simulados, e limites e custos são exclusivamente didáticos. Os erros das duas respostas são gerados conjuntamente; a análise preserva a unidade experimental comum.
+
+## Análise
+
+Diferencie as especificações obrigatórias da desejabilidade. Compare custo, Pareto e compromisso, e depois verifique a conformidade de futuras observações. Uma solução não selecionada por risco não significa que a formulação seja impossível: a decisão está condicionada ao modelo e à malha. B=50 não é suficiente para uma decisão industrial.
+
+```{r}
+source(system.file("examples", "workflow-food-11B.R", package="mixRSMflow"), local=TRUE)
+```
+
+```{r}
+op$composition
+cp$selected
+conf$diagnostics
+conf$risk_selected
+p
+```
+
+## Exportação e reprodutibilidade
+
+As tabelas preservam os dados integrais em `data`, e a apresentação em `display`. A exportação não reajusta o modelo. Registre a versão do pacote, as sementes, os limites e os diagnósticos. Use arquivos temporários para testar o fluxo.
+
+```{r, eval=FALSE}
+mix_export_bundle(tabs, tempdir(), plots=list(p), table_format="html")
+utils::sessionInfo()
+```
+
+## English summary
+
+This simulated three-flour study compares nominal desirability, costs, Pareto compromises and joint predictive conformity. A finite support and small illustrative bootstrap do not certify a continuous optimum or product specifications.

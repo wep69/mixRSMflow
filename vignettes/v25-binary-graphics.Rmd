@@ -1,0 +1,47 @@
+---
+title: "Binary mixtures and one-dimensional feasible regions"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Binary mixtures and one-dimensional feasible regions}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+For a two-component mixture, the composition has only one independent coordinate. In original units, $x_2=T-x_1$. If other components are fixed, replace $T$ by the total remaining for the two varying components. The upper axis shows the complementary amount only when exactly two components vary. A linear equality can also produce a segment involving more than two varying components; in that case there is no complementary axis. A true two-dimensional polygon is rejected rather than projected onto a misleading curve. A singleton is displayed as a point. These paths require a polytope; curved regions are not included in this module.
+
+```{r}
+library(mixRSMflow)
+sp <- mix_spec(c("A","B"),lower=c(.1,.2),upper=c(.8,.9),
+               A=matrix(c(1,-1),1),b=.4)
+x <- rep(seq(.1,.7,length.out=7),each=2)
+d <- data.frame(A=x,B=1-x,y=2+8*x-6*x^2+rep(c(-.1,.1),7))
+f <- mix_fit("y",d,sp,"scheffe_quadratic")
+f1 <- mix_fit("y",d,sp,"scheffe_linear")
+mix_plot(f,"binary_design",language="pt")
+mix_plot(f,"binary_confidence",resolution=101,language="pt")
+mix_plot(f,"binary_prediction",resolution=101,language="pt")
+```
+
+The confidence interval concerns the estimated mean; the prediction interval additionally includes the variance of a new independent observation. Both are pointwise, not simultaneous bands. Prediction intervals are restricted to unweighted Gaussian identity models. `binary_mean_se` and `binary_variance` use the linear predictor scale. `binary_residuals` uses all observed rows, not just one process setting. `binary_design` uses point size for run multiplicity and never jitters compositions outside the feasible segment.
+
+```{r}
+mix_plot(list(linear=f1,quadratic=f),"binary_comparison",language="pt")
+mix_plot(f,"binary_blending",resolution=101,language="pt")
+mix_plot(f,"binary_effect",reference=.4,language="pt")
+a <- mix_binary_data(f,interval="confidence",contrast="additive")
+head(a$grid)
+```
+
+For feasible endpoints $a,b$ and $x(t)=(1-t)a+tb$, the additive reference is $(1-t)\hat y(a)+t\hat y(b)$. The departure is a linear contrast in the model coefficients, with covariance computed from the contrast vector, not by treating the three predictions as independent. A positive departure is not necessarily beneficial, since some responses should be minimized. Restricted anchors need not be pure; the departure describes curvature along the feasible segment, not global synergy. The reference contrast compares the prediction with the feasible focal value `reference`, defaulting to the midpoint. It is a finite change, not a derivative. Both contrasts require a Gaussian identity model.
+
+For a mixture-process model, specify `process_values` (otherwise observed medians) and `offset_value` if needed. Observations appear on response plots only when they match all selected settings; these curves are conditional, not averages over process factors. A comparison requires identical observed data, response, specification, process variables, weights, offsets, family and link.
+
+```{r eval=FALSE}
+p <- mix_plot(f,"binary_confidence",language="pt",secondary_axis=TRUE)
+mix_export_plot(p,"binary.pdf")
+mix_export_plot(p,"binary.tiff",dpi=600)
+w <- mix_plot(f,"binary_response",engine="plotly",secondary_axis=FALSE)
+mix_export_plot(w,"binary.html")
+```
+
+Interactive conversion may not preserve the secondary axis; use the primary axis when needed. The default `mix_plot()` for binary polytopes now draws the response curve or design segment; explicit `type="residuals"` retains the legacy diagnostic plot. General one-dimensional polytopes can be requested explicitly, even when automatic dimensionality detection is skipped for computational cost. Optimization, bootstrap stability and conformity are covered in v26 (09E); varying process surfaces are deferred to 09F.

@@ -1,0 +1,38 @@
+---
+title: "Bootstrap and auditable inference in mixture experiments"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Bootstrap and auditable inference in mixture experiments}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+The examples use simulated data; no textbook or field measurements are reproduced.
+A Scheffe basis can span the constant vector without an explicit intercept. Centered ANOVA then uses rank minus one regression degrees of freedom.
+
+```{r}
+library(mixRSMflow)
+sp <- mix_spec(c("A", "B", "C"))
+d <- mix_demo_data("mixture", n_rep = 3, seed = 45)
+f <- mix_fit("response", d, sp)
+mix_anova(f)
+mix_compare(f)
+```
+
+Residual and parametric resampling assume independent Gaussian observations. Pairs resampling requires exchangeability; it is not an automatic substitute for a design-aware cluster bootstrap. The short runs here illustrate syntax, not production confidence intervals.
+
+```{r}
+b <- mix_bootstrap(f, B = 49, method = "parametric", seed = 77)
+b$intervals
+mix_plot(b)
+```
+
+Pointwise intervals for a Cox trace use the same table as the plot. They are not simultaneous bands.
+
+```{r}
+tr <- mix_effects(f, "cox", component = "A", n = 21)
+bt <- mix_bootstrap(f, B = 49, newdata = tr$path, seed = 78)
+mix_plot(bt, type = "bootstrap_trace", component = "A")
+```
+
+An optimum evaluated on a finite set is not a global continuous optimum. Marginal percentile intervals for composition do not constitute a joint simplex confidence region. For two agronomic simulations, including a blend by fertilizer dose design, see `system.file("examples", "agronomic-mixtures.R", package = "mixRSMflow")`.

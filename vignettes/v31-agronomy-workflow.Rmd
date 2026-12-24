@@ -1,0 +1,42 @@
+---
+title: "Agronomia: delineamento, ajuste e otimização binária"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Agronomia: delineamento, ajuste e otimização binária}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Pergunta científica
+
+Qual composição de fibra de coco e composto orgânico maximiza a matéria seca prevista? As observações são simuladas e representam unidades experimentais independentes. O delineamento usa limites previamente especificados; as repetições não são subamostras da mesma unidade.
+
+## Análise
+
+A comparação linear/quadrática considera ajuste, diagnóstico e plausibilidade científica, não somente AIC ou valor p. O ótimo em malha é um candidato, não certificado global. Os intervalos de confiança são pontuais; a distribuição bootstrap do ótimo descreve a instabilidade da seleção. B=50 serve exclusivamente à demonstração.
+
+```{r}
+source(system.file("examples", "workflow-agronomy-11B.R", package="mixRSMflow"), local=TRUE)
+```
+
+```{r}
+comparison
+mix_diagnose(f)
+opt$composition
+bt$intervals
+p
+mix_plot(bt,"binary_optimum_density",distribution="ecdf")
+```
+
+## Exportação e reprodutibilidade
+
+As tabelas preservam os dados integrais em `data`, e a apresentação em `display`. A exportação não reajusta o modelo. Registre a versão do pacote, as sementes, os limites e os diagnósticos. Use arquivos temporários para testar o fluxo.
+
+```{r, eval=FALSE}
+mix_export_bundle(tabs, tempdir(), plots=list(p), table_format="html")
+utils::sessionInfo()
+```
+
+## English summary
+
+The simulated binary substrate experiment illustrates restricted design, model comparison, diagnostics, pointwise confidence bands, finite-grid optimization and bootstrap uncertainty. For real experiments, independently randomize units and increase B after checking Monte Carlo stability.

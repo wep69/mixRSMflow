@@ -1,0 +1,244 @@
+{
+  "scope": "Independent Python reference, not R execution",
+  "checks": [
+    {
+      "name": "enumeration_count_False",
+      "passed": true,
+      "count": 15
+    },
+    {
+      "name": "D_ordered_vs_unordered_False",
+      "passed": true,
+      "value": 0.28617856063833297
+    },
+    {
+      "name": "A_ordered_vs_unordered_False",
+      "passed": true,
+      "value": 10.666666666666668
+    },
+    {
+      "name": "I_ordered_vs_unordered_False",
+      "passed": true,
+      "value": 2.6111111111111116
+    },
+    {
+      "name": "G_ordered_vs_unordered_False",
+      "passed": true,
+      "value": 4.0
+    },
+    {
+      "name": "E_ordered_vs_unordered_False",
+      "passed": true,
+      "value": 0.25
+    },
+    {
+      "name": "I_weighted_ordered_vs_unordered_False",
+      "passed": true,
+      "value": 2.150793650793651
+    },
+    {
+      "name": "enumeration_count_True",
+      "passed": true,
+      "count": 126
+    },
+    {
+      "name": "D_ordered_vs_unordered_True",
+      "passed": true,
+      "value": 0.31498026247371835
+    },
+    {
+      "name": "A_ordered_vs_unordered_True",
+      "passed": true,
+      "value": 10.0
+    },
+    {
+      "name": "I_ordered_vs_unordered_True",
+      "passed": true,
+      "value": 2.5
+    },
+    {
+      "name": "G_ordered_vs_unordered_True",
+      "passed": true,
+      "value": 4.0
+    },
+    {
+      "name": "E_ordered_vs_unordered_True",
+      "passed": true,
+      "value": 0.25
+    },
+    {
+      "name": "I_weighted_ordered_vs_unordered_True",
+      "passed": true,
+      "value": 2.0238095238095237
+    },
+    {
+      "name": "2_linear_rank",
+      "passed": true,
+      "terms": 2
+    },
+    {
+      "name": "2_quadratic_rank",
+      "passed": true,
+      "terms": 3
+    },
+    {
+      "name": "2_special_cubic_rank",
+      "passed": true,
+      "terms": 3
+    },
+    {
+      "name": "2_cubic_rank",
+      "passed": true,
+      "terms": 4
+    },
+    {
+      "name": "2_special_quartic_rank",
+      "passed": true,
+      "terms": 3
+    },
+    {
+      "name": "2_quartic_rank",
+      "passed": true,
+      "terms": 5
+    },
+    {
+      "name": "3_linear_rank",
+      "passed": true,
+      "terms": 3
+    },
+    {
+      "name": "3_quadratic_rank",
+      "passed": true,
+      "terms": 6
+    },
+    {
+      "name": "3_special_cubic_rank",
+      "passed": true,
+      "terms": 7
+    },
+    {
+      "name": "3_cubic_rank",
+      "passed": true,
+      "terms": 10
+    },
+    {
+      "name": "3_special_quartic_rank",
+      "passed": true,
+      "terms": 9
+    },
+    {
+      "name": "3_quartic_rank",
+      "passed": true,
+      "terms": 15
+    },
+    {
+      "name": "4_linear_rank",
+      "passed": true,
+      "terms": 4
+    },
+    {
+      "name": "4_quadratic_rank",
+      "passed": true,
+      "terms": 10
+    },
+    {
+      "name": "4_special_cubic_rank",
+      "passed": true,
+      "terms": 14
+    },
+    {
+      "name": "4_cubic_rank",
+      "passed": true,
+      "terms": 20
+    },
+    {
+      "name": "4_special_quartic_rank",
+      "passed": true,
+      "terms": 22
+    },
+    {
+      "name": "4_quartic_rank",
+      "passed": true,
+      "terms": 35
+    },
+    {
+      "name": "5_linear_rank",
+      "passed": true,
+      "terms": 5
+    },
+    {
+      "name": "5_quadratic_rank",
+      "passed": true,
+      "terms": 15
+    },
+    {
+      "name": "5_special_cubic_rank",
+      "passed": true,
+      "terms": 25
+    },
+    {
+      "name": "5_cubic_rank",
+      "passed": true,
+      "terms": 35
+    },
+    {
+      "name": "5_special_quartic_rank",
+      "passed": true,
+      "terms": 45
+    },
+    {
+      "name": "5_quartic_rank",
+      "passed": true,
+      "terms": 70
+    },
+    {
+      "name": "Cornell_eq_2_13_synthetic",
+      "passed": true,
+      "coefficients": [
+        5.0,
+        7.0,
+        9.0,
+        8.0,
+        8.0,
+        8.0
+      ]
+    },
+    {
+      "name": "Cornell_eq_2_63_rank",
+      "passed": true,
+      "rank": 9
+    },
+    {
+      "name": "slack_equivalence",
+      "passed": true
+    }
+  ],
+  "passed": 41,
+  "references": {
+    "False": {
+      "evaluated": 15,
+      "full_rank": 15,
+      "best": {
+        "D": 0.28617856063833297,
+        "A": 10.666666666666668,
+        "I": 2.6111111111111116,
+        "G": 4.0,
+        "E": 0.25,
+        "I_weighted": 2.150793650793651
+      }
+    },
+    "True": {
+      "evaluated": 126,
+      "full_rank": 66,
+      "best": {
+        "D": 0.31498026247371835,
+        "A": 10.0,
+        "I": 2.5,
+        "G": 4.0,
+        "E": 0.25,
+        "I_weighted": 2.0238095238095237
+      }
+    }
+  },
+  "R_status": "NOT_RUN"
+}

@@ -1,0 +1,32 @@
+---
+title: "Scientific tables for mixture decisions and uncertainty"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Scientific tables for mixture decisions and uncertainty}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+`mix_table()` preserves original numeric results in `data`, and returns localized text in `display`. Existing bootstrap intervals and confidence levels are not recomputed. No automatic significance lettering is applied.
+
+```{r}
+library(mixRSMflow)
+sp <- mix_spec(c("A","B"))
+d <- data.frame(A=rep(seq(0,1,length.out=5),each=3)); d$B <- 1-d$A
+d$y <- 2*d$A+4*d$B+3*d$A*d$B+rep(c(-.1,0,.1),5)
+f <- mix_fit("y",d,sp)
+o <- mix_optimize(f,method="grid",grid_resolution=10,random_candidates=0)
+mix_table(o,language="pt")
+mix_table(o,"optimum_summary")
+mix_table(mix_effects(f,component="A"),"effects")
+```
+
+## Other result objects
+
+- `mix_blending_effects`: `blending`; `mix_component_importance`: `importance` and `joint_importance`; `mix_linear_hypothesis`: `contrast`.
+- `mix_trace_bootstrap`: `trace_bootstrap`; classical, joint and mixed bootstrap: `bootstrap`, `bootstrap_status`, `bootstrap_diagnostics`; joint/mixed: `bootstrap_selection` (if computed); mixed: `variance_bootstrap`.
+- `mix_fit_mixed`: `coefficients`, `variance_components`; `mix_fit_gls`: `coefficients`. Mixed-model fixed-effect normal Wald inference is asymptotic, without small-sample degrees of freedom corrections. GLS t inference uses approximate residual degrees of freedom.
+- `mix_optimum_ci`: `optimum_interval`; `mix_multiopt`: `desirability`, `optimum_summary`, `overlay`, `pareto` (if computed); `mix_compromise`: `compromise`, `pareto`, `sensitivity`.
+- `mix_conformity`: `conformity`, `conformity_marginal`, `risk_selected`, `stability`. Joint bootstrap: `residual_covariance`.
+
+Explicit type is required for unclassed result lists. Original confidence levels are stored in metadata when available. The `level` argument only controls newly computed coefficient intervals. Selection frequencies may use all attempts, accepted refits or feasible optima: consult denominators and metadata. Mean bootstrap conformity is not predictive conformity. No global optimization guarantee is inferred from the finite candidate set.

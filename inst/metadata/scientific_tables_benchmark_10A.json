@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "r_runtime": "NOT_RUN",
+  "passed": 26,
+  "total": 26,
+  "checks": {
+    "coefficients": true,
+    "SSE": true,
+    "SST": true,
+    "SSR": true,
+    "df_partition": true,
+    "pure_error": true,
+    "lack_of_fit": true,
+    "F": true,
+    "p": true,
+    "R2": true,
+    "adjusted_R2": true,
+    "hat_trace": true,
+    "hat_idempotent": true,
+    "PRESS": true,
+    "PRESS_direct": true,
+    "CI_midpoint": true,
+    "CI_halfwidth": true,
+    "weighted_normal_equations": true,
+    "weighted_offset_invariance": true,
+    "weighted_covariance_qr": true,
+    "D_normalization": true,
+    "A_normalization": true,
+    "E_normalization": true,
+    "poisson_score": true,
+    "poisson_deviance": true,
+    "wald_width": true
+  },
+  "yarn": {
+    "n": 15,
+    "p": 6,
+    "df_residual": 9,
+    "SSE": 6.560000000000004,
+    "SST": 134.856,
+    "SSR": 128.296,
+    "pure_error": 6.560000000000005,
+    "F": 35.20317073170729,
+    "p_value": 1.2023825376041581e-05,
+    "R2": 0.9513555199620336,
+    "R2_adjusted": 0.92433080882983,
+    "PRESS": 18.295000000000005,
+    "coefficient_A": 11.700000000000012,
+    "coefficient_A_se": 0.6036923425424946,
+    "coefficient_A_ci95": [
+      10.33435304319108,
+      13.065646956808944
+    ]
+  },
+  "poisson": {
+    "deviance": 0.8116213824334657,
+    "coefficients": [
+      2.2209128418340778,
+      0.850015744776057
+    ],
+    "se": [
+      0.23971457460532122,
+      0.3604636084747174
+    ]
+  }
+}

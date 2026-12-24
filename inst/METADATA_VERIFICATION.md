@@ -33,3 +33,7 @@ Current software status is stored in `inst/metadata/software_ecosystem.csv`. The
 ## Release rule
 
 This audit is dated. Before CRAN release or manuscript submission, rerun metadata and software-ecosystem verification because package versions, archive status and bibliographic metadata can change.
+
+## 11A update (2026-12-11)
+
+Cornell edition and DOI rechecked against Wiley and the full supplied PDF. Cornell & Ramsey DOI added; Derringer & Suich (1980), Lai et al. (1994), and Loy & Korobova (2022) added to BibTeX/RIS and verification register. All older records retain their original verification dates. No claim of a full fresh bibliography or software ecosystem search. See metadata/reference_verification.csv for URLs and limits.

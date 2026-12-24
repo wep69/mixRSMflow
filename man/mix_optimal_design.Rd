@@ -5,7 +5,8 @@
 mix_optimal_design(spec,model="scheffe_quadratic",runs,
                                criterion=c("D","A","I","G","E","T","Alias","BayesD",
                                "BayesI"),
-                               algorithm=c("hybrid","exchange","ga"),candidates=NULL,
+                               algorithm=c("hybrid","exchange","ga","fedorov",
+                               "coordinate","exact"),candidates=NULL,
                                evaluation=NULL,
                                resolution=12L,random_candidates=1000L,process=NULL,
                                process_order=2L,
@@ -14,16 +15,17 @@ mix_optimal_design(spec,model="scheffe_quadratic",runs,
                                prior_precision=NULL,alternative_model=NULL,
                                alias_model=NULL,
                                starts=3L,max_iter=20L,population=40L,generations=50L,
-                               seed=1L)
+                               seed=1L,exchange_trials=200L,exact_limit=100000L,
+                               evaluation_weights=NULL)
 }
 \arguments{
   \item{spec}{Mixture specification.}
   \item{model}{Primary model basis or vector of model names for model-robust design.}
   \item{runs}{Number of exact design runs.}
   \item{criterion}{Optimality criterion: D, A, I, G, E, T, Alias, BayesD, or BayesI.}
-  \item{algorithm}{`exchange`, `ga`, or `hybrid`.}
+  \item{algorithm}{Sampled exchange, full Fedorov exchange, discrete coordinate exchange, GA, hybrid or bounded exhaustive enumeration.}
   \item{candidates}{Optional candidate data frame. If omitted, a feasible grid plus random points is generated.}
-  \item{evaluation}{Optional prediction-evaluation grid for I/G criteria.}
+  \item{evaluation}{Optional equal-weight evaluation set for I/G. By default I uses independent uniform rejection draws and G uses candidate support.}
   \item{resolution}{Simplex grid resolution.}
   \item{random_candidates}{Additional random feasible candidates.}
   \item{process}{Optional named list of process levels to cross with mixture candidates.}
@@ -39,6 +41,9 @@ mix_optimal_design(spec,model="scheffe_quadratic",runs,
   \item{population}{GA population size.}
   \item{generations}{GA generations.}
   \item{seed}{Random seed.}
+  \item{exchange_trials}{Candidate exchange budget per run.}
+  \item{evaluation_weights}{Optional weights for explicit I or BayesI evaluation rows.}
+  \item{exact_limit}{Maximum number of unordered designs enumerated.}
 }
 \description{
 Construct exact optimal mixture designs

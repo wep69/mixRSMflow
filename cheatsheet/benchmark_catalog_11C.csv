@@ -1,0 +1,27 @@
+record,sha256,status,passed,total,r_runtime,note
+binary_decision_benchmark_09E.json,0c2e18710ee810ddd96cc2d55846cabf81bf03bb33ab748d3b8a893b9f995d03,PASS,26,26,NOT_RUN,"Registro histórico, não reexecutado na 11C"
+binary_graphics_benchmark_09D.json,f18e5942a6de0e00d908898d89079886ee083f57c125f8a9ba957549f57c64fd,PASS,32,32,NOT_RUN,"Registro histórico, não reexecutado na 11C"
+binary_process_benchmark_09F.json,c368e3636e0aba4f058a0c784ae4074130a1c90d6d9a4f1402ce8b829f2ffa6e,PASS,30,30,NOT_RUN,"Registro histórico, não reexecutado na 11C"
+blending_screening_benchmark_06C.json,8428e31f6e101239a1446f83f87013c5e465f8d45d60fe14d9ce7785ef8837f1,PASS,34,34,NOT_RUN,"Registro histórico, não reexecutado na 11C"
+bootstrap_diagnostics_08BR1.json,94c111950fbd0629b7bb18623473b03d8e45192c1449b279af61759e065929b1,PASS,8,8,NOT_RUN,"Registro histórico, não reexecutado na 11C"
+conformity_benchmark_08C.json,0b69bf82c32217232f939aaa9d788420732fd763473d8bc9ddbd623299fbbb9b,PASS,22,22,NOT_RUN,"Registro histórico, não reexecutado na 11C"
+cornell_benchmark.json,472e1222211f92a7af02f8953b5f5f10a7dcdedd96fb8eb4105ef72f795c20bd,PASS_INDEPENDENT_PYTHON,,,NOT_RUN,"Registro histórico, não reexecutado na 11C"
+cornell_candidates_benchmark.json,148130407aeba07d1b61cb1f683d0d55359d0dc5986e1d9579f77a865dd5a08d,DISCREPANCIA,,,NOT_RUN,Divergência mantida; consultar registro original e gates G04/G05
+cornell_faces_benchmark.json,c1ad74034788c3dceddd8b5616d05fbe2c2f3fe002c411be6cca59e2ef8e68ae,REVIEW_REQUIRED,,,NOT_RUN,Divergência mantida; consultar registro original e gates G04/G05
+cornell_geometry_benchmark.json,ce4750b8110fd2cdf31562ffcdf308e61f8983f04bd21d3d11e7c1320f27cb6d,PASS,,,NOT_RUN,"Registro histórico, não reexecutado na 11C"
+cornell_models_benchmark_04B_05A.json,55a12765d64e797f733338bf5a1dd37b67d4a1917338d92c28de7fd46459918b,PASS,34,34,NOT_RUN,"Registro histórico, não reexecutado na 11C"
+decision_tables_benchmark_10B.json,570ccb6cf0672ba0dc4578e04cde5e27febf9e7ecd8aa2562814d0f5d5eb1e2c,PASS,21,21,NOT_RUN,"Registro histórico, não reexecutado na 11C"
+hierarchical_bootstrap_benchmark_08B.json,6ebdaaf02a0d126ad029bf13713ef8804007c00a1e3daf321022919d2f261fc7,PASS,26,26,NOT_RUN,"Registro histórico, não reexecutado na 11C"
+information_benchmark_03A.json,6d2f4d2c1a131a179acbc9dd63831a2aeb30b9bfa7221647bec17285b01f49f1,PASS,28,28,NOT_RUN,"Registro histórico, não reexecutado na 11C"
+joint_bootstrap_benchmark_08A.json,95752e208f6ed007f7479ac5c019b7910bb23e95cd9e373a734c257785e99a73,PASS,25,25,NOT_RUN,"Registro histórico, não reexecutado na 11C"
+multiresponse_benchmark_07B.json,f3150c42d31942f0a1ce517b176807a2cc3024fd00be6a2dde68072cc34b28ee,PASS,26,26,NOT_RUN,"Registro histórico, não reexecutado na 11C"
+optimal_basis_benchmark_03B_04A.json,15c7a3adee6ddbc078e31afcd19e5d599c6f0fa672443b9546edad248013bcba,PASS,41,41,NOT_RUN,"Registro histórico, não reexecutado na 11C"
+optimization_benchmark_07A.json,71329c4ed2cf40a74519977f890012f4c01caf388b828c2cf2544069113d4f4e,PASS,22,22,NOT_RUN,"Registro histórico, não reexecutado na 11C"
+pareto_benchmark_07C.json,64b2aa7a269984d49a49773d75a21196764bbcbe8fe3a97df5d5c0a72ebc56bd,PASS,33,33,NOT_RUN,"Registro histórico, não reexecutado na 11C"
+publication_biplot_benchmark_09C.json,aa762185f6a88c057e84eee26221098c454e9e4ffabad7dc32bceec77239bd06,DISCREPANCIA,18,19,NOT_RUN,Divergência mantida; consultar registro original e gates G04/G05
+scientific_tables_benchmark_10A.json,9bf10ee4570f7521b8139251edad421334814cd526d3bb3de91ee74112798762,PASS,26,26,NOT_RUN,"Registro histórico, não reexecutado na 11C"
+spatial_graphics_benchmark_09B.json,822013da7e7f1f304e416c96a239f224a71f65ca6410f699b0cd94a39504eba1,PASS,46,46,NOT_RUN,"Registro histórico, não reexecutado na 11C"
+structured_effects_benchmark_05B_06A.json,c42f637ed00c671914e8b6713caea710ee2f918a38dbf55380e2e5e20c7e5ff1,PASS,26,26,NOT_RUN,"Registro histórico, não reexecutado na 11C"
+table_export_benchmark_10C.json,23d97eb89f2c498057cfa116884ae821a53d8a8e74dc6fa886a2613e6374d85f,PASS,21,21,NOT_RUN,"Registro histórico, não reexecutado na 11C"
+ternary_graphics_benchmark_09A.json,e8b41b2586439a747015ddf9a60f8e7af6ebd11320834406a9c1a7af18d7891b,PASS,24,24,NOT_RUN,"Registro histórico, não reexecutado na 11C"
+trace_bootstrap_benchmark_06B.json,e5eeb3edca2c0c70991cb7a17ba82ae998648241a1f4ad5084ad2248116e368d,PASS,33,33,NOT_RUN,"Registro histórico, não reexecutado na 11C"

@@ -1,0 +1,372 @@
+{
+  "scripts": [
+    {
+      "script": "binary_decision_benchmark_09E.py",
+      "exit_code": 0,
+      "seconds": 1.597,
+      "log_sha256": "2ae72ea7d1eafbd3bf195780a8ef2339d575755a9715e16bfe31f5071ffde9d6",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "binary_graphics_benchmark_09D.py",
+      "exit_code": 0,
+      "seconds": 1.259,
+      "log_sha256": "f42d2ef2062aeb3a208e2262e107a0ae122622067ce38dd575be4c071ec762d3",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "binary_process_benchmark_09F.py",
+      "exit_code": 0,
+      "seconds": 1.155,
+      "log_sha256": "95c4a24056fa0d2323497812ae19fc18fbe337083168d5c7895f0112471aa883",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "blending_screening_benchmark.py",
+      "exit_code": 0,
+      "seconds": 1.315,
+      "log_sha256": "7626cc293b1decbcf3628a85eb58a82dfe157871981278f0ba814e31f3a142cd",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "bootstrap_diagnostics_08BR1.py",
+      "exit_code": 0,
+      "seconds": 0.666,
+      "log_sha256": "0c6ec51e0fc7c58e1126ca1459a8896ff50a3df1a073b0a4293a4de909f90c2f",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "conformity_benchmark_08C.py",
+      "exit_code": 0,
+      "seconds": 1.614,
+      "log_sha256": "e7d2f015c9e89ed5b9753dd6fad2e23af304147b3f5994bd38f2d5347e88d523",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "cornell_benchmark.py",
+      "exit_code": 0,
+      "seconds": 1.551,
+      "log_sha256": "e786172e3a60d0e40bcd9d363db24c2c89564bd3676ae141a835f14a4c28c8e5",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "cornell_candidates_benchmark.py",
+      "exit_code": 0,
+      "seconds": 1.083,
+      "log_sha256": "756d625c9e37f7d49e2c9dce8c4110e8415b9da67dce2f8ed9dad37bb865410e",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "cornell_faces_benchmark.py",
+      "exit_code": 0,
+      "seconds": 2.111,
+      "log_sha256": "1b2361a4ba0e0a5f27c0c2251ce792b63fd6da3c2571517cc4a2015a158cca19",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "cornell_geometry_benchmark.py",
+      "exit_code": 0,
+      "seconds": 0.678,
+      "log_sha256": "7199c14fb3dc61a61d9ebea19ed000cbe630f95b2f676e5cb231a0af418e460f",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "cornell_models_benchmark.py",
+      "exit_code": 0,
+      "seconds": 0.609,
+      "log_sha256": "94ee980f60344f09068fe192c281beb0843dbca360ca763baf68a91023d4d610",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "decision_tables_benchmark_10B.py",
+      "exit_code": 0,
+      "seconds": 1.38,
+      "log_sha256": "08a22cae30cf7c47ca3df12e987413796f3fcf504a61b7fa32f881909865d1f8",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "hierarchical_bootstrap_benchmark_08B.py",
+      "exit_code": 0,
+      "seconds": 0.736,
+      "log_sha256": "807e83fbb43f01ebe77418a9d809198bef88af54a6587471e7bd10af6f4fb4f4",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "information_benchmark.py",
+      "exit_code": 0,
+      "seconds": 0.697,
+      "log_sha256": "08c9c8f49e5b172246150549d4ba7400c7c7a31bc3b505296ad9c2b546a93eba",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "joint_bootstrap_benchmark_08A.py",
+      "exit_code": 0,
+      "seconds": 1.138,
+      "log_sha256": "95d58c51bc65264ccad4e6ee926bc397b071741a4e4947c2d613a78f39a909e2",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "multiresponse_benchmark_07B.py",
+      "exit_code": 0,
+      "seconds": 0.97,
+      "log_sha256": "2eef1627532536f36e564d5b13c082b4189be691da9cc630b22cc627c4002628",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "optimal_basis_benchmark.py",
+      "exit_code": 0,
+      "seconds": 0.698,
+      "log_sha256": "bc9cbd281eedf2f1784f7aeff5f7c953938cdc93a2b1a91c7ebbf56a4a136ceb",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "optimization_benchmark_07A.py",
+      "exit_code": 0,
+      "seconds": 0.994,
+      "log_sha256": "d5d63478e30d8ecc5587291cbc8681a1fc4fc7f1246ecd894f2db0e1cb83bf2f",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "pareto_benchmark_07C.py",
+      "exit_code": 0,
+      "seconds": 0.7,
+      "log_sha256": "583caada308d198987a77b8f6f0df1e26902086d827c06d7d2560ed333330698",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "publication_biplot_benchmark_09C.py",
+      "exit_code": 1,
+      "seconds": 0.681,
+      "log_sha256": "8be53cdc300d03580d4d85245668792d53c6d001d30d281243a69a182d31bc9c",
+      "status": "HISTORICAL_DISCREPANCY"
+    },
+    {
+      "script": "scientific_tables_benchmark_10A.py",
+      "exit_code": 0,
+      "seconds": 1.414,
+      "log_sha256": "f6d19436479401cfc8070c0d6a804fdfef662b5c679eb14b882b82182f19aee8",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "spatial_graphics_benchmark_09B.py",
+      "exit_code": 0,
+      "seconds": 1.009,
+      "log_sha256": "0078d27f620f2b608cf275760c71f429ccc9325823c649eab0532bab118dacc8",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "structured_effects_benchmark.py",
+      "exit_code": 0,
+      "seconds": 0.784,
+      "log_sha256": "f0202052be6314d2cc527b609f055b6dff19ec9f34ea6ed6e85666f84553c999",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "table_export_benchmark_10C.py",
+      "exit_code": 0,
+      "seconds": 0.698,
+      "log_sha256": "c622d4379e5b86d363306615e37aed926036132858fbed3e3c344ce4c24fb445",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "ternary_graphics_benchmark_09A.py",
+      "exit_code": 0,
+      "seconds": 1.132,
+      "log_sha256": "cf029b930aff7a476e955048a15453500c7ea82926cabe594c87d265c8b28b15",
+      "status": "EXIT_ZERO"
+    },
+    {
+      "script": "trace_bootstrap_benchmark.py",
+      "exit_code": 0,
+      "seconds": 1.502,
+      "log_sha256": "64ad87606a38e05631845544ac78450cdf95280a02d6c519c6b508da60d0d823",
+      "status": "EXIT_ZERO"
+    }
+  ],
+  "records": [
+    {
+      "record": "binary_decision_benchmark_09E.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "PASS",
+      "replay_status": "PASS"
+    },
+    {
+      "record": "binary_graphics_benchmark_09D.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "PASS",
+      "replay_status": "PASS"
+    },
+    {
+      "record": "binary_process_benchmark_09F.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "PASS",
+      "replay_status": "PASS"
+    },
+    {
+      "record": "blending_screening_benchmark_06C.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "PASS",
+      "replay_status": "PASS"
+    },
+    {
+      "record": "conformity_benchmark_08C.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "UNSPECIFIED",
+      "replay_status": "UNSPECIFIED"
+    },
+    {
+      "record": "cornell_benchmark.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "PASS_INDEPENDENT_PYTHON",
+      "replay_status": "PASS_INDEPENDENT_PYTHON"
+    },
+    {
+      "record": "cornell_candidates_benchmark.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "UNSPECIFIED",
+      "replay_status": "UNSPECIFIED"
+    },
+    {
+      "record": "cornell_faces_benchmark.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "REVIEW_REQUIRED",
+      "replay_status": "REVIEW_REQUIRED"
+    },
+    {
+      "record": "cornell_geometry_benchmark.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "PASS",
+      "replay_status": "PASS"
+    },
+    {
+      "record": "cornell_models_benchmark_04B_05A.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "PASS",
+      "replay_status": "PASS"
+    },
+    {
+      "record": "decision_tables_benchmark_10B.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "PASS",
+      "replay_status": "PASS"
+    },
+    {
+      "record": "hierarchical_bootstrap_benchmark_08B.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "PASS",
+      "replay_status": "PASS"
+    },
+    {
+      "record": "information_benchmark_03A.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "UNSPECIFIED",
+      "replay_status": "UNSPECIFIED"
+    },
+    {
+      "record": "joint_bootstrap_benchmark_08A.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "UNSPECIFIED",
+      "replay_status": "UNSPECIFIED"
+    },
+    {
+      "record": "multiresponse_benchmark_07B.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "PASS",
+      "replay_status": "PASS"
+    },
+    {
+      "record": "optimal_basis_benchmark_03B_04A.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "UNSPECIFIED",
+      "replay_status": "UNSPECIFIED"
+    },
+    {
+      "record": "optimization_benchmark_07A.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "PASS",
+      "replay_status": "PASS"
+    },
+    {
+      "record": "pareto_benchmark_07C.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "PASS",
+      "replay_status": "PASS"
+    },
+    {
+      "record": "publication_biplot_benchmark_09C.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "UNSPECIFIED",
+      "replay_status": "UNSPECIFIED"
+    },
+    {
+      "record": "scientific_tables_benchmark_10A.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "PASS",
+      "replay_status": "PASS"
+    },
+    {
+      "record": "spatial_graphics_benchmark_09B.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "PASS",
+      "replay_status": "PASS"
+    },
+    {
+      "record": "structured_effects_benchmark_05B_06A.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "PASS",
+      "replay_status": "PASS"
+    },
+    {
+      "record": "table_export_benchmark_10C.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "PASS",
+      "replay_status": "PASS"
+    },
+    {
+      "record": "ternary_graphics_benchmark_09A.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "PASS",
+      "replay_status": "PASS"
+    },
+    {
+      "record": "trace_bootstrap_benchmark_06B.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "PASS",
+      "replay_status": "PASS"
+    },
+    {
+      "record": "bootstrap_diagnostics_08BR1.json",
+      "numeric_and_structural_match": true,
+      "byte_identical": true,
+      "historical_status": "UNSPECIFIED",
+      "replay_status": "UNSPECIFIED"
+    }
+  ],
+  "runtime_R": "NOT_RUN",
+  "notes": "Exit zero is not a scientific pass; geometry script reports discrepancy with exit zero. Original records preserved."
+}

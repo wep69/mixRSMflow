@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "version": "0.13.0.9001",
+  "counts": {
+    "exports": 80,
+    "arguments": 592,
+    "documented_arguments": 80,
+    "examples_present": 80,
+    "vignette_mentions": 80,
+    "test_mentions": 80,
+    "vignettes": 33,
+    "references": 16,
+    "declared_dependencies": 32
+  },
+  "checks": {
+    "version_cff": true,
+    "version_readme": true,
+    "version_news": true,
+    "version_status": true,
+    "dependency_manifest_matches": true,
+    "bibliography_keys_match": true,
+    "doi_sets_match": true,
+    "bibliography_counts_match": true,
+    "installed_bibliography_matches": true,
+    "vignette_index_matches": true,
+    "current_runtime_status_explicit": true
+  },
+  "issues": [],
+  "dependencies_diff": {
+    "missing": [],
+    "extra": []
+  },
+  "functions_without_vignette_mentions": [],
+  "functions_without_test_mentions": [],
+  "functions_without_examples": [],
+  "limitations": [
+    "Textual check only. A mention is not proof of executed test coverage. Argument names, not all defaults or semantic content, checked. Bibliography DOI equality is not independent verification of every bibliographic field. R runtime NOT_RUN."
+  ]
+}

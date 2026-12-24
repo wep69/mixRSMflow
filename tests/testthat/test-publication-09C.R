@@ -1,0 +1,47 @@
+test_that("GH factorization preserves rank and squared norm", {
+  D <- matrix(c(.2,-.1,-.1,-.1286,.1385,-.0099,-.1286,-.0099,.1385),3,byrow=TRUE)
+  B <- matrix(c(-.24,-.53,-.28,-.49,.27,4.52,5.59,4.69,5.44,-4.48,-1.38,1.35,-1.10,.95,1.03),3,byrow=TRUE)
+  E <- D%*%B; z <- mixRSMflow:::.mix_gh_factor(E)
+  expect_equal(unname(z$reconstruction),E,tolerance=1e-10)
+  expect_equal(z$singular_values[1:2],c(2.0751,.4577),tolerance=.004)
+  expect_equal(z$quality,1)
+  expect_equal(z$rank,2)
+  rank1 <- mixRSMflow:::.mix_gh_factor(outer(1:3,c(1,-1)))
+  expect_equal(rank1$rank,1); expect_equal(rank1$G[,2],rep(0,3))
+  expect_error(mixRSMflow:::.mix_gh_factor(matrix(0,3,2)),"zero numerical rank")
+})
+test_that("Cornell effects use feasible Cox contrasts and observed scaling", {
+  sp<-mix_spec(c("A","B","C"),lower=.1)
+  d<-mix_design(sp,"simplex_lattice",degree=2)$data; d<-rbind(d,d)
+  d$y<-2*d$A+4*d$B+3*d$C; d$z<-5*d$A+d$B+2*d$C
+  f<-mix_multi_fit(c("y","z"),d,sp,model="scheffe_linear")
+  b<-mix_effect_biplot(f,directions=c(y="maximize",z="minimize"),language="pt")
+  expected<-sweep(b$direction_matrix%*%cbind(c(2,4,3),-c(5,1,2)),2,b$response_norms,"/")
+  expect_equal(unname(b$effects),unname(expected),tolerance=1e-8)
+  expect_equal(b$quality,1,tolerance=1e-8)
+  expect_no_error(ggplot2::ggplot_build(mix_plot(b)))
+  file<-tempfile(fileext=".pdf"); mix_export_plot(b$plot,file); expect_gt(file.info(file)$size,0); unlink(file)
+  expect_error(mix_graphics_palette(9),"eight")
+  expect_length(mix_graphics_palette(3),3)
+  expect_error(mix_export_plot(b$plot,tempfile(fileext=".html")),"widget")
+})
+test_that("interactive HTML export keeps dependencies", {
+  skip_if_not_installed("plotly"); skip_if_not_installed("htmlwidgets")
+  p<-ggplot2::ggplot(data.frame(x=1:3,y=3:1),ggplot2::aes(x,y))+ggplot2::geom_point()
+  w<-mix_interactive(p); expect_s3_class(w,"plotly")
+  dir<-tempfile(); dir.create(dir); file<-file.path(dir,"figure.html")
+  mix_export_plot(w,file); expect_gt(file.info(file)$size,0); expect_true(dir.exists(file.path(dir,"figure_files")))
+  unlink(dir,recursive=TRUE)
+})
+
+test_that("Cornell Table 8.17 reconstructs the adjusted effects and singular values", {
+  # Centroid proportions expressed as exact fractions, not rounded printed values.
+  d<-data.frame(resin=c(1,.9,.9,13/15,13/15,.8,.8,.8),fiber=c(0,.1,0,1/15,1/15,.2,.1,0),sphere=c(0,0,.1,1/15,1/15,0,.1,.2),
+    TS=c(100,177,86,139,137,217,148,79),TM=c(100,264,141,264,248,521,366,213),FS=c(100,171,100,145,141,211,153,86),FM=c(100,216,124,199,176,421,286,163),W=c(100,194,83,106,111,372,161,67))
+  sp<-mix_spec(c("resin","fiber","sphere"),lower=c(.8,0,0),upper=c(1,.2,.2))
+  mf<-mix_multi_fit(c("TS","TM","FS","FM","W"),d,sp,model="scheffe_linear")
+  bp<-mix_effect_biplot(mf,reference=c(resin=13/15,fiber=1/15,sphere=1/15),directions=c(TS="maximize",TM="maximize",FS="maximize",FM="maximize",W="minimize"),plot=FALSE)
+  expect_equal(bp$singular_values[1:2],c(2.075463410568107,.4576379853759773),tolerance=1e-8)
+  expect_equal(unname(bp$effects[1,2]),-.8009709197513101,tolerance=1e-8)
+  expect_equal(bp$rank,2L)
+})

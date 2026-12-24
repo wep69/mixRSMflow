@@ -4,7 +4,8 @@
 \usage{
 mix_design_eval(design,spec=NULL,model="scheffe_quadratic",evaluation=NULL,resolution=15L,
                 process=NULL,process_order=2L,mixture_process=FALSE,
-                reference=NULL)
+                reference=NULL, integration_n=1000L, integration_seed=11L,
+                g_evaluation=NULL,tol=1e-9,evaluation_weights=NULL)
 }
 \arguments{
   \item{design}{A `mix_design` or data frame.}
@@ -16,12 +17,17 @@ mix_design_eval(design,spec=NULL,model="scheffe_quadratic",evaluation=NULL,resol
   \item{process_order}{Process polynomial order.}
   \item{mixture_process}{Include mixture-process interactions.}
   \item{reference}{Optional reference design for relative efficiency calculations.}
+  \item{integration_n}{Number of independent uniform rejection draws.}
+  \item{integration_seed}{Seed for integration.}
+  \item{g_evaluation}{Optional separate finite support for G.}
+  \item{evaluation_weights}{Optional nonnegative weights for explicit evaluation rows.}
+  \item{tol}{Relative singular-value threshold.}
 }
 \description{
 Evaluate information and prediction-variance properties of a mixture design
 }
 \details{
-This help page is a prebuilt source-snapshot reference. The roxygen2 comments in the R source are authoritative and should be regenerated with roxygen2 during the local release gate.
+Measures D, A, I, G and E use normalized information X'X/n. A, I and G are losses. D and E are scores. FDS uses uniform rejection draws or the user-provided discrete set with equal or specified weights. VDG summaries remain unweighted; vif_uncentered is a basis-dependent diagnostic. G is a finite-support approximation. Unscaled measures are returned separately. This help page is a prebuilt source-snapshot reference. The roxygen2 comments in the R source are authoritative and should be regenerated with roxygen2 during the local release gate.
 }
 \value{
 A `mix_design_evaluation` object containing information criteria, FDS, and VDG

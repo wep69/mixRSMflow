@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "independent_reference_only": true,
+  "r_execution": "NOT_RUN",
+  "checks": {
+    "lp_success_T1": true,
+    "lp_composition_T1": true,
+    "lp_cost_T1": true,
+    "lp_response_T1": true,
+    "lp_success_T100": true,
+    "lp_composition_T100": true,
+    "lp_cost_T100": true,
+    "lp_response_T100": true,
+    "quadratic_success": true,
+    "quadratic_location": true,
+    "quadratic_value": true,
+    "quadratic_improves_grid": true,
+    "fixed_success": true,
+    "fixed_composition": true,
+    "fixed_response": true,
+    "chord_root": true,
+    "chord_cost": true,
+    "chord_sum": true,
+    "target": true,
+    "minimum_at_vertex": true,
+    "higher_threshold": true,
+    "amount_scale": true
+  },
+  "passed": 22,
+  "total": 22,
+  "results": {
+    "cost_T1": {
+      "composition": [
+        0.33333333333333326,
+        0.6666666666666667,
+        0.0
+      ],
+      "cost": 4.666666666666666,
+      "response": 8.0
+    },
+    "cost_T100": {
+      "composition": [
+        33.33333333333333,
+        66.66666666666667,
+        0.0
+      ],
+      "cost": 4.666666666666667,
+      "response": 8.0
+    },
+    "interior_maximum": {
+      "composition": [
+        0.26999999679046155,
+        0.31000000692830904,
+        0.41999999628122947
+      ],
+      "response": 10.0,
+      "grid_best": 9.9977
+    },
+    "fixed_component": {
+      "composition": [
+        0.2,
+        0.45,
+        0.35000000000000003
+      ],
+      "response": 7.75
+    },
+    "higher_threshold": {
+      "composition": [
+        0.16666666666666663,
+        0.8333333333333334,
+        0.0
+      ],
+      "cost": 2.6666666666666665
+    }
+  }
+}
+

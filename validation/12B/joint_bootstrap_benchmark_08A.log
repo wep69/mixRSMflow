@@ -1,0 +1,91 @@
+{
+  "scope": "independent Python mathematical reference; R NOT_RUN",
+  "checks": {
+    "residual_covariance_reference": true,
+    "root_reproduces_covariance": true,
+    "candidate_sum": true,
+    "pool_centering": true,
+    "pool_relationship": true,
+    "parametric_affine_response": true,
+    "parametric_accounting": true,
+    "parametric_bounds": true,
+    "parametric_compositions": true,
+    "parametric_cost": true,
+    "parametric_minimum_cost": true,
+    "residual_affine_response": true,
+    "residual_accounting": true,
+    "residual_bounds": true,
+    "residual_compositions": true,
+    "residual_cost": true,
+    "residual_minimum_cost": true,
+    "pairs_affine_response": true,
+    "pairs_accounting": true,
+    "pairs_bounds": true,
+    "pairs_compositions": true,
+    "pairs_cost": true,
+    "pairs_minimum_cost": true,
+    "unattainable_constraints": true,
+    "parametric_nonsingular_covariance": true
+  },
+  "passed": 25,
+  "total": 25,
+  "residual_covariance": [
+    [
+      0.025000000000000022,
+      0.05000000000000005
+    ],
+    [
+      0.05000000000000005,
+      0.10000000000000013
+    ]
+  ],
+  "simulation": {
+    "parametric": {
+      "attempts": 2000,
+      "feasible": 2000,
+      "no_feasible": 0,
+      "rank_failures": 0,
+      "fixed_prediction_correlation": 0.9999999999999999,
+      "cost_quantiles": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    "residual": {
+      "attempts": 2000,
+      "feasible": 2000,
+      "no_feasible": 0,
+      "rank_failures": 0,
+      "fixed_prediction_correlation": 1.0,
+      "cost_quantiles": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    "pairs": {
+      "attempts": 2000,
+      "feasible": 1983,
+      "no_feasible": 0,
+      "rank_failures": 17,
+      "fixed_prediction_correlation": 1.0,
+      "cost_quantiles": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  },
+  "nonsingular_empirical_covariance": [
+    [
+      1.001606880463086,
+      0.7019359674498731
+    ],
+    [
+      0.7019359674498731,
+      1.0009852075552728
+    ]
+  ]
+}
+

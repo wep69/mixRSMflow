@@ -1,0 +1,14 @@
+id,domain,issue,status,action
+G01,release,"R parsing, roxygen2, examples, testthat, clean build and R CMD check",NOT_RUN,Run on Windows 11; inspect logs and fix before release
+G02,graphics,"Render all vignettes, plots, PDF/SVG/TIFF/HTML and Shiny",NOT_RUN,Local visual and export tests
+G03,interchange,DOCX/XLSX round trip and QMD rendering,NOT_RUN,Test optional backends and inspect outputs
+G04,geometry,Cornell 4.65: 172 vertices; 550 vs 567 edges; 683 vs 685 faces,INDEPENDENTLY_CORROBORATED,Qhull and integer supports confirm 172/550/683; printed discrepancy retained; original CONVRT/CONAEV not executed.
+G05,biplot,Cornell 8.82 sign; rounded coefficients max error 0.00832 vs tolerance 0.006,ROUNDING_SENSITIVITY_EXPLAINED,Printed and reclosed rounded coordinates meet original tolerance; exact centroid still differs; printed sign discrepancy retained.
+G06,textbook,"Chapter 5.8, Chapter 8.13 and Chapter 10 worked examples; Appendix 4B",PENDING,Reproduce with provenance and verify fixture rights
+G07,inference,"Bootstrap coverage, BCa joint, mixed multivariate, GLS/GLMM/wild extensions",PARTIAL_REFERENCE,"Independent fixed-design Gaussian mean coverage simulated; R implementation, BCa, optimum and hierarchical coverage pending."
+G08,optimization,"Continuous Pareto, continuous reoptimization per replicate, chance lower bound",LIMITED_SCOPE,Finite-support and plug-in methods explicitly scoped
+G09,compatibility,rsmFlow source and visual/editorial equivalence,PENDING,Compare exact source revision locally
+G10,metadata,"All historical references, software ecosystem and author spelling",PENDING,Refresh at submission; no full external re-verification in 11A
+G11,data_rights,Textbook-derived numeric fixtures in scripts/tests,PENDING,Verify permission or replace release fixtures with independently licensed/simulated alternatives
+G12,documentation,Full vignette code execution and roxygen regeneration,NOT_RUN,11B and local validation
+G13,mixed,"PSOCK sequential equivalence, convergence, REML refits",NOT_RUN,Run testthat on Windows and inspect diagnostics

@@ -1,0 +1,6 @@
+bibentry(bibtype = "Manual",
+  title = "mixRSMflow: Integrated Design, Modeling, Optimization and Visualization for Mixture Experiments",
+  author = c(person("Walter Esfrain", "Pereira"),
+             person("Magali Haidee Pereira", "Martinez")),
+  note = paste("R package version", meta$Version),
+  url = "https://github.com/wep69/mixRSMflow")

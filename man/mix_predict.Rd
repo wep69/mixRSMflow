@@ -3,7 +3,7 @@
 \title{Predict from a fitted mixture model with uncertainty}
 \usage{
 mix_predict(object,newdata=NULL,interval=c("none","confidence","prediction"),
-                        level=0.95,type=c("response","link"))
+                        level=0.95,type=c("response","link"),new_offset=NULL)
 }
 \arguments{
   \item{object}{A fitted mixture model.}
@@ -11,6 +11,7 @@ mix_predict(object,newdata=NULL,interval=c("none","confidence","prediction"),
   \item{interval}{`none`, `confidence`, or `prediction` (prediction is Gaussian only).}
   \item{level}{Confidence level.}
   \item{type}{`response` or `link` for GLMs.}
+  \item{new_offset}{Optional offset for new observations.}
 }
 \description{
 Predict from a fitted mixture model with uncertainty

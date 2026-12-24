@@ -1,3 +1,7 @@
+# Current snapshot validation notice
+
+The following is a historical report for 0.1.0.9000, not evidence for 0.13.0.9003. All runtime gates for the current source remain NOT_RUN. See PROJECT_STATUS.md and inst/metadata/open_gates_11A.csv.
+
 # mixRSMflow 0.1.0.9000 Validation Report
 
 Validation date: **2026-08-13** (static) / local runtime validation **2026-08-15**  

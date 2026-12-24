@@ -1,0 +1,10 @@
+profile,scope,dependencies,activation,runtime_status
+core,"All test files, including 12A integration",testthat / devtools; required Imports,Default,NOT_RUN
+mixed,"Mixed and GLS fits, variance components and bootstrap",lme4; nlme,Install optional backends,NOT_RUN
+psock,Sequential and parallel mixed bootstrap equivalence,lme4,MIXRSMFLOW_TEST_PSOCK=true,NOT_RUN
+stan,Bayesian smoke test (not convergence certification),brms; configured Stan toolchain,MIXRSMFLOW_TEST_STAN=true,NOT_RUN
+gp,Gaussian-process recommendation,DiceKriging,Install optional backend,NOT_RUN
+graphics,"Plot construction, interactive HTML and Shiny",plotly; htmlwidgets; shiny,Install optional backends; inspect output,NOT_RUN
+export,Editable DOCX/XLSX and gt,officer; flextable; openxlsx; gt,Install optional backends; inspect output,NOT_RUN
+external,External design comparators,AlgDesign; skpr,Separate local comparator script,NOT_RUN
+release,"R CMD build/check, vignette render and visual review",R; Rtools when applicable; knitr; rmarkdown; other tools,12C and later release gates,NOT_RUN

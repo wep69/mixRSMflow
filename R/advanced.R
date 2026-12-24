@@ -8,6 +8,7 @@
 #' @param spec A `mix_spec` object.
 #' @param type `L` for lower-bound pseudocomponents or `U` for upper-bound pseudocomponents.
 #' @param inverse If `TRUE`, convert pseudocomponents back to original proportions.
+#' @param strict If `TRUE`, reject infeasible compositions in either direction.
 #' @return A data frame with one column per mixture component.
 #' @examples
 #' sp <- mix_spec(c("A", "B", "C"), lower = c(.1, .1, .1), upper = c(.8, .8, .8))
@@ -15,12 +16,15 @@
 #' z <- mix_pseudocomponents(x, sp, type = "L")
 #' mix_pseudocomponents(z, sp, type = "L", inverse = TRUE)
 #' @export
-mix_pseudocomponents <- function(x, spec, type = c("L", "U"), inverse = FALSE) {
+mix_pseudocomponents <- function(x, spec, type = c("L", "U"), inverse = FALSE, strict = FALSE) {
   stopifnot(inherits(spec, "mix_spec"))
   type <- match.arg(type)
-  X <- if (is.vector(x) && !is.list(x)) matrix(as.numeric(x), nrow = 1L) else as.matrix(x)
-  if (ncol(X) != spec$q) .mix_stop("x must have one column per mixture component.")
-  if (!is.null(colnames(X)) && all(spec$components %in% colnames(X))) X <- X[, spec$components, drop = FALSE]
+  if (!is.logical(strict) || length(strict) != 1L || is.na(strict)) .mix_stop("strict must be TRUE or FALSE.")
+  X <- .mix_geometry_matrix(x, spec)
+  if (strict && !inverse && !all(apply(X, 1L, .mix_feasible, spec = spec)))
+    .mix_stop("Original compositions are infeasible.")
+  if (strict && inverse && (any(X < -spec$tol | X > 1 + spec$tol) ||
+      any(abs(rowSums(X) - 1) > spec$tol))) .mix_stop("Invalid unit-sum pseudocomponents.")
   if (type == "L") {
     scale <- spec$total - sum(spec$lower)
     if (scale <= spec$tol) .mix_stop("Lower bounds leave no pseudocomponent region.")
@@ -32,6 +36,7 @@ mix_pseudocomponents <- function(x, spec, type = c("L", "U"), inverse = FALSE) {
   }
   Z <- as.data.frame(Z, check.names = FALSE); names(Z) <- spec$components
   if (inverse) {
+    if (strict && !all(apply(Z, 1L, .mix_feasible, spec = spec))) .mix_stop("Back-transformed compositions are infeasible.")
     if (any(abs(rowSums(Z) - spec$total) > 100 * spec$tol)) .mix_warn("Back-transformed rows do not sum to the mixture total within tolerance.")
   } else {
     target <- 1
@@ -62,6 +67,7 @@ mix_reparameterize <- function(object, slack_component = NULL) {
                          scheffe_linear = "slack_linear",
                          scheffe_quadratic = "slack_quadratic",
                          NULL)
+  if (!identical(object$active_terms,object$full_basis_names)) .mix_stop("Exact reparameterization requires the full canonical basis; reduced models need explicit constraints.")
   if (is.null(target_model)) .mix_stop("Exact intercept/slack reparameterization is currently available for linear and quadratic Scheffe models.")
   slack_component <- slack_component %||% tail(object$spec$components, 1L)
   ans <- mix_fit(object$response, object$data, spec = object$spec, model = target_model,
@@ -141,22 +147,34 @@ print.mix_collinearity <- function(x, ...) {
 }
 
 .mix_term_parents <- function(term, all_terms) {
-  # Conservative hierarchy rule: a complex term can only be retained if all
-  # lower-order component terms identifiable from its label remain present.
-  if (term %in% c("(Intercept)")) return(character())
+  # Process terms are named with a proc: prefix. Cross terms use *proc:.
+  cross <- strsplit(term,"*proc:",fixed=TRUE)[[1]]
+  if(length(cross)==2L) {
+    pp <- paste0("proc:",cross[2L]); mp <- cross[1L]
+    return(intersect(unique(c(mp,pp,paste0(.mix_term_parents(mp,all_terms),"*",pp),paste0(mp,"*",.mix_term_parents(pp,all_terms)))),all_terms))
+  }
+  if(startsWith(term,"proc:")) {
+    z <- strsplit(sub("^proc:","",term),":",fixed=TRUE)[[1]]
+    if(length(z)==1L) return(intersect(setdiff(paste0("proc:",sub("\\^2$","",z)),term),all_terms))
+    cmb <- utils::combn(z,length(z)-1L)
+    return(intersect(apply(cmb,2L,function(x) paste0("proc:",paste(x,collapse=":"))),all_terms))
+  }
+  if (term=="(Intercept)") return(character())
   t0 <- sub("\\*.*$", "", term)
   t0 <- gsub("\\^2", "", t0)
   toks <- unique(strsplit(t0, ":", fixed = TRUE)[[1]])
-  toks <- toks[!startsWith(toks, "proc") & toks != "H2" & toks != "H3"]
+  toks <- toks[!toks %in% c("H1","H2","H3")]
   parents <- intersect(toks, all_terms)
-  # Pairwise parent for triple/higher Scheffe terms.
-  if (length(toks) >= 3L) {
-    cmb <- utils::combn(toks, 2L)
-    pairs <- apply(cmb, 2L, function(z) paste(z, collapse = ":"))
-    revpairs <- apply(cmb, 2L, function(z) paste(rev(z), collapse = ":"))
-    parents <- unique(c(parents, intersect(c(pairs, revpairs), all_terms)))
+  if (length(toks)>=3L) {
+    for(k in seq.int(2L,length(toks)-1L)) {
+      cmb <- utils::combn(toks,k)
+      labs <- apply(cmb,2L,function(z) paste(z,collapse=":"))
+      parents <- c(parents,intersect(c(labs,paste0(sub(":.*$","",term),":",labs)),all_terms))
+    }
   }
-  parents
+  if(grepl("*diff",term,fixed=TRUE)) parents <- c(parents,t0)
+  if(grepl("*diff2",term,fixed=TRUE)) parents <- c(parents,paste0(t0,"*diff"))
+  setdiff(intersect(unique(parents),all_terms),term)
 }
 
 #' Audited hierarchical model reduction for mixture response surfaces
@@ -166,11 +184,13 @@ print.mix_collinearity <- function(x, ...) {
 #' No term is removed solely because of a p-value.
 #'
 #' @param object A `mix_fit` object.
-#' @param criterion `hybrid`, `press`, `aic`, or `bic`.
+#' @param criterion `hybrid`, `press`, `aic`, `bic`, or `imse`.
 #' @param min_terms Minimum number of retained basis columns.
 #' @param max_steps Maximum backward-removal steps.
 #' @param protect Terms that may not be removed; component main terms are protected by default.
 #' @param tolerance Required fractional score improvement for a removal.
+#' @param integration Evaluation settings required for criterion imse.
+#' @param integration_weights Optional integration weights.
 #' @return A `mix_reduction` object containing the selected fit and complete audit path.
 #' @examples
 #' sp <- mix_spec(c("A", "B", "C"))
@@ -179,10 +199,14 @@ print.mix_collinearity <- function(x, ...) {
 #' red <- mix_reduce(fit, criterion = "press", max_steps = 2)
 #' red$retained_terms
 #' @export
-mix_reduce <- function(object, criterion = c("hybrid", "press", "aic", "bic"),
-                       min_terms = NULL, max_steps = 50L, protect = NULL, tolerance = 1e-4) {
+mix_reduce <- function(object, criterion = c("hybrid", "press", "aic", "bic", "imse"),
+                       min_terms = NULL, max_steps = 50L, protect = NULL, tolerance = 1e-4, integration = NULL, integration_weights = NULL) {
   if (!inherits(object, "mix_fit")) .mix_stop("mix_reduce expects a mix_fit object.")
   criterion <- match.arg(criterion)
+  if(object$engine!="lm") .mix_stop("Current reduction scores require a Gaussian identity model.")
+  if(length(tolerance)!=1L || !is.finite(tolerance) || tolerance<0 || length(max_steps)!=1L || !is.finite(max_steps) || max_steps<0 || max_steps!=floor(max_steps)) .mix_stop("Invalid reduction controls.")
+  if(criterion=="imse" && is.null(integration)) .mix_stop("IMSE reduction requires explicit integration data.")
+  if(object$model %in% c("cox_linear","cox_quadratic","cox_cubic","ratio","ratio_quadratic","logcontrast","logcontrast_quadratic")) .mix_stop("Automatic hierarchy reduction for this parameterization is not yet supported; use explicit linear hypotheses or compare specified models.")
   all_terms <- object$full_basis_names %||% colnames(object$X)
   active <- colnames(object$X)
   component_terms <- intersect(object$spec$components, active)
@@ -197,14 +221,26 @@ mix_reduce <- function(object, criterion = c("hybrid", "press", "aic", "bic"),
                    offset = object$offset, process = object$process,
                    process_order = object$process_order,
                    mixture_process = object$mixture_process, terms = terms), object$basis_args)
-    try(do.call(mix_fit, args), silent = TRUE)
+    ff <- try(do.call(mix_fit, args), silent = TRUE)
+    if(!inherits(ff,"try-error")) ff$offset_name <- object$offset_name
+    ff
   }
   score <- function(fit) {
+    if(criterion=="imse") {
+      removed <- setdiff(names(object$coefficients),names(fit$coefficients))
+      if(!length(removed)) {
+        Z <- .mix_new_basis(object,integration); w <- integration_weights %||% rep(1,nrow(Z))
+        if(!is.numeric(w) || length(w)!=nrow(Z) || any(!is.finite(w)|w<0) || sum(w)<=0) .mix_stop("Invalid integration weights.")
+        return(sum(w*rowSums((Z%*%object$vcov)*Z))/sum(w))
+      }
+      C <- diag(length(object$coefficients))[match(removed,names(object$coefficients)),,drop=FALSE]
+      return(mix_linear_hypothesis(object,C,integration=integration,integration_weights=integration_weights)$imse$restricted)
+    }
     d <- mix_diagnose(fit)
-    press <- sum((fit$residuals / pmax(1 - d$observations$leverage, 1e-8))^2)
+    press <- if(all(d$observations$leverage<1-1e-8)) sum(fit$weights*(fit$residuals/(1-d$observations$leverage))^2) else Inf
     if (criterion == "press") return(log(pmax(press / length(fit$y), .Machine$double.eps)))
     k <- length(fit$coefficients); n <- length(fit$y)
-    rss <- sum(fit$residuals^2)
+    rss <- sum(fit$weights*fit$residuals^2)
     aic <- n * log(pmax(rss/n, .Machine$double.eps)) + 2*k
     bic <- n * log(pmax(rss/n, .Machine$double.eps)) + log(n)*k
     if (criterion == "aic") return(aic)
@@ -229,11 +265,12 @@ mix_reduce <- function(object, criterion = c("hybrid", "press", "aic", "bic"),
       if (inherits(ff, "try-error")) { reasons[tm] <- "refit failed or rank deficient"; next }
       candidates[[tm]] <- ff; scores[tm] <- score(ff); reasons[tm] <- "candidate"
     }
+    scores <- scores[is.finite(scores)]
     if (!length(scores)) break
     best_tm <- names(which.min(scores))[1L]; best_score <- scores[[best_tm]]
     improvement <- (current_score - best_score) / pmax(abs(current_score), 1)
     step <- step + 1L
-    accept <- is.finite(improvement) && improvement > tolerance
+    accept <- (!is.finite(current_score) && is.finite(best_score)) || (is.finite(improvement) && improvement > tolerance)
     audit <- rbind(audit, data.frame(step = step, removed = best_tm,
                                      p = length(active) - as.integer(accept), score = best_score,
                                      accepted = accept,
@@ -264,6 +301,9 @@ print.mix_reduction <- function(x, ...) {
 #' @param reference Feasible reference composition; defaults to `spec$center`.
 #' @param level Confidence level.
 #' @param delta Finite-difference step in path coordinates.
+#' @param adjust P-value adjustment method (default Holm).
+#' @param process_values Fixed named process settings.
+#' @param offset_value Known constant offset for offset fits.
 #' @return Data frame of local directional slopes, standard errors, confidence intervals, and p-values.
 #' @examples
 #' sp <- mix_spec(c("A", "B", "C"))
@@ -272,40 +312,26 @@ print.mix_reduction <- function(x, ...) {
 #' mix_screen(fit, direction = "cox")
 #' @export
 mix_screen <- function(object, direction = c("cox", "piepel"), reference = NULL,
-                       level = 0.95, delta = 1e-5) {
+                       level = 0.95, delta = 1e-5, adjust = "holm",
+                       process_values = NULL, offset_value = NULL) {
   if (!inherits(object, "mix_fit")) .mix_stop("mix_screen expects a mix_fit object.")
-  direction <- match.arg(direction); spec <- object$spec
+  direction <- match.arg(direction); adjust <- match.arg(adjust,stats::p.adjust.methods); spec <- object$spec
+  if (!is.null(names(reference))) {
+    if(anyDuplicated(names(reference)) || !setequal(names(reference),spec$components)) .mix_stop("Invalid reference names.")
+    reference <- reference[spec$components]
+  }
   ref <- as.numeric(reference %||% spec$center)
   if (!.mix_feasible(ref, spec)) .mix_stop("reference must be feasible.")
   rows <- vector("list", spec$q)
-  crit <- if (object$engine == "lm") stats::qt((1+level)/2, object$df_residual) else stats::qnorm((1+level)/2)
+  if (!is.null(object$offset) && is.null(offset_value)) .mix_stop("Supply offset_value for offset models.")
   for (i in seq_len(spec$q)) {
-    d <- if (direction == "cox") .mix_cox_direction(ref, i, spec) else .mix_piepel_direction(ref, i, spec)
-    lim <- .mix_path_limits(ref, d, spec)
-    eps <- min(delta, 0.2*min(abs(lim[is.finite(lim) & lim != 0]), na.rm = TRUE))
-    if (!is.finite(eps) || eps <= 0) eps <- delta
-    plus <- ref + eps*d; minus <- ref - eps*d
-    if (!.mix_feasible(plus, spec) || !.mix_feasible(minus, spec)) {
-      # one-sided derivative when the reference is on a boundary
-      eps <- min(delta, max(0, lim[2]) / 2)
-      if (!is.finite(eps) || eps <= 0) { rows[[i]] <- data.frame(component=spec$components[i], slope=NA,se=NA,lower=NA,upper=NA,p_value=NA); next }
-      P <- rbind(ref, ref + eps*d); denom <- eps
-      sign <- 1
-    } else { P <- rbind(minus, plus); denom <- 2*eps; sign <- 1 }
-    nd <- as.data.frame(P, check.names = FALSE); names(nd) <- spec$components
-    if (length(object$process)) for (nm in object$process) nd[[nm]] <- stats::median(object$data[[nm]], na.rm = TRUE)
-    XB <- .mix_new_basis(object, nd)
-    contrast <- sign*(XB[nrow(XB),] - XB[1,]) / denom
-    est_link <- sum(contrast * object$coefficients)
-    se <- sqrt(max(0, drop(t(contrast) %*% object$vcov %*% contrast)))
-    # For GLMs this is a link-scale local slope; make scale explicit in output.
-    stat <- est_link / se
-    p <- if (object$engine == "lm") 2*stats::pt(abs(stat), object$df_residual, lower.tail = FALSE) else 2*stats::pnorm(abs(stat), lower.tail = FALSE)
-    rows[[i]] <- data.frame(component = spec$components[i], slope = est_link, se = se,
-                            lower = est_link - crit*se, upper = est_link + crit*se,
-                            p_value = p, scale = if (object$engine == "lm") "response" else "link")
+    e <- tryCatch(mix_effects(object,type=direction,component=spec$components[i],reference=ref,delta=delta,level=level,n=3L,process_values=process_values,offset_value=offset_value),error=function(e) e)
+    if(inherits(e,"error")) { rows[[i]] <- data.frame(component=spec$components[i],slope=NA_real_,se=NA_real_,lower=NA_real_,upper=NA_real_,p_value=NA_real_,scale=if(object$engine=="lm") "response" else "link",status=conditionMessage(e)); next }
+    z <- e$local_slope_link; stat <- if(is.finite(z[2]) && z[2]>0) z[1]/z[2] else NA_real_
+    p <- if(object$engine=="lm") 2*stats::pt(abs(stat),object$df_residual,lower.tail=FALSE) else 2*stats::pnorm(abs(stat),lower.tail=FALSE)
+    rows[[i]] <- data.frame(component=spec$components[i],slope=unname(z[1]),se=unname(z[2]),lower=unname(z[3]),upper=unname(z[4]),p_value=unname(p),scale=e$effect_scale,status=e$slope_scheme)
   }
-  do.call(rbind, rows)
+  out <- do.call(rbind, rows); out$p_adjusted <- stats::p.adjust(out$p_value,method=adjust); out
 }
 
 #' Fit weighted/generalized least-squares mixture models through nlme
@@ -339,21 +365,28 @@ mix_fit_gls <- function(response, data, spec = NULL, model = "scheffe_quadratic"
   if (inherits(data, "mix_design")) spec <- spec %||% data$spec
   if (is.null(spec)) .mix_stop("A mix_spec is required.")
   response <- if (is.character(response)) response[[1L]] else deparse(substitute(response))
+  if (!response %in% names(dat) || !is.numeric(dat[[response]]) || any(!is.finite(dat[[response]]))) .mix_stop("Response must be finite numeric data.")
+  if (any(!vapply(seq_len(nrow(dat)),function(i) .mix_feasible(unlist(dat[i,spec$components]),spec),logical(1)))) .mix_stop("Observed mixture rows violate the specification.")
   Xfull <- mix_basis(dat, spec, model = model, process = process, mixture_process = mixture_process, ...)
   if (!is.null(terms)) {
+    if (is.numeric(terms) && any(!is.finite(terms) | terms!=floor(terms) | terms<1 | terms>ncol(Xfull))) .mix_stop("Invalid term indices.")
+    if (!length(terms)) .mix_stop("Select at least one term.")
     active <- if (is.numeric(terms)) colnames(Xfull)[as.integer(terms)] else as.character(terms)
     if (anyNA(active) || length(setdiff(active, colnames(Xfull)))) .mix_stop("Invalid terms for mix_fit_gls().")
     X <- Xfull[, unique(active), drop = FALSE]
   } else X <- Xfull
+  if (qr(X)$rank < ncol(X)) .mix_stop("Fixed-effect basis is rank deficient.")
   safe <- paste0(".m", seq_len(ncol(X))); aug <- dat
+  if (any(c(safe,".mix_response") %in% names(dat))) .mix_stop("Internal model column names collide with data.")
+  aug$.mix_response <- dat[[response]]
   for (j in seq_len(ncol(X))) aug[[safe[j]]] <- X[,j]
-  f <- stats::as.formula(paste(response, "~ 0 +", paste(safe, collapse = " + ")))
+  f <- stats::as.formula(paste(".mix_response", "~ 0 +", paste(safe, collapse = " + ")))
   fit <- nlme::gls(f, data = aug, correlation = correlation, weights = variance, method = method)
   out <- list(call = match.call(), fit = fit, data = dat, augmented_data = aug,
               response = response, spec = spec, model = model, process = process,
               mixture_process = mixture_process, basis_args = list(...),
               basis_names = colnames(X), full_basis_names = colnames(Xfull), safe_names = safe,
-              method = method, correlation = correlation, variance = variance,
+              method = method, correlation = correlation, variance = variance, X=X,
               audit = list(.mix_audit("mix_fit_gls", list(method = method, correlation = !is.null(correlation), variance = !is.null(variance)))))
   class(out) <- "mix_fit_gls"; out
 }
@@ -441,6 +474,8 @@ mix_biplot <- function(object, resolution = 20L, scale = TRUE, plot = TRUE) {
   if (!inherits(object, "mix_multi_fit")) .mix_stop("mix_biplot expects a mix_multi_fit object.")
   spec <- object$spec; cand <- .mix_candidate_grid(spec, resolution, 2000L, 91L)
   Y <- sapply(object$fits, function(f) mix_predict(f, cand)$.prediction)
+  if(!is.matrix(Y)||nrow(Y)<2L||ncol(Y)<2L||any(!is.finite(Y))) .mix_stop("At least two finite predicted responses and two candidates are required.")
+  if(isTRUE(scale) && any(apply(Y,2,stats::sd)<=0)) .mix_stop("Constant predicted responses cannot be standardized.")
   pc <- stats::prcomp(Y, center = TRUE, scale. = scale)
   scores <- as.data.frame(pc$x[,1:min(2,ncol(pc$x)),drop=FALSE]); names(scores) <- paste0("PC", seq_len(ncol(scores)))
   load <- as.data.frame(pc$rotation[,1:min(2,ncol(pc$rotation)),drop=FALSE]); names(load) <- paste0("PC", seq_len(ncol(load))); load$response <- rownames(load)
@@ -448,7 +483,7 @@ mix_biplot <- function(object, resolution = 20L, scale = TRUE, plot = TRUE) {
   if (isTRUE(plot)) {
     if (!requireNamespace("ggplot2", quietly = TRUE)) .mix_stop("Package 'ggplot2' is required for plot=TRUE.")
     if (ncol(scores) < 2L) .mix_stop("At least two principal components are required for a biplot.")
-    mult <- 0.8 * min(diff(range(scores$PC1)), diff(range(scores$PC2))) / pmax(max(sqrt(load$PC1^2 + load$PC2^2)), 1e-12)
+    mult <- 0.8 * max(diff(range(scores$PC1)), diff(range(scores$PC2))) / pmax(max(sqrt(load$PC1^2 + load$PC2^2)), 1e-12)
     p <- ggplot2::ggplot(scores, ggplot2::aes(x = .data$PC1, y = .data$PC2)) +
       ggplot2::geom_point(alpha = .25) +
       ggplot2::geom_segment(data = load, ggplot2::aes(x=0,y=0,xend=.data$PC1*mult,yend=.data$PC2*mult),
@@ -456,7 +491,7 @@ mix_biplot <- function(object, resolution = 20L, scale = TRUE, plot = TRUE) {
       ggplot2::geom_text(data = load, ggplot2::aes(x=.data$PC1*mult,y=.data$PC2*mult,label=.data$response),
                          inherit.aes = FALSE, vjust = -0.4) + ggplot2::theme_minimal()
   }
-  out <- list(pca = pc, scores = cbind(cand, scores), loadings = load, plot = p, spec = spec)
+  out <- list(pca = pc, scores = cbind(cand, scores), loadings = load, plot = p, spec = spec, explained_variance = if(sum(pc$sdev^2)>0) pc$sdev^2/sum(pc$sdev^2) else rep(NA_real_,length(pc$sdev)))
   class(out) <- "mix_biplot"; out
 }
 

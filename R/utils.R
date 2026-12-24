@@ -58,14 +58,16 @@
   storage.mode(A) <- "double"
   if (!is.null(q) && ncol(A) != q) .mix_stop("Constraint matrix A must have one column per component.")
   if (is.null(b) || length(b) != nrow(A)) .mix_stop("b must have one value per row of A.")
+  if(any(!is.finite(A)) || !is.numeric(b) || any(!is.finite(b))) .mix_stop("Constraints must be finite numeric values.")
+  if(!nrow(A)) return(list(A=A,b=numeric()))
   if (length(dir) == 1L) dir <- rep(dir, nrow(A))
   if (length(dir) != nrow(A)) .mix_stop("dir must have length 1 or nrow(A).")
   outA <- list(); outb <- list(); k <- 0L
   for (i in seq_len(nrow(A))) {
     d <- dir[[i]]
-    if (d %in% c("<=", "<")) {
+    if (d %in% "<=") {
       k <- k + 1L; outA[[k]] <- A[i, ]; outb[[k]] <- b[[i]]
-    } else if (d %in% c(">=", ">")) {
+    } else if (d %in% ">=") {
       k <- k + 1L; outA[[k]] <- -A[i, ]; outb[[k]] <- -b[[i]]
     } else if (d %in% c("=", "==")) {
       k <- k + 1L; outA[[k]] <- A[i, ]; outb[[k]] <- b[[i]]
@@ -74,12 +76,26 @@
       .mix_stop("Unsupported constraint direction: ", d)
     }
   }
-  list(A = do.call(rbind, outA), b = unlist(outb, use.names = FALSE))
+  M <- do.call(rbind, outA); rhs <- unlist(outb, use.names = FALSE)
+  # Scale inequalities by the largest absolute coefficient before Euclidean
+  # normalization, avoiding overflow and making feasibility scale invariant.
+  scale <- apply(abs(M), 1L, max)
+  zero <- scale == 0
+  if (any(zero & rhs < 0)) .mix_stop("Inconsistent zero-coefficient restriction.")
+  M <- M[!zero, , drop = FALSE]; rhs <- rhs[!zero]; scale <- scale[!zero]
+  if (!nrow(M)) return(list(A = M, b = rhs))
+  M <- M / scale; rhs <- rhs / scale
+  norm <- sqrt(rowSums(M^2)); M <- M / norm; rhs <- rhs / norm
+  if (any(!is.finite(rhs))) .mix_stop("Constraint scaling exceeds numeric range.")
+  # Exact duplicates in normalized representation: retain tightest RHS.
+  keep <- !duplicated(as.data.frame(M[order(rhs), , drop = FALSE]))
+  ids <- sort(order(rhs)[keep])
+  list(A = M[ids, , drop = FALSE], b = rhs[ids])
 }
 
 .mix_feasible <- function(x, spec, tol = spec$tol %||% 1e-8) {
   x <- as.numeric(x)
-  if (length(x) != length(spec$components)) return(FALSE)
+  if (length(x) != length(spec$components) || any(!is.finite(x))) return(FALSE)
   if (any(x < spec$lower - tol) || any(x > spec$upper + tol)) return(FALSE)
   if (abs(sum(x) - spec$total) > tol) return(FALSE)
   if (nrow(spec$A) && any(drop(spec$A %*% x) > spec$b + tol)) return(FALSE)
@@ -128,7 +144,9 @@
 
 .mix_compositions <- function(n, k) {
   if (k == 1L) return(matrix(n, nrow = 1L))
-  out <- vector("list", choose(n + k - 1L, k - 1L))
+  count <- choose(n + k - 1L, k - 1L)
+  if (!is.finite(count) || count > 1000000) .mix_stop("Simplex lattice exceeds one million points.")
+  out <- vector("list", count)
   idx <- 0L
   rec <- function(prefix, remain, slots) {
     if (slots == 1L) {

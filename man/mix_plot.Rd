@@ -6,16 +6,16 @@ mix_plot(object,type=NULL,engine=c("ggplot2","base","plotly"),resolution=30L,vie
                      file=NULL,width=7,height=6,dpi=300,...)
 }
 \arguments{
-  \item{object}{A `mix_fit`, `mix_design`, `mix_design_evaluation`, `mix_optimum`, `mix_optimum_ci`, `mix_effect`, or `mix_multiopt` object.}
-  \item{type}{Plot type. Common choices include `design`, `surface3d`, `ternary_contour`, `ternary_filled`, `heatmap`, `residuals`, `qq`, `leverage`, `fds`, `vdg`, `component_trace`, `optimum`, `optimum_ci`, `desirability`, and `pareto`.}
+  \item{object}{A `mix_fit`, `mix_design`, `mix_design_evaluation`, `mix_optimum`, `mix_optimum_ci`, `mix_effect`, `mix_bootstrap`, `mix_trace_bootstrap`, `mix_conformity`, `mix_spatial_mesh`, `mix_biplot`, `mix_effect_biplot`, or `mix_multiopt` object.}
+  \item{type}{Plot type. Common choices include `design`, `surface3d`, `wireframe`, `tetrahedron_points`, `isosurface`, `slice3d`, `slice_ternary`, `ternary_contour`, `ternary_filled`, `ternary_points`, `heatmap`, `residuals`, `qq`, `leverage`, `fds`, `vdg`, `component_trace`, `optimum`, `optimum_ci`, `desirability`, `overlay`, `pareto`, `bootstrap_coefficients`, and `bootstrap_trace`. Binary types: binary_design, binary_response, binary_confidence, binary_prediction, binary_blending, binary_comparison, binary_mean_se, binary_variance, binary_residuals, binary_effect. Comparison takes a list of fits. Binary decision types: binary_optimum, binary_cost, binary_near_optimum, binary_bootstrap, binary_optimum_density, binary_desirability, binary_overlay, binary_conformity, binary_pareto, binary_stability. Binary process types: binary_process_contour, binary_process_surface, binary_process_wireframe, binary_process_profiles, binary_amount_surface, binary_process_overlay, binary_process_desirability, binary_process_uncertainty.}
   \item{engine}{`ggplot2`, `base`, or `plotly`.}
   \item{resolution}{Surface/grid resolution.}
   \item{views}{Number of views for Cornell-style static 3D wireframes.}
-  \item{file}{Optional PDF/SVG/PNG/TIFF output path. Base 3D PDF/SVG output is vector.}
+  \item{file}{Optional PDF/SVG/PNG/TIFF or interactive HTML output path. Base 3D PDF/SVG output is vector.}
   \item{width}{Device size in inches.}
   \item{height}{Device size in inches.}
   \item{dpi}{Raster resolution.}
-  \item{...}{Additional arguments passed to or from other methods.}
+  \item{...}{Additional arguments. For HTML export, selfcontained defaults to FALSE. Spatial options: quantity, fixed, subdivisions, iso_level, azimuth, elevation, wireframe, main. Ternary options: language (en or pt), bins, level, process_values, offset_value, show_design, and show_region for design maps. Contours require a two-dimensional polytope and use piecewise-linear triangular interpolation; use ternary_points for curved or degenerate regions. mean_se and prediction_variance use the linear predictor scale. For conformity maps, use type mean_probability, future_probability, mean_se, future_sd, near_optimum_frequency, pareto_frequency or optimum_frequency. Supply response for marginal maps and uncertainty. Binary options: component, reference (focal value), secondary_axis, show_design, process_values, offset_value, level, language. See \code{mix_binary_data}. Binary process options: process, process_range, process_levels, process_resolution, process_values, offset_value, quantity; see \code{mix_binary_process_data}. Decision options: spec, response, quantity, include_cost, distribution (histogram or ecdf), bins. See \code{mix_binary_decision_data}.}
 }
 \description{
 Unified static and interactive plotting for mixture workflows

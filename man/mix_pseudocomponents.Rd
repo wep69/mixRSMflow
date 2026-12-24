@@ -2,13 +2,14 @@
 \alias{mix_pseudocomponents}
 \title{Convert between original proportions and lower/upper pseudocomponents}
 \usage{
-mix_pseudocomponents(x, spec, type = c("L", "U"), inverse = FALSE)
+mix_pseudocomponents(x, spec, type = c("L", "U"), inverse = FALSE, strict = FALSE)
 }
 \arguments{
   \item{x}{Data frame, matrix, or numeric vector.}
   \item{spec}{A `mix_spec` object.}
   \item{type}{`L` for lower-bound pseudocomponents or `U` for upper-bound pseudocomponents.}
   \item{inverse}{If `TRUE`, convert pseudocomponents back to original proportions.}
+  \item{strict}{If TRUE, reject infeasible compositions in either direction.}
 }
 \description{
 Lower pseudocomponents are defined by z_i = (x_i - L_i)/(T - sum L), while upper pseudocomponents are defined by u_i = (U_i - x_i)/(sum U - T). Both transformations preserve a unit-sum simplex after scaling.

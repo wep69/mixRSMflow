@@ -1,0 +1,109 @@
+{
+  "status": "PASS",
+  "checks": {
+    "strict_interior": true,
+    "integer_vertex_coordinates": true,
+    "closure_exact": true,
+    "feasible_exact": true,
+    "vertex_count": true,
+    "full_f_vector_euler": true,
+    "geometry_reference": true,
+    "vertex_active_rank": true,
+    "original_discrepancy_retained": true,
+    "printed_passes_original_tolerance": true,
+    "reclosed_passes_original_tolerance": true,
+    "negative_effect_all_variants": true,
+    "stable_logcontrast_finite": true,
+    "logcontrast_invariant": true,
+    "narrow_optimum": true,
+    "singular_rank": true,
+    "ill_conditioned": true,
+    "parametric_percentile_simulation_consistent": true,
+    "student_t_simulation_consistent": true
+  },
+  "passed": 19,
+  "total": 19,
+  "R_runtime": "NOT_RUN",
+  "geometry": {
+    "printed_first_three": [
+      172,
+      567,
+      685
+    ],
+    "Qhull_f_vector_including_polytope": [
+      172,
+      550,
+      683,
+      412,
+      125,
+      18,
+      1
+    ],
+    "exact_integer_supports": true
+  },
+  "biplot": {
+    "exact_centroid": {
+      "max_closure_error": 0.0,
+      "max_coefficient_error": 0.008321679052569086,
+      "passes_original_tolerance": false,
+      "effect_12": -0.8009709197513101,
+      "singular_values": [
+        2.075463410568107,
+        0.4576379853759773,
+        9.4311203618839e-17
+      ]
+    },
+    "printed_coordinates": {
+      "max_closure_error": 0.0009999999999998899,
+      "max_coefficient_error": 0.004408483752964987,
+      "passes_original_tolerance": true,
+      "effect_12": -0.8008022425796005,
+      "singular_values": [
+        2.074784560478485,
+        0.45756771512422895,
+        9.884877406139999e-17
+      ]
+    },
+    "reclosed_printed": {
+      "max_closure_error": 2.220446049250313e-16,
+      "max_coefficient_error": 0.004401585981636091,
+      "passes_original_tolerance": true,
+      "effect_12": -0.8008023765982297,
+      "singular_values": [
+        2.0747850822715908,
+        0.45756776868123256,
+        2.818955574851625e-16
+      ]
+    }
+  },
+  "coverage": {
+    "outer_samples": 5000,
+    "bootstrap_draws_per_sample": 999,
+    "df": 12,
+    "nominal": 0.95,
+    "mean_x": 0.4,
+    "results": {
+      "parametric_percentile": {
+        "coverage": 0.9284,
+        "mcse": 0.0036461881465442783,
+        "hits": 4642,
+        "reference_asymptotic_B": 0.926362946158837
+      },
+      "student_t": {
+        "coverage": 0.9506,
+        "mcse": 0.003064625262572897,
+        "hits": 4753,
+        "reference_asymptotic_B": 0.95
+      }
+    },
+    "scope": "Fixed-design Gaussian mean only; independent contrast simulation, not R implementation or optimum/BCa coverage."
+  },
+  "narrow_optimization": {
+    "bounds": [
+      0.300001,
+      0.300003
+    ],
+    "numerical": 0.3000029944000993,
+    "exact": 0.300003
+  }
+}

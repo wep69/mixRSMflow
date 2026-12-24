@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "passed": 24,
+  "total": 24,
+  "checks": {
+    "full_count": true,
+    "full_sum": true,
+    "full_feasible": true,
+    "full_positive_areas": true,
+    "full_area": true,
+    "full_union": true,
+    "full_band_partition": true,
+    "full_band_reference": true,
+    "restricted_count": true,
+    "restricted_sum": true,
+    "restricted_feasible": true,
+    "restricted_positive_areas": true,
+    "restricted_area": true,
+    "restricted_union": true,
+    "restricted_band_partition": true,
+    "restricted_band_reference": true,
+    "narrow_count": true,
+    "narrow_sum": true,
+    "narrow_feasible": true,
+    "narrow_positive_areas": true,
+    "narrow_area": true,
+    "narrow_union": true,
+    "narrow_band_partition": true,
+    "narrow_band_reference": true
+  },
+  "regions": [
+    {
+      "region": "full",
+      "vertices": 3,
+      "triangles": 75,
+      "area": 0.4330127018922193,
+      "band_areas": [
+        0.04488959454956741,
+        0.12523139581104806,
+        0.11501512379507667,
+        0.08215365985362622,
+        0.04929219591217572,
+        0.01643073197072524
+      ]
+    },
+    {
+      "region": "restricted",
+      "vertices": 6,
+      "triangles": 150,
+      "area": 0.11360088234142372,
+      "band_areas": [
+        0.012595121742941903,
+        0.021425877110259773,
+        0.02616902087340024,
+        0.0261756878445245,
+        0.01809655166994005,
+        0.009138623100357233
+      ]
+    },
+    {
+      "region": "narrow",
+      "vertices": 3,
+      "triangles": 75,
+      "area": 0.00017320508075688762,
+      "band_areas": [
+        1.795583781982704e-05,
+        5.0092558324413375e-05,
+        4.6006049518027624e-05,
+        3.286146394146039e-05,
+        1.971687836486775e-05,
+        6.57229278829031e-06
+      ]
+    }
+  ],
+  "r_runtime": "NOT_RUN"
+}
+

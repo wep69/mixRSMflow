@@ -15,7 +15,7 @@ Compare fitted mixture models without selecting solely by one metric
 This help page is a prebuilt source-snapshot reference. The roxygen2 comments in the R source are authoritative and should be regenerated with roxygen2 during the local release gate.
 }
 \value{
-Comparison table with model size, fit, prediction, and conditioning metrics.
+Comparison table with model size, fit, prediction, and conditioning metrics, including adjusted R-squared for Gaussian models when defined.
 }
 \seealso{\code{mix_capabilities()}, the package vignettes, and \code{mix_report()}.}
 \examples{

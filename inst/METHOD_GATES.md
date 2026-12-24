@@ -1,13 +1,13 @@
 # Methodological implementation gates
 
-Version: **0.1.0.9000 source snapshot**  
-Audit date: **2026-08-13**
+Version: **0.12.0.9001 source snapshot**  
+Audit date: **2026-12-11**
 
 This file records boundaries between implemented methods, methods that are intentionally generalized, and historical textbook details that are not claimed as exact reproductions without an inspectable primary equation or redistribution permission. These gates are part of the scientific audit trail and should not be removed merely to make the feature list appear more complete.
 
 ## 1. Cornell source coverage gate
 
-The user-supplied source is a 12-page excerpt from John A. Cornell's third edition of *Experiments with Mixtures: Designs, Models, and the Analysis of Mixture Data*. It contains selected contents pages and Chapter 10 material, including the fruit-punch example and Figures 10.1 and 10.2. It does not expose every equation in the full book.
+The initial 12-page excerpt was superseded by the user-supplied full third edition PDF (674 PDF pages). Sections have been consulted selectively; in 11A the contents were rechecked. No full equation-by-equation verification or redistribution permission is claimed.
 
 Accordingly, `mixRSMflow` implements the methods whose mathematical form could be independently specified from inspectable primary literature, standard definitions, or the visible source material. It does not invent missing textbook equations.
 
@@ -24,7 +24,7 @@ Not claimed as an exact historical reproduction:
 
 - the coefficient mapping referred to in Cornell Appendix 4B between the double-Scheffé model and the interaction model.
 
-Reason: the uploaded excerpt names this appendix but does not display the defining equation and coefficient transformation. A future release may add an explicitly named `double_scheffe` basis after the equation is verified against a legally inspectable primary source.
+Reason: exact Appendix 4B coefficient mapping has not been certified against the full edition. A future release may add an explicitly named `double_scheffe` basis after the equation is verified against a legally inspectable primary source.
 
 ## 3. Historical rotatable-design / ACED gate
 
@@ -78,17 +78,20 @@ Bayesian fitting (`brms`) and Bayesian optimization (`DiceKriging`) are optional
 
 ## 10. Textbook datasets and figures gate
 
-The package does **not** redistribute raw Cornell textbook datasets. Development may use visible numerical examples as human-readable validation references, but release data are simulated or independently licensed.
+The complete book is not bundled. Selected textbook-derived numerical inputs occur in validation scripts and tests. Confirm redistribution permission for these fixtures before public distribution; do not infer permission from access to the PDF.
 
 The Figure 10.1-style graphic is a newly computed vector 3D representation of a fitted mixture surface. It is not a copied image. The Figure 10.2-style ternary contour is likewise generated from model predictions.
 
 ## 11. Runtime certification gate
 
-The local release gate documented in the package validation protocol was
-executed on Windows with R 4.6.0, Rtools45, Pandoc and LaTeX. The recorded
-runtime evidence includes: the `testthat` suite, the rebuilt 22 vignettes, the
-frozen numerical battery, `R CMD build`, clean-library installation and
-`R CMD check --as-cran`; details live in `LOCAL_VALIDATION_RESULTS.md` of the
-validation dossier. Optional backends (`nlme`, `lme4`, `brms`, `DiceKriging`,
-`plotly`, `shiny`) received local smoke tests, which are not a substitute for
-scientific certification of every optional tier in production use.
+For this cumulative development snapshot the R runtime certification is NOT_RUN.
+Historical reports do not establish validation of the modified source. Run the
+local test suite, vignette builds, clean installation and R CMD check before release.
+
+## 12. Specification conformity gate (08C)
+
+Mean bootstrap frequencies and future-unit model-based probabilities are distinct. Future-unit noise is Gaussian with a fixed plug-in joint residual covariance; common random numbers across candidates do not imply physical correlation across locations. No process capability guarantee, confidence lower bound, continuous-domain certificate or coverage certification is claimed. R runtime NOT_RUN.
+
+## 13. Consolidated gates (11A)
+
+See metadata/open_gates_11A.csv. Static checks and independent Python references are distinct from execution in R. No automatic promotion is allowed.

@@ -1,0 +1,31 @@
+---
+title: "Blending departures and component screening"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Blending departures and component screening}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+Cornell (2002), sections 2.2 and 2.4, relates the quadratic coefficient to four times the departure from the additive midpoint response for unit-total pure mixtures. Section 5.7 defines effects through proportional substitutions, including contrasts (5.29)–(5.34). These effects are dependent. A nonsignificant test is not evidence of practical equivalence. The package adds goal-oriented classifications, multiplicity adjustment, path-based descriptive importance and bootstrap uncertainty.
+
+```{r}
+library(mixRSMflow)
+sp <- mix_spec(c("A","B","C"))
+d <- mix_demo_data("mixture",n_rep=3,seed=7)
+f <- mix_fit("response",d,sp)
+a <- mix_blending_effects(f,B=100,seed=2)
+a$table
+z <- mix_component_importance(f,type="cox",n=51)
+z$table
+z$joint_test
+mix_component_merge_test(f,c("A","B"))$test
+```
+
+For a set of anchors, the total departure is the predicted response at their barycenter minus the mean of their predicted responses. For three anchors the additional contrast subtracts four ninths of each binary midpoint departure. It isolates the ternary cubic contribution only in the stated canonical pure-anchor setting; otherwise it is a contrast among feasible formulations. A positive departure is beneficial for a maximization goal, and a negative departure for minimization. The classification uses Bonferroni family intervals; Holm-adjusted p-values are also reported. Structural zeros reflect the assumed model, not evidence from data. Percentile bootstrap and approximate simultaneous max-standardized bands reuse coefficient draws; inference conditions on the model and anchors.
+
+Path importance is the RMS departure from the reference, averaged uniformly along each feasible line segment using trapezoidal quadrature. The normalized score describes relative sensitivity on those paths, not explained variance. The local slopes are finite differences; their joint test concerns the computed contrasts, not global inactivity. An optional predeclared equivalence margin enables local TOST with multiplicity adjustment. Aggregation restrictions for a full linear or quadratic Scheffe model test whether two components can enter through their sum; non-rejection is insufficient to decide aggregation, and no model is automatically reduced.
+
+Restricted designs require feasible anchors. Use `mix_blending_effects(f, anchors = a)` where `a` has named mixture columns. Examples in `inst/examples/blending-screening-mixtures.R` use simulated substrate, flour and coating responses. Bootstrap supports independent Gaussian fits only. Avoid extrapolation even inside the specification if the actual design does not adequately cover the anchors. Assess lack of fit and validate with new experimental units.
+
+Reference: Cornell, J. A. (2002). *Experiments with Mixtures*, 3rd ed., Wiley, pp. 25–35, 244–254.

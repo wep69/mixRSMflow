@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "checked_exported_calls": 595,
-  "checked_named_arguments": 721,
+  "checked_exported_calls": 2673,
+  "checked_named_arguments": 3407,
   "unknown_named_argument_issues": [],
   "limitations": [
     "This is a static heuristic, not an R parser or runtime test.",

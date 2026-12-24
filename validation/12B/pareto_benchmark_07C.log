@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "checks": {
+    "front_2_0": true,
+    "front_2_1": true,
+    "front_2_2": true,
+    "front_2_3": true,
+    "front_3_0": true,
+    "front_3_1": true,
+    "front_3_2": true,
+    "front_3_3": true,
+    "front_4_0": true,
+    "front_4_1": true,
+    "front_4_2": true,
+    "front_4_3": true,
+    "front_5_0": true,
+    "front_5_1": true,
+    "front_5_2": true,
+    "front_5_3": true,
+    "front_6_0": true,
+    "front_6_1": true,
+    "front_6_2": true,
+    "front_6_3": true,
+    "fixture_front": true,
+    "loss_midpoint": true,
+    "ideal_midpoint": true,
+    "topsis_midpoint": true,
+    "loss_best": true,
+    "ideal_best": true,
+    "topsis_best": true,
+    "epsilon_best": true,
+    "epsilon_empty": true,
+    "sensitivity_quality": true,
+    "sensitivity_cost": true,
+    "range_unit_invariance": true,
+    "target_front": true
+  },
+  "passed": 33,
+  "total": 33,
+  "R_runtime": "NOT_RUN",
+  "fixture": {
+    "loss": [
+      0.6666666666666666,
+      0.47619047619047616,
+      0.3333333333333333,
+      0.47619047619047616,
+      0.8134920634920635
+    ],
+    "ideal_distance": [
+      0.816496580927726,
+      0.47737946799436715,
+      0.5773502691896257,
+      0.47737946799436715,
+      0.814787972827996
+    ],
+    "topsis": [
+      0.41421356237309503,
+      0.5237017895105679,
+      0.585786437626905,
+      0.5237017895105679,
+      0.19077102686745076
+    ]
+  }
+}
+

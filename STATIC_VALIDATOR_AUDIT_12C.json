@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "checks": {
+    "r_runner_delimiters": true,
+    "r_helper_delimiters": true,
+    "stage_contract_14_unique": true,
+    "delegated_stages_have_handlers": true,
+    "source_copy_sha256": true,
+    "dependency_install_opt_in": true,
+    "runtime_gates_fail_closed": true,
+    "manual_review_pending": true,
+    "no_automatic_release": true,
+    "test_inventory_matches": true,
+    "standalone_examples_match": true,
+    "vignettes_match": true,
+    "promotion_requires_revalidation": true,
+    "wrapper_local_only": true,
+    "required_evidence_contract": true
+  },
+  "counts": {
+    "stages": 14,
+    "manual_gates": 10
+  },
+  "runtime": "NOT_RUN",
+  "limitations": [
+    "Lexical and file-inventory checks only; R and PowerShell runtime not tested.",
+    "No proof of package build, test or release readiness."
+  ]
+}

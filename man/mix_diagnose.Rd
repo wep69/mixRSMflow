@@ -2,10 +2,11 @@
 \alias{mix_diagnose}
 \title{Diagnose a fitted mixture model}
 \usage{
-mix_diagnose(object)
+mix_diagnose(object, hat_matrix = FALSE)
 }
 \arguments{
   \item{object}{A `mix_fit` object.}
+  \item{hat_matrix}{Return the full weighted-space hat matrix.}
 }
 \description{
 Diagnose a fitted mixture model

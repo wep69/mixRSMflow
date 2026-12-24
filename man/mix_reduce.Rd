@@ -2,16 +2,18 @@
 \alias{mix_reduce}
 \title{Audited hierarchical model reduction for mixture response surfaces}
 \usage{
-mix_reduce(object, criterion = c("hybrid", "press", "aic", "bic"),
+mix_reduce(object, criterion = c("hybrid", "press", "aic", "bic", "imse"),
                        min_terms = NULL, max_steps = 50L, protect = NULL, tolerance =
-                       1e-4)
+                       1e-4, integration = NULL, integration_weights = NULL)
 }
 \arguments{
   \item{object}{A `mix_fit` object.}
-  \item{criterion}{`hybrid`, `press`, `aic`, or `bic`.}
+  \item{criterion}{`hybrid`, `press`, `aic`, `bic`, or `imse`.}
   \item{min_terms}{Minimum number of retained basis columns.}
   \item{max_steps}{Maximum backward-removal steps.}
   \item{protect}{Terms that may not be removed; component main terms are protected by default.}
+  \item{integration}{Evaluation settings required for criterion imse.}
+  \item{integration_weights}{Optional integration weights.}
   \item{tolerance}{Required fractional score improvement for a removal.}
 }
 \description{

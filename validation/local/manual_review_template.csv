@@ -1,0 +1,11 @@
+id,subject,status,reviewer,date,evidence,decision
+M01,Roxygen differences and namespace semantics,PENDING,,,,
+M02,R CMD check NOTE details and network limitations,PENDING,,,,
+M03,All 33 vignettes and code intentionally excluded from evaluation,PENDING,,,,
+M04,PDF SVG TIFF HTML plots and Shiny interaction,PENDING,,,,
+M05,DOCX XLSX and Quarto outputs and data precision,PENDING,,,,
+M06,Cornell geometric and biplot discrepancies and tolerances,PENDING,,,,
+M07,Textbook-derived fixture redistribution rights,PENDING,,,,
+M08,Scope of statistical methods and bootstrap coverage limitations,PENDING,,,,
+M09,rsmFlow compatibility and external comparators,PENDING,,,,
+M10,Metadata author approval and exact version release scope,PENDING,,,,

@@ -73,6 +73,7 @@ mix_multiple_lattice <- function(spec, major, minor = setdiff(spec$components, m
 #' @param category_totals Optional data frame/matrix of pre-specified category totals.
 #' @param max_runs Safety cap on expanded combinations.
 #' @param seed Random seed recorded in metadata.
+#' @param within_mix Optional named list of fixed or user-supplied within-category compositions (rows sum to one). Unlisted categories use lattices.
 #' @return A `mix_design` object.
 #' @examples
 #' sp <- mix_spec(c("A", "B", "C", "D"))
@@ -81,11 +82,24 @@ mix_multiple_lattice <- function(spec, major, minor = setdiff(spec$components, m
 #' head(d$data)
 #' @export
 mix_categorized_design <- function(spec, categories, between_degree = 2L, within_degree = 2L,
-                                   category_totals = NULL, max_runs = 100000L, seed = 1L) {
+                                   category_totals = NULL, max_runs = 100000L, seed = 1L, within_mix = NULL) {
   stopifnot(inherits(spec,"mix_spec")); if(!is.list(categories)||is.null(names(categories))||any(names(categories)=="")) .mix_stop("categories must be a named list.")
   flat <- unlist(categories,use.names=FALSE)
   if (anyDuplicated(flat) || !setequal(flat,spec$components)) .mix_stop("categories must partition all mixture components exactly once.")
   nc <- length(categories)
+  .mix_check_names(names(categories), "category names")
+  if (any(lengths(categories)==0L)) .mix_stop("Categories must be nonempty.")
+  if (!is.null(within_mix)) {
+    if (!is.list(within_mix) || is.null(names(within_mix)) || anyDuplicated(names(within_mix)) || !all(names(within_mix) %in% names(categories))) .mix_stop("within_mix must be named by category.")
+    for (nm in names(within_mix)) {
+      M <- within_mix[[nm]]; cc <- categories[[nm]]
+      if (is.numeric(M) && is.null(dim(M))) M <- matrix(M, nrow=1L, dimnames=list(NULL,names(M)))
+      M <- as.matrix(M)
+      if (!is.null(colnames(M))) { if (!setequal(colnames(M),cc) || anyDuplicated(colnames(M))) .mix_stop("Invalid within-category column names."); M <- M[,cc,drop=FALSE] }
+      if (!is.numeric(M) || !nrow(M) || ncol(M)!=length(cc) || any(!is.finite(M)) || any(M<0) || any(abs(rowSums(M)-1)>spec$tol)) .mix_stop("Within-category compositions must be finite, nonnegative and sum to one.")
+      colnames(M) <- cc; within_mix[[nm]] <- M
+    }
+  }
   wd <- if(length(within_degree)==1L) rep(as.integer(within_degree),nc) else as.integer(within_degree)
   if(length(wd)!=nc||any(wd<1L)).mix_stop("within_degree must provide a positive degree per category.")
   if (is.null(category_totals)) {
@@ -94,8 +108,8 @@ mix_categorized_design <- function(spec, categories, between_degree = 2L, within
   } else {
     CT<-as.matrix(category_totals)
     if(ncol(CT)!=nc).mix_stop("category_totals must have one column per category.")
-    if(!is.null(colnames(CT))&&all(names(categories)%in%colnames(CT))) CT<-CT[,names(categories),drop=FALSE]
-    if(any(abs(rowSums(CT)-spec$total)>100*spec$tol)||any(CT<0)).mix_stop("Each category-total row must be non-negative and sum to spec$total.")
+    if (!is.null(colnames(CT))) {if (!setequal(colnames(CT),names(categories)) || anyDuplicated(colnames(CT))) .mix_stop("Invalid category-total column names."); CT<-CT[,names(categories),drop=FALSE]}
+    if(!is.numeric(CT)||!nrow(CT)||any(!is.finite(CT))||any(abs(rowSums(CT)-spec$total)>spec$tol)||any(CT<0)).mix_stop("Each category-total row must be non-negative and sum to spec$total.")
     colnames(CT)<-names(categories)
   }
   rows <- list();k<-0L
@@ -104,6 +118,7 @@ mix_categorized_design <- function(spec, categories, between_degree = 2L, within
     for(g in seq_len(nc)){
       comps<-categories[[g]]; tot<-CT[r,g]
       if(tot<=spec$tol){M<-matrix(0,1,length(comps),dimnames=list(NULL,comps))}
+      else if (!is.null(within_mix[[names(categories)[g]]])) M <- within_mix[[names(categories)[g]]]*tot
       else {M<-.mix_simplex_grid(length(comps),wd[g],tot);colnames(M)<-comps}
       parts[[g]]<-M
     }
@@ -112,7 +127,7 @@ mix_categorized_design <- function(spec, categories, between_degree = 2L, within
   }
   if(!k).mix_stop("No feasible categorized-component runs were generated.")
   X<-.mix_unique_rows(as.data.frame(do.call(rbind,rows),check.names=FALSE));names(X)<-spec$components;X$.run<-seq_len(nrow(X))
-  .mix_design_object(X,spec,"categorized_components",list(categories=categories,between_degree=between_degree,within_degree=wd,seed=seed))
+  .mix_design_object(X,spec,"categorized_components",list(categories=categories,between_degree=between_degree,within_degree=wd,seed=seed,within_mix=within_mix))
 }
 
 #' Allocate a mixture design to approximately orthogonal balanced blocks
@@ -150,7 +165,9 @@ mix_block_design <- function(design, n_blocks, model = "scheffe_quadratic", iter
   }
   dat$.block<-assign;dat$.run<-seq_len(nrow(dat))
   out<-.mix_design_object(dat,spec,paste0(design$type,"_blocked"),c(design$metadata,list(block_model=model,n_blocks=n_blocks,block_objective=obj,orthogonal=isTRUE(obj<1e-10),seed=seed)))
-  out$block_diagnostics<-list(objective=obj,orthogonal=isTRUE(obj<1e-10),block_sizes=table(assign),model=model)
+  B <- stats::model.matrix(~factor(assign))[, -1L, drop=FALSE]
+  rank_mix <- qr(X)$rank; rank_joint <- qr(cbind(X,B))$rank
+  out$block_diagnostics<-list(objective=obj,orthogonal=isTRUE(obj<1e-10),block_sizes=table(assign),model=model, mixture_rank=rank_mix, joint_rank=rank_joint, block_adjusted_estimable=rank_joint==ncol(X)+ncol(B))
   out
 }
 

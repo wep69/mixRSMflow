@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "passed": 32,
+  "total": 32,
+  "checks": {
+    "minimum_component_A": true,
+    "maximum_component_A": true,
+    "closure": true,
+    "inequality": true,
+    "bounds": true,
+    "complement": true,
+    "monotone": true,
+    "canonical_coefficients": true,
+    "polynomial_coefficients": true,
+    "predictions": true,
+    "analytic_curve": true,
+    "residual_variance": true,
+    "mean_variance": true,
+    "mean_ci": true,
+    "prediction_pi": true,
+    "prediction_wider": true,
+    "additive_departure": true,
+    "additive_endpoints": true,
+    "endpoint_variance_zero": true,
+    "contrast_covariance": true,
+    "reference_midpoint": true,
+    "reference_analytic": true,
+    "percent_prediction": true,
+    "percent_variance": true,
+    "fixed_component": true,
+    "remaining_total": true,
+    "fixed_endpoints": true,
+    "general_line_equality": true,
+    "three_varying": true,
+    "singleton": true,
+    "offset_cancels": true,
+    "matched_observations": true
+  },
+  "r_runtime": "NOT_RUN",
+  "reference": {
+    "lower_A": 0.09999999999999998,
+    "upper_A": 0.7,
+    "midpoint_A": 0.39999999999999997,
+    "midpoint_prediction": 4.239999999999999,
+    "midpoint_mean_se": 0.04605661864718383,
+    "midpoint_confidence": [
+      4.1386300658335475,
+      4.341369934166451
+    ],
+    "midpoint_prediction_interval": [
+      3.9718003637765795,
+      4.508199636223419
+    ],
+    "midpoint_additive_departure": 0.5400000000000009,
+    "midpoint_departure_se": 0.07833494518006409,
+    "residual_variance": 0.012727272727272686,
+    "fixed_free_total": 0.8
+  }
+}
+

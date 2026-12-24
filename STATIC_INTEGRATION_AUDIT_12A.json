@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "runtime": "NOT_RUN",
+  "counts": {
+    "exports": 80,
+    "test_files": 37,
+    "test_that_blocks": 143,
+    "exports_with_direct_calls": 80,
+    "direct_call_sites": 700,
+    "exports_in_new_integration_test": 17,
+    "files_with_optional_package_checks": 7,
+    "files_with_env_flags": 2
+  },
+  "checks": {
+    "api_inventory_matches": true,
+    "all_exports_have_direct_call_site": true,
+    "all_test_files_have_test_blocks": true,
+    "integration_tests_present": true,
+    "all_runtime_status_not_run": true
+  },
+  "missing": [],
+  "limitations": [
+    "Direct call sites are counted after stripping comments and string literals, including calls in helper definitions. Not executed coverage, assertion coverage, or proof of correctness.",
+    "Optional dependencies and flags are lexical file-level indicators, not a complete dependency graph.",
+    "No R runtime is available; all test results are NOT_RUN."
+  ]
+}

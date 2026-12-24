@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "engine": "Python NumPy independent reference; R not executed",
+  "checks": {
+    "amount_tensor_rank": true,
+    "amount_equivalence_rank": true,
+    "amount_same_span": true,
+    "amount_mass_balance": true,
+    "amount_exact_fit": true,
+    "fixed_profile_ratio": true,
+    "fixed_profile_sum": true,
+    "fixed_profile_rank": true,
+    "cox_sum": true,
+    "cox_focal": true,
+    "cox_ratio": true,
+    "cox_slope": true,
+    "cox_contrast_variance": true,
+    "piepel_sum": true,
+    "piepel_focal": true,
+    "piepel_ratio": true,
+    "piepel_slope": true,
+    "piepel_contrast_variance": true,
+    "split_plot_count": true,
+    "whole_plot_count": true,
+    "whole_plot_sizes": true,
+    "hard_level_constant": true,
+    "covariance_same_plot": true,
+    "covariance_same_block": true,
+    "covariance_other_block": true,
+    "covariance_diagonal": true
+  },
+  "passed": 26,
+  "direction_example": {
+    "cox": {
+      "direction": [
+        1.0,
+        -0.9333333333333332,
+        -0.06666666666666667
+      ],
+      "slope": -1.133333333333333
+    },
+    "piepel": {
+      "direction": [
+        1.0,
+        -0.8,
+        -0.20000000000000007
+      ],
+      "slope": -1.4000000000000004
+    }
+  }
+}

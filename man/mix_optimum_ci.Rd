@@ -17,7 +17,7 @@ mix_optimum_ci(object,method=c("parametric","residual_bootstrap"),B=500L,level=0
 Quantify uncertainty in the location of the optimum
 }
 \details{
-This help page is a prebuilt source-snapshot reference. The roxygen2 comments in the R source are authoritative and should be regenerated with roxygen2 during the local release gate.
+Response-constrained and economic optima and explicit offset settings are not supported by this uncertainty module. This help page is a prebuilt source-snapshot reference. The roxygen2 comments in the R source are authoritative and should be regenerated with roxygen2 during the local release gate.
 }
 \value{
 A `mix_optimum_ci` object with marginal intervals and a joint cloud of optimal compositions.

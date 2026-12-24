@@ -1,0 +1,28 @@
+---
+title: "Joint bootstrap and multiresponse optimum uncertainty"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Joint bootstrap and multiresponse optimum uncertainty}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+Joint resampling preserves the pairing of responses on each independent experimental unit. For Gaussian models sharing a design matrix, the estimated error covariance is the residual crossproduct divided by residual degrees of freedom. The parametric method simulates correlated error vectors, residual resampling draws entire centered leverage-adjusted vectors, and pairs resamples the same original rows for every response. This is an extension to the optimization discussion in Cornell (2002), section 8.13, not a method attributed to the book.
+
+```{r}
+library(mixRSMflow)
+sp <- mix_spec(c("A", "B", "C"))
+d <- mix_demo_data("multiresponse", n_rep=3, seed=23)
+f <- mix_multi_fit(c("quality", "stability"), d, sp, model="scheffe_linear")
+op <- mix_multiopt(f,c(quality="maximize",stability="maximize"),
+ list(quality=list(low=min(d$quality)-1,high=max(d$quality)+1),
+ stability=list(low=min(d$stability)-1,high=max(d$stability)+1)),
+ resolution=5,random_candidates=0,compute_pareto=FALSE)
+b <- mix_multi_bootstrap(op,B=50,method="parametric",seed=81)
+b$residual_covariance
+b$intervals
+table(b$status$status)
+head(b$selection)
+```
+
+The original finite support includes candidates previously excluded by response constraints. Each replicate rechecks all hard response limits, budget and minimum desirability before selecting the optimum. Fixed-location mean predictions are distinct from reoptimized predictions. Percentiles for an optimum are conditional on feasibility and successful refitting; they are not joint confidence regions for compositions. Selection frequencies are conditional on model and finite support and not probabilities of future product conformity. Rank failures and no-feasible outcomes are reported separately. Ties use the first stored candidate. No claim of continuous optimality, repeated-sampling coverage, BCa, or dependent-data validity is made. See `inst/examples/joint-bootstrap-mixtures.R` in the source for simulated agronomy, food science and industrial chemistry applications.

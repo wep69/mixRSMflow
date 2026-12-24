@@ -1,0 +1,93 @@
+{
+  "checks": {
+    "D_rows_sum_zero": true,
+    "D_rank_two": true,
+    "rounded_GH_reconstruction": true,
+    "G_orthonormal": true,
+    "H_crossproduct": true,
+    "rounded_singular_values_match": true,
+    "printed_sign_discrepancy": true,
+    "observed_centering": true,
+    "observed_unit_norm": true,
+    "composition_closure": true,
+    "endpoint_closure": true,
+    "endpoint_bounds": true,
+    "D2_matches_rounded": true,
+    "coefficients_match_rounded": false,
+    "full_singular_values_match": true,
+    "full_effect_rank": true,
+    "full_retained_norm": true,
+    "negative_warp_direction": true,
+    "unit_change_invariance": true
+  },
+  "passed": 18,
+  "total": 19,
+  "rounded_singular_values": [
+    2.0747869741902654,
+    0.45647340928514496,
+    2.7572118051663916e-16
+  ],
+  "full_singular_values": [
+    2.075463410568107,
+    0.4576379853759773,
+    9.4311203618839e-17
+  ],
+  "recomputed_coefficients": [
+    [
+      -0.24145015840045217,
+      -0.5339806131675399,
+      -0.27540077076528885,
+      -0.49243801622789485,
+      0.2661044630754518
+    ],
+    [
+      4.523166300701804,
+      5.592442120700903,
+      4.685420973369283,
+      5.446364459480518,
+      -4.481036340928306
+    ],
+    [
+      -1.3843142414959244,
+      1.3493058504771183,
+      -1.1052109534205246,
+      0.9553297514821174,
+      1.021678320947431
+    ]
+  ],
+  "effects": [
+    [
+      -0.3621752376006783,
+      -0.8009709197513101,
+      -0.41310115614793363,
+      -0.7386570243418425,
+      0.3991566946131778
+    ],
+    [
+      0.67101917647774,
+      0.8296480069171667,
+      0.6950899246207176,
+      0.807977145087769,
+      -0.664769127500353
+    ],
+    [
+      -0.20536529956258218,
+      0.2001717470488032,
+      -0.16395986671623167,
+      0.14172474335174265,
+      0.15156766299769578
+    ]
+  ],
+  "printed_sign_discrepancy": {
+    "printed": 0.8008,
+    "recomputed_rounded": -0.8,
+    "recomputed_full": -0.8009709197513101
+  },
+  "R_runtime": "NOT_RUN"
+}
+
+Traceback (most recent call last):
+  File "/tmp/mix12b-replay/tools/publication_biplot_benchmark_09C.py", line 33, in <module>
+    print(json.dumps(res,indent=2)); (Path(__file__).resolve().parents[1]/'inst/metadata/publication_biplot_benchmark_09C.json').write_text(json.dumps(res,indent=2)+'\n'); assert all(checks.values())
+                                                                                                                                                                                   ~~~^^^^^^^^^^^^^^^^^
+AssertionError

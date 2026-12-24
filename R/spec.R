@@ -3,6 +3,8 @@
 #' Creates the central specification object used by all mixRSMflow workflows.
 #' Components are constrained to sum to `total`, while optional lower, upper,
 #' and linear restrictions define the feasible composition region.
+#' Linear inequalities are normalized to unit coefficient norm; exact duplicate
+#' normalized rows retain the tightest bound.
 #'
 #' @param components Character vector of component names.
 #' @param total Mixture total, usually 1 or 100.
@@ -25,11 +27,13 @@ mix_spec <- function(components, total = 1, lower = 0, upper = total,
   .mix_check_names(components, "components")
   q <- length(components)
   if (q < 2L) .mix_stop("At least two mixture components are required.")
+  if(length(total)!=1L || !is.numeric(total) || length(tol)!=1L || !is.finite(tol) || tol<=0) .mix_stop("Invalid total or tolerance.")
   total <- as.numeric(total)[1]
   if (!is.finite(total) || total <= 0) .mix_stop("total must be positive and finite.")
   lower <- .mix_recycle(lower, q, "lower")
   upper <- .mix_recycle(upper, q, "upper")
   if (any(!is.finite(lower)) || any(!is.finite(upper))) .mix_stop("Bounds must be finite.")
+  if (any(lower < 0 | upper > total)) .mix_stop("Component bounds must be between zero and the mixture total.")
   if (any(lower > upper)) .mix_stop("Each lower bound must not exceed its upper bound.")
   if (sum(lower) > total + tol || sum(upper) < total - tol) {
     .mix_stop("Bounds are incompatible with the requested mixture total.")
@@ -186,7 +190,7 @@ mix_vertices <- function(spec, max_combinations = 250000L, tol = spec$tol %||% 1
     if (qr(E, tol = tol)$rank < q) next
     x <- try(solve(E, rhs), silent = TRUE)
     if (inherits(x, "try-error")) next
-    if (all(drop(Aall %*% x) <= ball + 10 * tol) && abs(sum(x) - spec$total) <= 10 * tol) {
+    if (.mix_feasible(x, spec, tol = tol)) {
       nv <- nv + 1L; verts[[nv]] <- x
     }
   }

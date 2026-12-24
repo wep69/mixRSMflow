@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "passed": 21,
+  "total": 21,
+  "checks": {
+    "binary64_roundtrip_17_digits": true,
+    "smallest_subnormal": true,
+    "negative_zero": true,
+    "max_finite": true,
+    "nan_token": true,
+    "positive_infinity": true,
+    "negative_infinity": true,
+    "csv_quoted_text_roundtrip": true,
+    "unicode_utf8": true,
+    "html_escape": true,
+    "html_roundtrip": true,
+    "csv_text_guard_'=1+2'": true,
+    "csv_text_guard_'  +1'": true,
+    "csv_text_guard_'-1'": true,
+    "csv_text_guard_'@SUM(A1)'": true,
+    "csv_text_guard_'\\tvalue'": true,
+    "csv_text_guard_'\\ntext'": true,
+    "ordinary_text_unchanged": true,
+    "numeric_signed_preserved": true,
+    "sheet_names_unique": true,
+    "sheet_names_length": true
+  },
+  "finite_binary64_values": 9997,
+  "r_runtime": "NOT_RUN",
+  "scope": "Independent Python reference for numerical text and interchange invariants; does not execute R or DOCX/XLSX writers."
+}
+

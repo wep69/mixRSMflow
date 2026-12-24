@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "engine": "independent Python NumPy/SciPy, R NOT_RUN",
+  "B": 4000,
+  "checks": {
+    "cox_sum_0": true,
+    "cox_feasible_0": true,
+    "cox_sum_1": true,
+    "cox_feasible_1": true,
+    "cox_sum_2": true,
+    "cox_feasible_2": true,
+    "cox_zero_reference": true,
+    "cox_same_draws_contrast": true,
+    "cox_offset_cancels": true,
+    "cox_reference_means_agree": true,
+    "cox_mean_empirical_joint": true,
+    "cox_mean_critical_ge_marginal": true,
+    "cox_effect_empirical_joint": true,
+    "cox_effect_critical_ge_marginal": true,
+    "cox_zero_band": true,
+    "piepel_sum_0": true,
+    "piepel_feasible_0": true,
+    "piepel_sum_1": true,
+    "piepel_feasible_1": true,
+    "piepel_sum_2": true,
+    "piepel_feasible_2": true,
+    "piepel_zero_reference": true,
+    "piepel_same_draws_contrast": true,
+    "piepel_offset_cancels": true,
+    "piepel_reference_means_agree": true,
+    "piepel_mean_empirical_joint": true,
+    "piepel_mean_critical_ge_marginal": true,
+    "piepel_effect_empirical_joint": true,
+    "piepel_effect_critical_ge_marginal": true,
+    "piepel_zero_band": true,
+    "bca_symmetric_z0": true,
+    "bca_symmetric_acceleration": true,
+    "bca_symmetric_percentile_equivalence": true
+  },
+  "passed": 33,
+  "bands": {
+    "cox": {
+      "mean": {
+        "points": 94,
+        "critical": 2.63062124998422,
+        "empirical_joint_fraction": 0.95
+      },
+      "effect": {
+        "points": 94,
+        "critical": 2.697569792808732,
+        "empirical_joint_fraction": 0.95
+      }
+    },
+    "piepel": {
+      "mean": {
+        "points": 96,
+        "critical": 2.645725440397527,
+        "empirical_joint_fraction": 0.95
+      },
+      "effect": {
+        "points": 96,
+        "critical": 2.7123829407927973,
+        "empirical_joint_fraction": 0.95
+      }
+    }
+  },
+  "note": "Empirical joint fraction calibrates the same bootstrap sample; not a frequentist coverage study."
+}
