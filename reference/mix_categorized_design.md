@@ -9,10 +9,16 @@ components. The same
 
 ``` r
 mix_categorized_design(spec, categories, between_degree = 2L, within_degree = 2L,
-                                   category_totals = NULL, max_runs = 100000L, seed = 1L)
+                                   category_totals = NULL, max_runs = 100000L,
+                                   seed = 1L, within_mix = NULL)
 ```
 
 ## Arguments
+
+- within_mix:
+
+  Named list of fixed or user-supplied within-category compositions,
+  each row summing to one.
 
 - spec:
 

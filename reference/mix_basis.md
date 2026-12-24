@@ -13,14 +13,15 @@ mix_basis(data, spec,
                                 "scheffe_special_cubic", "scheffe_cubic",
                                 "scheffe_special_quartic", "scheffe_quartic",
                                 "slack_linear", "slack_quadratic", "kronecker_quadratic",
-                                "inverse_scheffe", "ratio", "cox_linear", "cox_quadratic",
-                                "cox_cubic", "logcontrast",
+                                "inverse_scheffe", "ratio", "ratio_quadratic",
+                                "cox_linear", "cox_quadratic", "cox_cubic",
+                                "logcontrast", "logcontrast_quadratic",
                                 "becker_h1", "becker_h2", "becker_h3", 
                                 "additive_blending", "gbm"),
                       process = NULL, process_order = 2L, mixture_process = FALSE,
                       slack_component = NULL, reference = NULL, denominator = NULL,
                       inverse_components = NULL, additive_component = NULL, gbm_terms = 
-                      NULL)
+                      NULL, becker_order = 2L)
 ```
 
 ## Arguments
@@ -43,7 +44,8 @@ mix_basis(data, spec,
 
 - process_order:
 
-  Polynomial order for process variables (1 or 2).
+  Polynomial order for process variables (1 or 2), or "factorial" for
+  all square-free interactions.
 
 - mixture_process:
 
@@ -74,6 +76,10 @@ mix_basis(data, spec,
   Component assumed to blend additively in the Becker-type reduced
   model.
 
+- becker_order:
+
+  Maximum Becker subset size; Inf includes all subsets.
+
 - gbm_terms:
 
   List of fixed-exponent general blending terms created by
@@ -81,9 +87,12 @@ mix_basis(data, spec,
 
 ## Details
 
-This help page is a prebuilt source-snapshot reference. The roxygen2
-comments in the R source are authoritative and should be regenerated
-with roxygen2 during the local release gate.
+Scheffe basis uses supplied coordinate units. Pure-response coefficient
+interpretation assumes total one. The three-component special quartic
+follows Cornell (2002), equation 2.63. This help page is a prebuilt
+source-snapshot reference. The roxygen2 comments in the R source are
+authoritative and should be regenerated with roxygen2 during the local
+release gate.
 
 ## Value
 

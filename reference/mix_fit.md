@@ -87,10 +87,10 @@ d <- mix_demo_data("mixture", n_rep = 2, seed = 4)
 fit <- mix_fit("response", d, sp, model = "scheffe_quadratic")
 coef(fit)
 #>          A          B          C        A:B        A:C        B:C 
-#>  4.6867799  6.4505916  7.3565890  1.5100929 -1.6191029 -0.5568988 
+#>  4.6943858  6.4581974  7.3641948  1.4188229 -1.7103729 -0.6481687 
 fit2 <- mix_fit("response", d, sp, model = "scheffe_linear")
 fit3 <- mix_fit("response", d, sp, model = "scheffe_special_cubic")
 coef(fit3)
 #>          A          B          C        A:B        A:C        B:C      A:B:C 
-#>  4.6864655  6.4502771  7.3562745  1.5174048 -1.6117910 -0.5495868 -0.0955266 
+#>  4.6905545  6.4543662  7.3603636  1.5337610 -1.5954348 -0.5332306 -1.8619970 
 ```

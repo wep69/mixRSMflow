@@ -1,3 +1,24 @@
+# Release checklist for 0.13.0.9003
+
+Historical checklist preserved below for provenance. It does not
+authorize release of the current version. Current gates:
+
+R parse, regenerate roxygen2 and inspect namespace and help diffs.
+
+Run all examples and testthat (including optional engines and PSOCK).
+
+Reproduce benchmarks and resolve or explicitly scope discrepancies.
+
+Validate all 33 vignettes, pkgdown and graphical/export outputs.
+
+Confirm data redistribution permissions and recheck references.
+
+Clean install, R CMD build and R CMD check –as-cran.
+
+Verify compatibility with rsmFlow and local release policy.
+
+## Historical checklist (not current evidence)
+
 # Release checklist
 
 Scientific scope defined.

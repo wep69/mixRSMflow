@@ -16,9 +16,11 @@ together with their recursive dependencies.
 - correlated/mixed models: `nlme`, `lme4`
 - Bayesian models: `brms`
 - Gaussian-process Bayesian optimization: `DiceKriging`
-- interactive graphics: `plotly`
+- interactive graphics: `plotly`, `htmlwidgets`
 - ternary graphics interoperability: `ggtern`, `Ternary`
-- reporting/interface: `rmarkdown`, `shiny`
+- scientific table export: `flextable`, `officer`, `gt`, `openxlsx`
+- palettes: `viridisLite`
+- reporting/interface: `rmarkdown`, `shiny`, `DiagrammeR`
 - development and validation: `devtools`, `roxygen2`, `testthat`,
   `rcmdcheck`, `vdiffr`, `knitr`
 

@@ -57,8 +57,8 @@ bp$loadings
 bp2 <- mix_biplot(mf, resolution = 8, scale = FALSE, plot = FALSE)
 bp2$loadings
 #>                  PC1       PC2  response
-#> quality    0.4201798 0.9074409   quality
-#> stability -0.9074409 0.4201798 stability
+#> quality    0.4037180 0.9148835   quality
+#> stability -0.9148835 0.4037180 stability
 mf2 <- mix_multi_fit(c("quality", "stability"), d, sp, model = "scheffe_linear")
 bp3 <- mix_biplot(mf2, resolution = 6, plot = FALSE)
 ```

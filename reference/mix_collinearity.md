@@ -60,6 +60,6 @@ mix_collinearity(d, model = "scheffe_special_cubic")
 fit <- mix_fit("response", mix_demo_data("mixture", n_rep = 2, seed = 8), sp)
 mix_collinearity(fit)
 #> <mix_collinearity> fit:scheffe_quadratic 
-#> Rank: 6 / 6  Max condition index: 3.4565  Severity: low 
+#> Rank: 6 / 6  Max condition index: 3.2974  Severity: low 
 #> No major numerical collinearity signal under the scaled model matrix. 
 ```

@@ -13,7 +13,29 @@ articles:
   v09-modern-response-models: v09-modern-response-models.html
   v10-publication-graphics: v10-publication-graphics.html
   v11-validation-reproducibility: v11-validation-reproducibility.html
-last_built: 2026-08-24T00:37Z
+  v12-bootstrap-audit-agronomy: v12-bootstrap-audit-agronomy.html
+  v13-food-industrial-mixtures: v13-food-industrial-mixtures.html
+  v14-trace-bootstrap: v14-trace-bootstrap.html
+  v15-blending-screening: v15-blending-screening.html
+  v16-constrained-optimization: v16-constrained-optimization.html
+  v17-multiresponse-constrained: v17-multiresponse-constrained.html
+  v18-pareto-compromise: v18-pareto-compromise.html
+  v19-joint-bootstrap: v19-joint-bootstrap.html
+  v20-hierarchical-bootstrap: v20-hierarchical-bootstrap.html
+  v21-conformity-stability: v21-conformity-stability.html
+  v22-ternary-graphics: v22-ternary-graphics.html
+  v23-spatial-graphics: v23-spatial-graphics.html
+  v24-publication-biplots: v24-publication-biplots.html
+  v25-binary-graphics: v25-binary-graphics.html
+  v26-binary-decisions: v26-binary-decisions.html
+  v27-binary-process-graphics: v27-binary-process-graphics.html
+  v28-scientific-tables: v28-scientific-tables.html
+  v29-decision-tables: v29-decision-tables.html
+  v30-scientific-export: v30-scientific-export.html
+  v31-agronomy-workflow: v31-agronomy-workflow.html
+  v32-food-workflow: v32-food-workflow.html
+  v33-industrial-workflow: v33-industrial-workflow.html
+last_built: 2026-12-24T03:27Z
 urls:
   reference: https://wep69.github.io/mixRSMflow/reference
   article: https://wep69.github.io/mixRSMflow/articles

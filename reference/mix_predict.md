@@ -6,7 +6,7 @@ Predict from a fitted mixture model with uncertainty
 
 ``` r
 mix_predict(object,newdata=NULL,interval=c("none","confidence","prediction"),
-                        level=0.95,type=c("response","link"))
+                        level=0.95,type=c("response","link"),new_offset=NULL)
 ```
 
 ## Arguments
@@ -32,6 +32,10 @@ mix_predict(object,newdata=NULL,interval=c("none","confidence","prediction"),
 
   \`response\` or \`link\` for GLMs.
 
+- new_offset:
+
+  Optional offset for new observations.
+
 ## Details
 
 This help page is a prebuilt source-snapshot reference. The roxygen2
@@ -56,22 +60,22 @@ d <- mix_demo_data("mixture", n_rep = 2, seed = 18)
 fit <- mix_fit("response", d, sp)
 head(mix_predict(fit, interval = "confidence"))
 #>   A B C .run response .prediction  .se_link   .lower   .upper
-#> 1 1 0 0    1 4.866763    4.950325 0.1477001 4.637214 5.263435
-#> 2 1 0 0    2 5.028108    4.950325 0.1477001 4.637214 5.263435
-#> 3 0 1 0    3 6.010098    6.109290 0.1477001 5.796180 6.422401
-#> 4 0 1 0    4 6.248680    6.109290 0.1477001 5.796180 6.422401
-#> 5 0 0 1    5 7.138427    7.262133 0.1477001 6.949023 7.575244
-#> 6 0 0 1    6 7.265912    7.262133 0.1477001 6.949023 7.575244
+#> 1 1 0 0    1 4.866763    4.948991 0.1480975 4.631354 5.266629
+#> 2 1 0 0    2 5.028108    4.948991 0.1480975 4.631354 5.266629
+#> 3 0 1 0    3 6.010098    6.107957 0.1480975 5.790320 6.425595
+#> 4 0 1 0    4 6.248680    6.107957 0.1480975 5.790320 6.425595
+#> 5 0 0 1    5 7.138427    7.260800 0.1480975 6.943162 7.578438
+#> 6 0 0 1    6 7.265912    7.260800 0.1480975 6.943162 7.578438
 head(mix_predict(fit, interval = "prediction"))
 #>   A B C .run response .prediction  .se_link   .lower   .upper
-#> 1 1 0 0    1 4.866763    4.950325 0.1477001 4.393451 5.507199
-#> 2 1 0 0    2 5.028108    4.950325 0.1477001 4.393451 5.507199
-#> 3 0 1 0    3 6.010098    6.109290 0.1477001 5.552416 6.666164
-#> 4 0 1 0    4 6.248680    6.109290 0.1477001 5.552416 6.666164
-#> 5 0 0 1    5 7.138427    7.262133 0.1477001 6.705259 7.819007
-#> 6 0 0 1    6 7.265912    7.262133 0.1477001 6.705259 7.819007
+#> 1 1 0 0    1 4.866763    4.948991 0.1480975 4.385220 5.512763
+#> 2 1 0 0    2 5.028108    4.948991 0.1480975 4.385220 5.512763
+#> 3 0 1 0    3 6.010098    6.107957 0.1480975 5.544186 6.671728
+#> 4 0 1 0    4 6.248680    6.107957 0.1480975 5.544186 6.671728
+#> 5 0 0 1    5 7.138427    7.260800 0.1480975 6.697029 7.824571
+#> 6 0 0 1    6 7.265912    7.260800 0.1480975 6.697029 7.824571
 mix_predict(fit, newdata = data.frame(A = 1/3, B = 1/3, C = 1/3),
             interval = "confidence", level = .9)
-#>           A         B         C .prediction   .se_link   .lower  .upper
-#> 1 0.3333333 0.3333333 0.3333333    6.026957 0.06869479 5.907024 6.14689
+#>           A         B         C .prediction   .se_link   .lower   .upper
+#> 1 0.3333333 0.3333333 0.3333333    6.030956 0.07677944 5.895724 6.166188
 ```

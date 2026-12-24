@@ -1609,3 +1609,36 @@ claims.
     vertices should be confirmed.
 10. **What should be reported from a transformed system?** Both the
     transformation definition and original-scale final compositions.
+
+### Feasible candidates and check points
+
+[`mix_candidates()`](https://wep69.github.io/mixRSMflow/reference/mix_candidates.md)
+combines polytope geometry and affine-hull hit-and-run draws. The
+combined set is not a uniform integration sample.
+[`mix_estimability()`](https://wep69.github.io/mixRSMflow/reference/mix_estimability.md)
+checks the chosen model rank, and
+[`mix_design_runs()`](https://wep69.github.io/mixRSMflow/reference/mix_design_runs.md)
+adds explicitly identified independent replicates and check points to
+unblocked pure-mixture designs.
+
+``` r
+
+sp_c <- mix_spec(c("A", "B", "C"))
+cand_c <- mix_candidates(sp_c, resolution=4, random_n=10, seed=1)
+mix_estimability(cand_c, sp_c)
+d_c <- mix_design(sp_c, "simplex_lattice", degree=2)
+head(mix_design_runs(d_c, 2, c(A=1/3,B=1/3,C=1/3))$data)
+```
+
+### Face enumeration and symmetric transformation
+
+Face centroids are vertex averages, not uniform-volume centroids. The
+symmetric transformation reports infeasible rows without clipping.
+
+``` r
+
+sp2 <- mix_spec(c("A","B","C"), lower=c(.1,.2,0), upper=c(.6,.8,.7))
+mix_faces(sp2, dimensions=1)$centroids
+z <- rbind(c(.75,.125,.125), c(.5,.5,0), c(0,.5,.5))
+mix_symmetric_transform(z, sp2, c("A","B"), infeasible="report")
+```

@@ -8,7 +8,8 @@ Construct exact optimal mixture designs
 mix_optimal_design(spec,model="scheffe_quadratic",runs,
                                criterion=c("D","A","I","G","E","T","Alias","BayesD",
                                "BayesI"),
-                               algorithm=c("hybrid","exchange","ga"),candidates=NULL,
+                               algorithm=c("hybrid","exchange","ga","fedorov",
+                               "coordinate","exact"),candidates=NULL,
                                evaluation=NULL,
                                resolution=12L,random_candidates=1000L,process=NULL,
                                process_order=2L,
@@ -17,7 +18,8 @@ mix_optimal_design(spec,model="scheffe_quadratic",runs,
                                prior_precision=NULL,alternative_model=NULL,
                                alias_model=NULL,
                                starts=3L,max_iter=20L,population=40L,generations=50L,
-                               seed=1L)
+                               seed=1L,exchange_trials=200L,exact_limit=100000L,
+                               evaluation_weights=NULL)
 ```
 
 ## Arguments
@@ -40,7 +42,8 @@ mix_optimal_design(spec,model="scheffe_quadratic",runs,
 
 - algorithm:
 
-  \`exchange\`, \`ga\`, or \`hybrid\`.
+  Sampled exchange, full Fedorov exchange, discrete coordinate exchange,
+  GA, hybrid or bounded exhaustive enumeration.
 
 - candidates:
 
@@ -49,7 +52,8 @@ mix_optimal_design(spec,model="scheffe_quadratic",runs,
 
 - evaluation:
 
-  Optional prediction-evaluation grid for I/G criteria.
+  Optional equal-weight evaluation set for I/G. By default I uses
+  independent uniform rejection draws and G uses candidate support.
 
 - resolution:
 
@@ -113,6 +117,18 @@ mix_optimal_design(spec,model="scheffe_quadratic",runs,
 
   Random seed.
 
+- exchange_trials:
+
+  Candidate exchange budget per run.
+
+- evaluation_weights:
+
+  Optional weights for explicit I or BayesI evaluation rows.
+
+- exact_limit:
+
+  Maximum number of unordered designs enumerated.
+
 ## Details
 
 This help page is a prebuilt source-snapshot reference. The roxygen2
@@ -140,15 +156,15 @@ od
 #> <mix_design> optimal 
 #>  Runs: 8 
 #>  Components: A, B, C 
-#>    A   B   C .run
-#>  0.0 1.0 0.0    1
-#>  0.0 0.4 0.6    2
-#>  1.0 0.0 0.0    3
-#>  0.4 0.0 0.6    4
-#>  0.0 0.0 1.0    5
-#>  0.6 0.0 0.4    6
-#>  0.6 0.4 0.0    7
-#>  0.0 0.6 0.4    8
+#>          A            B         C .run
+#>  0.0000000 1.0000000000 0.0000000    1
+#>  0.4096736 0.0009791635 0.5893473    2
+#>  0.0000000 0.0000000000 1.0000000    3
+#>  0.0000000 0.4000000000 0.6000000    4
+#>  1.0000000 0.0000000000 0.0000000    5
+#>  0.4000000 0.6000000000 0.0000000    6
+#>  0.6000000 0.4000000000 0.0000000    7
+#>  0.0000000 0.6000000000 0.4000000    8
 od2 <- mix_optimal_design(sp, model = "scheffe_quadratic", runs = 8, criterion = "A",
                           algorithm = "exchange", resolution = 5, random_candidates = 20,
                           starts = 1, max_iter = 2, seed = 11)
@@ -157,14 +173,14 @@ od2
 #>  Runs: 8 
 #>  Components: A, B, C 
 #>          A         B         C .run
-#>  0.3725824 0.3662282 0.2611894    1
-#>  0.0000000 0.6000000 0.4000000    2
-#>  0.6000000 0.0000000 0.4000000    3
-#>  1.0000000 0.0000000 0.0000000    4
-#>  0.0000000 1.0000000 0.0000000    5
-#>  0.0000000 0.0000000 1.0000000    6
-#>  0.6000000 0.4000000 0.0000000    7
-#>  0.0000000 0.4000000 0.6000000    8
+#>  0.0000000 0.0000000 1.0000000    1
+#>  0.0000000 0.4000000 0.6000000    2
+#>  0.0000000 0.6000000 0.4000000    3
+#>  0.3333333 0.3333333 0.3333333    4
+#>  1.0000000 0.0000000 0.0000000    5
+#>  0.6000000 0.4000000 0.0000000    6
+#>  0.0000000 1.0000000 0.0000000    7
+#>  0.6000000 0.0000000 0.4000000    8
 od3 <- mix_optimal_design(sp, model = "scheffe_quadratic", runs = 8, criterion = "D",
                           algorithm = "ga", resolution = 5, random_candidates = 20,
                           population = 8, generations = 3, seed = 7)
@@ -172,13 +188,13 @@ od3
 #> <mix_design> optimal 
 #>  Runs: 8 
 #>  Components: A, B, C 
-#>          A          B         C .run
-#>  0.8000000 0.20000000 0.0000000    1
-#>  0.2469426 0.02435927 0.7286981    2
-#>  0.2347951 0.15877841 0.6064264    3
-#>  0.4000000 0.60000000 0.0000000    4
-#>  0.0000000 1.00000000 0.0000000    5
-#>  0.0000000 0.00000000 1.0000000    6
-#>  0.3333333 0.33333333 0.3333333    7
-#>  1.0000000 0.00000000 0.0000000    8
+#>           A          B          C .run
+#>  0.00000000 0.00000000 1.00000000    1
+#>  0.20000000 0.40000000 0.40000000    2
+#>  0.20000000 0.00000000 0.80000000    3
+#>  0.20000000 0.40000000 0.40000000    4
+#>  0.86666667 0.06666667 0.06666667    5
+#>  0.06666667 0.86666667 0.06666667    6
+#>  0.40000000 0.40000000 0.20000000    7
+#>  0.20000000 0.80000000 0.00000000    8
 ```

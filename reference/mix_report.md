@@ -5,8 +5,9 @@ Create a reproducible scientific mixture-analysis report
 ## Usage
 
 ``` r
-mix_report(object,file=NULL,format=c("markdown","html","docx","pdf"),
-                       title="mixRSMflow Scientific Analysis Report",include_session=TRUE)
+mix_report(object,file=NULL,format=c("markdown","html","docx","pdf","quarto"),
+                       title="mixRSMflow Scientific Analysis Report",include_session=TRUE,
+                       tables=NULL,language=c("en","pt"),digits=4L,auto_optimize=TRUE)
 ```
 
 ## Arguments
@@ -22,7 +23,7 @@ mix_report(object,file=NULL,format=c("markdown","html","docx","pdf"),
 
 - format:
 
-  \`markdown\`, \`html\`, \`docx\`, or \`pdf\`.
+  markdown, html, docx, pdf or quarto (QMD source).
 
 - title:
 
@@ -32,6 +33,23 @@ mix_report(object,file=NULL,format=c("markdown","html","docx","pdf"),
 
   Include session information.
 
+- tables:
+
+  Optional additional mix_table objects.
+
+- language:
+
+  Language for headings and generated tables.
+
+- digits:
+
+  Display precision.
+
+- auto_optimize:
+
+  Whether to compute an exploratory grid optimum when absent, for
+  classical fits.
+
 ## Details
 
 This help page is a prebuilt source-snapshot reference. The roxygen2
@@ -40,8 +58,8 @@ with roxygen2 during the local release gate.
 
 ## Value
 
-Invisibly, a \`mix_report\` object containing the report source and
-output path.
+A mix_report object containing report source, output path, original
+table objects and unavailable-section diagnostics.
 
 ## See also
 
@@ -59,50 +77,45 @@ r
 #> <mix_report> markdown 
 #> # mixRSMflow Scientific Analysis Report
 #> 
-#> Generated: 2026-08-24 00:37:59 UTC
+#> Generated: 2026-12-24 03:27:54 UTC
 #> 
 #> ## Scientific scope
 #> 
-#> This report was generated from the fitted objects supplied to `mixRSMflow`. It records model specification, diagnostics, uncertainty, and reproducibility metadata; it does not replace scientific judgement.
+#> Results are from supplied fitted objects; scientific judgement and model validation remain necessary.
 #> 
 #> ## Mixture specification
 #> 
-#> Components: A, B, C
 #> Mixture total: 1
-#> Region: polytope
+#> 
+#> ### Component limits
 #> 
 #> | component | lower | upper |
 #> | --- | --- | --- |
-#> | A | 0 | 1 |
-#> | B | 0 | 1 |
-#> | C | 0 | 1 |
+#> | A | 0.0000 | 1.0000 |
+#> | B | 0.0000 | 1.0000 |
+#> | C | 0.0000 | 1.0000 |
+#> 
+#> 
 #> 
 #> ## Model
 #> 
-#> Response: `response`
-#> Model basis: `scheffe_quadratic`
-#> Engine: `lm`
-#> Observations: 22
-#> Estimated terms: 6
+#> Response: response
 #> 
-#> ### Coefficients
+#> Basis: scheffe&#95;quadratic
 #> 
-#> | estimate | std_error | statistic | p_value |
-#> | --- | --- | --- | --- |
-#> | 4.67120 | 0.14904 | 31.34132 | 0.00000 |
-#> | 6.28176 | 0.14904 | 42.14733 | 0.00000 |
-#> | 7.15824 | 0.14904 | 48.02810 | 0.00000 |
-#> | 2.51578 | 0.67489 | 3.72772 | 0.00183 |
-#> | -2.25477 | 0.67489 | -3.34096 | 0.00415 |
-#> | 0.22690 | 0.67489 | 0.33620 | 0.74109 |
+#> ### Model coefficients
 #> 
-#> ### ANOVA / lack-of-fit
+#> | term | estimate | std&#95;error | statistic | df | p&#95;value | conf&#95;low | conf&#95;high |
+#> | --- | --- | --- | --- | --- | --- | --- | --- |
+#> | A | 4.6647 | 0.1565 | 29.8102 | 14 | &lt; 0.0001 | 4.3291 | 5.0004 |
+#> | B | 6.2753 | 0.1565 | 40.1026 | 14 | &lt; 0.0001 | 5.9397 | 6.6109 |
+#> | C | 7.1518 | 0.1565 | 45.7038 | 14 | &lt; 0.0001 | 6.8162 | 7.4874 |
+#> | A:B | 2.5933 | 0.7212 | 3.5958 | 14 | 0.0029 | 1.0465 | 4.1401 |
+#> | A:C | -2.1773 | 0.7212 | -3.0189 | 14 | 0.0092 | -3.7241 | -0.6304 |
+#> | B:C | 0.3044 | 0.7212 | 0.4221 | 14 | 0.6794 | -1.2424 | 1.8512 |
 #> 
-#> | source | df | SS | MS | F | p_value |
-#> | --- | --- | --- | --- | --- | --- |
-#> | Regression | 6 | 9.83182 | 1.63864 | NA | NA |
-#> | Residual | 16 | 0.76883 | 0.04805 | NA | NA |
-#> | Lack of fit | 5 | 0.21092 | 0.04218 | 0.83175 | 0.55329  
+#> Pointwise t intervals; coefficients use the fitted basis and original composition scale.
+#> Very small p-values, including numerical underflow to zero, are dis 
 #> ...
 r2 <- mix_report(fit, format = "html", title = "Exploratory fit", include_session = FALSE)
 r3 <- mix_report(list(fit = fit, design = fit$design), format = "markdown")

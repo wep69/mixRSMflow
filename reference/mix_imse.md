@@ -89,24 +89,24 @@ im
 #> Integrated MSE assessment
 #>   Fitted model: scheffe_quadratic 
 #>   Reference larger model: scheffe_special_cubic 
-#>   Integrated variance: 0.0906849 
-#>   Integrated squared bias: 0.000608563 
-#>   IMSE: 0.0912935 
+#>   Integrated variance: 0.0911221 
+#>   Integrated squared bias: 0.000612864 
+#>   IMSE: 0.091735 
 im2 <- mix_imse(d, fitted_model = "scheffe_linear", true_model = "scheffe_quadratic",
                 beta_omitted = c(`A:B` = 1, `A:C` = 1, `B:C` = 1), resolution = 8)
 im2
 #> Integrated MSE assessment
 #>   Fitted model: scheffe_linear 
 #>   Reference larger model: scheffe_quadratic 
-#>   Integrated variance: 0.199966 
-#>   Integrated squared bias: 0.0112757 
-#>   IMSE: 0.211242 
+#>   Integrated variance: 0.20115 
+#>   Integrated squared bias: 0.0111073 
+#>   IMSE: 0.212258 
 mix_imse(d, fitted_model = "scheffe_quadratic", true_model = "scheffe_special_cubic",
          beta_cov = matrix(1), sigma2 = 1, resolution = 8)
 #> Integrated MSE assessment
 #>   Fitted model: scheffe_quadratic 
 #>   Reference larger model: scheffe_special_cubic 
-#>   Integrated variance: 0.36274 
-#>   Integrated squared bias: 0.000152141 
-#>   IMSE: 0.362892 
+#>   Integrated variance: 0.364488 
+#>   Integrated squared bias: 0.000153216 
+#>   IMSE: 0.364642 
 ```

@@ -7,9 +7,9 @@ hierarchy is preserved. No term is removed solely because of a p-value.
 ## Usage
 
 ``` r
-mix_reduce(object, criterion = c("hybrid", "press", "aic", "bic"),
+mix_reduce(object, criterion = c("hybrid", "press", "aic", "bic", "imse"),
                        min_terms = NULL, max_steps = 50L, protect = NULL, tolerance =
-                       1e-4)
+                       1e-4, integration = NULL, integration_weights = NULL)
 ```
 
 ## Arguments
@@ -20,7 +20,7 @@ mix_reduce(object, criterion = c("hybrid", "press", "aic", "bic"),
 
 - criterion:
 
-  \`hybrid\`, \`press\`, \`aic\`, or \`bic\`.
+  \`hybrid\`, \`press\`, \`aic\`, \`bic\`, or \`imse\`.
 
 - min_terms:
 
@@ -34,6 +34,14 @@ mix_reduce(object, criterion = c("hybrid", "press", "aic", "bic"),
 
   Terms that may not be removed; component main terms are protected by
   default.
+
+- integration:
+
+  Evaluation settings required for criterion imse.
+
+- integration_weights:
+
+  Optional integration weights.
 
 - tolerance:
 
@@ -73,7 +81,7 @@ mix_reduce(fit, criterion = "bic", max_steps = 2)
 #> Retained terms: 6  Removed: 1 
 #> Removed: A:B:C 
 #>  step removed p     score accepted                                  reason
-#>     0    <NA> 7 -100.2510     TRUE                           initial model
-#>     1   A:B:C 6 -102.7327     TRUE score improved with hierarchy preserved
-#>     2     B:C 6 -102.1488    FALSE           no material score improvement
+#>     0    <NA> 7 -91.85374     TRUE                           initial model
+#>     1   A:B:C 6 -94.83803     TRUE score improved with hierarchy preserved
+#>     2     B:C 6 -94.71805    FALSE           no material score improvement
 ```

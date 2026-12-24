@@ -90,5 +90,5 @@ if (requireNamespace("nlme", quietly = TRUE)) {
 #> <mix_fit_gls>
 #> Response: response  Model: scheffe_quadratic  Method: ML 
 #>      .m1      .m2      .m3      .m4 
-#> 4.671572 6.293007 7.000191 2.167565 
+#> 4.671760 6.293195 7.007145 2.228457 
 ```

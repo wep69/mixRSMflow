@@ -3,7 +3,9 @@
 Creates the central specification object used by all mixRSMflow
 workflows. Components are constrained to sum to \`total\`, while
 optional lower, upper, and linear restrictions define the feasible
-composition region.
+composition region. Linear inequalities are normalized to unit
+coefficient norm; exact duplicate normalized rows retain the tightest
+bound.
 
 ## Usage
 

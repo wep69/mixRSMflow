@@ -8,7 +8,7 @@ through the R API.
 ## Usage
 
 ``` r
-run_mixrsm_app(launch.browser = TRUE, demo = TRUE)
+run_mixrsm_app(launch.browser = TRUE, demo = TRUE, launch = TRUE)
 ```
 
 ## Arguments
@@ -21,6 +21,10 @@ run_mixrsm_app(launch.browser = TRUE, demo = TRUE)
 
   If \`TRUE\`, preload a simulated three-component dataset.
 
+- launch:
+
+  If FALSE, return the application object without starting a server.
+
 ## Details
 
 This help page is a prebuilt source-snapshot reference. The roxygen2
@@ -29,7 +33,8 @@ with roxygen2 during the local release gate.
 
 ## Value
 
-No return value; launches a Shiny application.
+Returns an application object when launch is FALSE; otherwise launches
+the app.
 
 ## See also
 
@@ -46,7 +51,7 @@ if (interactive() && requireNamespace("shiny", quietly = TRUE)) {
   run_mixrsm_app(launch.browser = FALSE, demo = TRUE)
 }
 args(run_mixrsm_app)
-#> function (launch.browser = TRUE, demo = TRUE) 
+#> function (launch.browser = TRUE, demo = TRUE, launch = TRUE) 
 #> NULL
 requireNamespace("shiny", quietly = TRUE)
 ```

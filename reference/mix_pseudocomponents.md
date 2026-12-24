@@ -7,7 +7,7 @@ T). Both transformations preserve a unit-sum simplex after scaling.
 ## Usage
 
 ``` r
-mix_pseudocomponents(x, spec, type = c("L", "U"), inverse = FALSE)
+mix_pseudocomponents(x, spec, type = c("L", "U"), inverse = FALSE, strict = FALSE)
 ```
 
 ## Arguments
@@ -28,6 +28,10 @@ mix_pseudocomponents(x, spec, type = c("L", "U"), inverse = FALSE)
 - inverse:
 
   If \`TRUE\`, convert pseudocomponents back to original proportions.
+
+- strict:
+
+  If TRUE, reject infeasible compositions in either direction.
 
 ## Details
 

@@ -9,16 +9,15 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/wep69/mixRSMflow/blob/main/DESCRIPTION)
+[`inst/CITATION`](https://github.com/wep69/mixRSMflow/blob/main/inst/CITATION)
 
-Pereira W, Martinez M (2026). *mixRSMflow: Integrated Design, Modeling,
+Pereira W, Martinez M (????). *mixRSMflow: Integrated Design, Modeling,
 Optimization and Visualization for Mixture Experiments*. R package
-version 0.1.0.9000, <https://wep69.github.io/mixRSMflow/>.
+version 0.13.0.9005, <https://github.com/wep69/mixRSMflow>.
 
     @Manual{,
       title = {mixRSMflow: Integrated Design, Modeling, Optimization and Visualization for Mixture Experiments},
       author = {Walter Esfrain Pereira and Magali Haidee Pereira Martinez},
-      year = {2026},
-      note = {R package version 0.1.0.9000},
-      url = {https://wep69.github.io/mixRSMflow/},
+      note = {R package version 0.13.0.9005},
+      url = {https://github.com/wep69/mixRSMflow},
     }
