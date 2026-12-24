@@ -265,7 +265,7 @@ A region with a high predicted response and high prediction variance is not equi
 ```r
 mix_plot(
   E,
-  type = "prediction_variance"
+  type = "vdg"
 )
 ```
 

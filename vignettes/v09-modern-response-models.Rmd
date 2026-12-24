@@ -382,6 +382,7 @@ if (requireNamespace("lme4", quietly = TRUE)) {
     random = "(1 | batch)",
     model = "scheffe_quadratic",
     process = c("temperature", "time"),
+    process_order = 1,
     mixture_process = TRUE
   )
 }

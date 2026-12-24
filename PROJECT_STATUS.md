@@ -1,4 +1,4 @@
-# mixRSMflow 0.13.0.9006 development snapshot
+# mixRSMflow 0.13.0.9007 development snapshot
 
 Current audit: 2026-12-11. Baseline: uploaded archive, version 0.1.0.9000 (commit de8a9a5e1253137effbf674b30b36d973dc34b5c as listed in ZIP).
 
@@ -72,4 +72,4 @@ Subphase 12B: see NUMERICAL_REVIEW_12B.md. Historical benchmarks replayed; geome
 
 Local validation (2026-12-23, external evidence): the frozen 0.13.0.9003 snapshot failed `R CMD build` (argument-matching bugs in joint bootstrap and binary-process plots); successors 0.13.0.9004/0.13.0.9005 fix those bugs plus multiopt amount naming, non-ASCII code strings and Rd usage defects. Manual gates M01-M10 and scientific open gates (open_gates_12B.csv G06/G09/G10/G11) remain open; no CRAN/GitHub release was authorized by the runner.
 
-Win-builder cycle (2026-12-24): 0.13.0.9005 returned `Status: 1 NOTE` on R-oldrelease; its URL subitem (ScienceDirect HTTP 403 in vignette v18) is fixed in 0.13.0.9006 by using the DOI. The 0.13.0.9006 candidate is revalidated as an exact-version local run before any republication.
+Win-builder cycle (2026-12-24): 0.13.0.9005 returned `Status: 1 NOTE` on R-oldrelease; its URL subitem (ScienceDirect HTTP 403 in vignette v18) is fixed in 0.13.0.9006 by using the DOI. The 0.13.0.9006 candidate was revalidated as an exact-version local run (12 PASS, 2 REVIEW, 0 FAIL; R-oldrelease `Status: 1 NOTE` with no URL subitem). In 0.13.0.9007 every non-executed code block was tested: there are no `\dontrun` examples; the eight `eval=FALSE` chunks and the v01-v11 display blocks were executed sequentially per vignette (457 blocks, 0 errors) and the vignette documentation drift found (designs/models not estimable for the declared quadratic basis, obsolete argument names, wrong diagnostic function for mixed fits, saturated segmented example, signature pseudocode in an R fence) was corrected without changing package code.

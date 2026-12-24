@@ -737,7 +737,7 @@ mix_audit_trail(d)
 
 ```r
 mix_report(
-  d,
+  fit,
   file = "design_report.md",
   include_session = TRUE
 )

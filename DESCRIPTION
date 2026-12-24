@@ -1,7 +1,7 @@
 Package: mixRSMflow
 Type: Package
 Title: Integrated Design, Modeling, Optimization and Visualization for Mixture Experiments
-Version: 0.13.0.9006
+Version: 0.13.0.9007
 Authors@R: c(
     person("Walter Esfrain", "Pereira", email = "walterufpb@yahoo.com.br", role = c("aut", "cre", "cph")),
     person("Magali Haidee Pereira", "Martinez", role = "aut")

@@ -743,7 +743,8 @@ cd <- mix_categorized_design(
   categories = categories,
   between_degree = 2,
   within_degree = 2,
-  category_totals = c(organic = 0.60, mineral = 0.40),
+  category_totals = matrix(c(0.60, 0.40), nrow = 1,
+                               dimnames = list(NULL, c("organic", "mineral"))),
   seed = 26001
 )
 
@@ -1160,7 +1161,8 @@ sp_cat <- mix_spec(unlist(cats, use.names = FALSE))
 Dcat <- mix_categorized_design(
   sp_cat,
   categories = cats,
-  category_totals = c(organic = 0.60, mineral = 0.40),
+  category_totals = matrix(c(0.60, 0.40), nrow = 1,
+                               dimnames = list(NULL, c("organic", "mineral"))),
   between_degree = 2,
   within_degree = 2,
   seed = 240401

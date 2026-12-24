@@ -642,7 +642,7 @@ Compare:
 ```r
 mix_compare(
   m_big,
-  red$fit,
+  red$selected,
   criterion = "PRESS"
 )
 ```
@@ -673,10 +673,11 @@ A single global polynomial can blur that change.
 ## 21. Fit two regimes
 
 ```r
-d_seg <- mix_demo_data(
-  "mixture",
-  n_rep = 3,
-  seed = 26201
+d_seg <- mix_design(sp, "simplex_lattice", degree = 8)$data
+set.seed(26201)
+d_seg$response <- with(
+  d_seg,
+  2 * A + 5 * B + 3 * C + 2 * A * B + rnorm(nrow(d_seg), 0, 0.1)
 )
 
 seg <- mix_segmented_fit(
@@ -898,6 +899,8 @@ library(mixRSMflow)
 
 sp <- mix_spec(c("A", "B", "C"), lower = c(0.05, 0.05, 0.05))
 d <- mix_demo_data("mixture", n_rep = 3, seed = 20260813)
+# Shrink the simulated proportions into the constrained, strictly positive region.
+for (nm in c("A", "B", "C")) d[[nm]] <- 0.69 * d[[nm]] + 0.31 / 3
 
 m_s <- mix_fit("response", d, sp, "scheffe_quadratic")
 
@@ -997,14 +1000,18 @@ Use a nutrient system where all components are strictly positive.
 Fit:
 
 ```r
+# Ratio and log-contrast models need strictly positive components.
+d_pos <- d_lab
+for (nm in c("A", "B", "C")) d_pos[[nm]] <- 0.69 * d_pos[[nm]] + 0.31 / 3
+
 m_ratio <- mix_fit(
-  "response", d_lab, sp_lab,
+  "response", d_pos, sp_lab,
   model = "ratio",
   denominator = "A"
 )
 
 m_log <- mix_fit(
-  "response", d_lab, sp_lab,
+  "response", d_pos, sp_lab,
   model = "logcontrast",
   reference = "A"
 )
